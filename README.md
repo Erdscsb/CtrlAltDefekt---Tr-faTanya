@@ -37,7 +37,19 @@ Ezzel a megoldással nemcsak egy áttekinthető és modern viccgyűjtő felület
 amely hosszú távon fenntartható és fejleszthető.
 
 ## 3. Vágyálom rendszer
-
+Az ideális rendszer egy mindenki számára könnyen elérhető, gyors és
+biztonságos online viccportál, amely integrált módon biztosítja a humor
+tartalmak böngészését, feltöltését és moderálását. A felhasználók egy
+egyszerű regisztrációt követően beléphetnek, majd profiljuk alatt
+kezelhetik saját vicceiket, megtekinthetik az általuk feltöltött
+tartalmakat, és visszajelzéseket kaphatnak a közösségtől. A felhasználói élményt
+tovább fokozhatja egy értékelési és hozzászólási rendszer, ahol a
+közösség visszajelzései alapján a legjobb viccek kiemelést kaphatnak. Az
+adminisztrátorok számára egy külön admin felület áll rendelkezésre, ahol
+a viccek elbírálása, moderálása, illetve az esetleges szabálysértések
+kezelése történik. A rendszer a lehető legmodernebb webes technológiákra
+épül, a frontend és backend rétegek jól elválasztva biztosítják a
+skálázhatóságot és a karbantarthatóságot.
 
 ## 4. Funkcionális követelmények
 
