@@ -91,6 +91,27 @@ A projektünk célja pontosan ennek a széttagolt állapotnak a megszüntetése 
 7.7.2. Időszakos statisztikák (pl. heti, havi) megjelenítése.
 
 ## 8. Követelménylista
+### 8.1. Funkcionális követelmények
+K01. A rendszer biztosítson lehetőséget a felhasználók számára regisztrációra és bejelentkezésre.  
+K02. A vendég felhasználók vicceket böngészhessenek és keresési funkciót vehessenek igénybe.  
+K03. A regisztrált felhasználók tölthessenek fel új vicceket, szerkeszthessék és törölhessék saját tartalmaikat.  
+K04. A regisztrált felhasználók értékelhessék (pl. like).  
+K05. A felhasználók jelenteni tudják a nem megfelelő tartalmakat.  
+K06. Az adminisztrátorok rendelkezzenek felülettel a felhasználók által beküldött viccek és jelentett tartalmak moderálására.  
+K07. A rendszer támogassa a „Hét vicce” funkciót, amely kiemeli az adott időszak legnépszerűbb tartalmát.  
+K08. Legyen elérhető statisztikai modul az adminisztrátor számára (pl. legtöbbet értékelt viccek, legaktívabb felhasználók).  
+K09. A felhasználók személyes profil oldalt kapjanak, ahol kezelhetik saját feltöltéseiket és adataikat.  
+
+### 8.2. Nem-funkcionális követelmények
+K01. A rendszer reszponzív felhasználói felülettel rendelkezzen, amely mobileszközről, tabletről és asztali számítógépről is kényelmesen használható.  
+K02. A backend és a frontend rétegek elválasztott architektúrában működjenek (React + Flask).  
+K03. Az adatokat SQL-alapú relációs adatbázis tárolja, amely támogatja a biztonságos tranzakciókezelést.  
+K04. A felhasználói jelszavak titkosított formában (pl. bcrypt) kerüljenek tárolásra.  
+K05. A rendszer feleljen meg a GDPR előírásainak az adatkezelés és adattörlés szempontjából.  
+K06. A portál biztosítson gyors válaszidőt (az oldalak 95%-a 1 másodpercen belül töltődjön be).  
+K07. A rendszer támogassa a skálázhatóságot és a jövőbeni bővítéseket.  
+K08. A rendszer rendelkezzen audit- és naplózási funkciókkal a biztonsági események követésére.  
+K09. A fejlesztés és üzemeltetés során szabványos webes technológiákat (HTML5, CSS3, JavaScript, React.js, Flask)
 
 
 ## 9. Fogalomszótár
