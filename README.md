@@ -31,7 +31,10 @@ tartalombővítést és felhasználói aktivitást.
 
 
 ## 5. Rendszerre vonatkozó törvények, szabványok, ajánlások
-
+A rendszer fejlesztése a vonatkozó jogszabályok és szabványok betartásával történik.
+A webes felület szabványos technológiákkal, HTML5, CSS3, JavaScript és React keretrendszer felhasználásával készül.
+A felhasználói adatok kezelése során a rendszer betartja a vonatkozó jogszabályokat, különös tekintettel az Általános Adatvédelmi Rendeletre (GDPR).
+A felhasználó által beküldött tartalom esetében a szerzői jogi törvény előírásai az irányadók.
 
 ## 6. Jelenlegi üzleti folyamatok modellje
 A digitális korban a humor és a viccek online megosztása nagyrészt szétaprózódva, nem erre a célra kitalált platformokon zajlik.
