@@ -20,7 +20,15 @@
 
 
 ## 7. Igényelt üzleti folyamatok
-
+**7.1. A humoristák által kitalált viccek feltöltése.**  
+7.1.1. Kitalálnak egy új viccet -> Felkerül az adatbázisba és elérhetővé válik az oldalon.  
+7.1.2. Az elavult vicceket, vagy amennyiben a humorista nem szeretné publikálni, vissza lehessen vonni.  
+7.1.3. Admin jog -> Adminisztrátori felület -> Vicc hozzáadása VAGY meglévő viccek inaktívvá tétele.  
+**7.2. Felhasználók által kitalált vicceket el lehessen küldeni felülvizsgálásra.**  
+7.2.1. Felhasználói jogosultságok -> Regisztrációs és bejelentkezési felület -> Vicc hozzáadása és Profil (a hozzáadott viccek nyomon követéséhez) menüpont.  
+7.2.2. Különböző jogosultságok -> Adminisztrátori felület -> „Felhasználók által beküldött viccek” -> Moderálás, ha megfelelő, kikerülhet az oldalra.  
+**7.3. A meglévő vicceket lehessen értékelni/hozzászólni bejelentkezett felhasználóként.**  
+**7.4. A társulat humoristáinak lehessen kérdést feltenni bejelentkezett felhasználóként.**  
 
 ## 8. Követelménylista
 
