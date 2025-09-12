@@ -22,7 +22,19 @@ fenntartható alkalmazást hozzunk létre, amely támogatja a folyamatos
 tartalombővítést és felhasználói aktivitást.
 
 ## 2. Jelenlegi helyzet
+Jelenleg a viccek megosztása és terjesztése a baráti körökben, 
+közösségi médiában vagy különböző fórumokon történik, 
+egységes és jól szervezett online felület nélkül. A felhasználók számára nincs olyan központi portál, 
+ahol strukturáltan kereshetnének vicceket kategóriák, címkék vagy népszerűség alapján. 
+A meglévő viccoldalak többsége elavult technológiára épül, kevésbé felhasználóbarát, nem reszponzív, 
+illetve hiányoznak belőlük a modern közösségi funkciók (értékelés, kommentelés, jelentés, moderáció). 
+A viccek tárolása és rendszerezése többnyire statikus módon, adatbázis-kezelés nélkül zajlik, 
+így a bővítés és karbantartás nehézkes.
 
+A cél egy olyan korszerű, React alapú reszponzív felhasználói felülettel és Flask backenddel rendelkező portál létrehozása, 
+amely SQL adatbázist használ a tartalmak és felhasználói adatok biztonságos kezelésére. Az új rendszer biztosítja a viccek könnyű feltöltését, kereshetőségét és értékelhetőségét, miközben lehetőséget ad a közösségi interakciókra is. 
+Ezzel a megoldással nemcsak egy áttekinthető és modern viccgyűjtő felület jön létre, hanem egy aktív, közösségi alapú platform is, 
+amely hosszú távon fenntartható és fejleszthető.
 
 ## 3. Vágyálom rendszer
 
