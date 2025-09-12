@@ -78,6 +78,17 @@ A projektünk célja pontosan ennek a széttagolt állapotnak a megszüntetése 
 7.2.2. Különböző jogosultságok -> Adminisztrátori felület -> „Felhasználók által beküldött viccek” -> Moderálás, ha megfelelő, kikerülhet az oldalra.  
 **7.3. A meglévő vicceket lehessen értékelni/hozzászólni bejelentkezett felhasználóként.**  
 **7.4. A társulat humoristáinak lehessen kérdést feltenni bejelentkezett felhasználóként.**  
+7.4.1. Admin jog -> Adminisztrációs felület -> Q&A menüpont, maximum 1 válasz/kérdés.  
+**7.5. A hét viccének kiválasztása és megjelenítése külön menüpontban.**  
+7.5.1. A felhasználók által hozzáadott és egy admin által elfogadott viccek közül lehet választani az azon a héten közzétettek közül.  
+7.5.2. Admin jog -> Adminisztrációs felület -> A hét vicce /admin jogú döntés/.  
+7.5.3. Felhasználók -> A hét vicce menüpont /megtekintésre/.  
+**7.6. Moderációs funkciók.**  
+7.6.1. A felhasználók által jelentett viccek és hozzászólások adminisztrátori felületen kezelhetők.  
+7.6.2. Lehetőség van tartalmak ideiglenes inaktiválására vagy végleges törlésére.  
+**7.7. Statisztikai funkciók.**  
+7.7.1. Az adminisztrátori felületen elérhetők kimutatások (pl. legtöbbet értékelt viccek, legaktívabb felhasználók).  
+7.7.2. Időszakos statisztikák (pl. heti, havi) megjelenítése.
 
 ## 8. Követelménylista
 
