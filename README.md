@@ -3,6 +3,23 @@
 # Követelményspecifikáció -- Viccportál
 
 ## 1. Áttekintés
+A fejlesztendő rendszer célja egy modern, webes viccportál létrehozása,
+amelyen keresztül a felhasználók megoszthatják, értékelhetik és
+böngészhetik a különböző vicceket. Az alkalmazás fő platformja a web, a
+frontend oldali technológia React keretrendszerre épül, míg a backend
+oldali kiszolgálást Flask alapú REST API biztosítja. Az alkalmazás
+reszponzív kialakítású lesz, tehát mobileszközökről, tabletekről és
+asztali számítógépekről is kényelmesen használható. A portálhoz többféle
+felhasználói szerepkör kapcsolódik: vendég, regisztrált felhasználó,
+valamint adminisztrátor. A vendégek alapfunkcióként vicceket
+böngészhetnek, míg a regisztrált felhasználók saját vicceket tölthetnek
+fel, értékelhetik mások tartalmát, valamint személyes profilt hozhatnak
+létre. Az adminisztrátorok feladata a tartalom moderálása és az
+adatbázis karbantartása. A rendszer biztonságos hitelesítést,
+jelszótitkosítást, valamint GDPR-megfelelőséget biztosít. A projekt
+célja, hogy egy közösségi élményt adó, könnyen kezelhető, mégis
+fenntartható alkalmazást hozzunk létre, amely támogatja a folyamatos
+tartalombővítést és felhasználói aktivitást.
 
 ## 2. Jelenlegi helyzet
 
