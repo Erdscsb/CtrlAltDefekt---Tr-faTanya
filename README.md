@@ -34,8 +34,13 @@ tartalombővítést és felhasználói aktivitást.
 
 
 ## 6. Jelenlegi üzleti folyamatok modellje
-
-
+A digitális korban a humor és a viccek online megosztása nagyrészt szétaprózódva, nem erre a célra kitalált platformokon zajlik.
+A felhasználók a vicceket jellemzően közösségi oldalak hírfolyamában, fórumokon vagy elavult felhasználói felülettel rendelkező, reklámokkal túlzsúfolt gyűjtőoldalakon érik el.
+Ezeken a felületeken a tartalom gyakran rendszerezetlen, a jó poénok elvesznek a vizuális zajban, és a minőségi szűrés teljesen hiányzik.
+Jelenleg hiányzik egy olyan központi felület, amely a humor kedvelőinek tiszta, átlátható környezetet biztosítana a böngészéshez.
+Ezzel párhuzamosan a felhasználóknak nincs egyszerű lehetőségük arra, hogy saját vicceiket egy dedikált közösségi platformra küldjék be, ahol a tartalmak egy szerkesztői jóváhagyási folyamaton esnek át.
+Ez a kettős hiányosság megakadályozza egy olyan egységes, minőségileg szűrt magyar viccadatbázis létrejöttét, amelyet a közösség aktívan formálhatna.
+A projektünk célja pontosan ennek a széttagolt állapotnak a megszüntetése egy modern és felhasználóbarát platform létrehozásával.
 ## 7. Igényelt üzleti folyamatok
 **7.1. A humoristák által kitalált viccek feltöltése.**  
 7.1.1. Kitalálnak egy új viccet -> Felkerül az adatbázisba és elérhetővé válik az oldalon.  
