@@ -120,7 +120,25 @@ K09. A fejlesztés és üzemeltetés során szabványos webes technológiákat (
 # Funkcionális specifikáció -- Viccportál
 
 ## 1. Áttekintés
+A fejlesztendő viccportál egy közösségi alapú, modern, webes alkalmazás, 
+amelynek célja, hogy a felhasználók számára könnyen használható platformot 
+biztosítson a humor tartalmak megosztásához, rendszerezéséhez és értékeléséhez.  
+A rendszer nem csupán digitális vicctárként működik, hanem aktív közösségi térként is, 
+ahol a felhasználók visszajelzései és értékelései formálják a megjelenő tartalmak rangsorát.  
 
+A frontend réteget a **React** biztosítja, amely reszponzív, modern felhasználói felületet nyújt, 
+és egyaránt támogatja a mobilos, táblagépes és asztali megjelenítést.  
+A backend oldali kiszolgálást **Flask REST API** látja el, amely tisztán szétválasztja a 
+felhasználói élményt az üzleti logikától, és lehetővé teszi a későbbi bővíthetőséget.  
+Az adattárolás egy **SQLite** alapú relációs adatbázisban történik, amely 
+biztonságosan kezeli a felhasználói fiókokat, jelszavakat és a viccekhez tartozó adatokat.  
+
+A portál három szerepkörre épül:  
+- **Vendég**: vicceket böngészhet, kereshet, de nem léphet interakcióba más módon.  
+- **Regisztrált felhasználó**: feltölthet új tartalmakat, értékelhet, 
+  hozzászólhat, és saját profilján nyomon követheti a közösségi aktivitását.  
+- **Adminisztrátor**: moderálja a vicceket és hozzászólásokat, kezeli a felhasználói jelentéseket, 
+  kijelöli a „hét viccét”, valamint statisztikai adatokkal felügyeli a rendszer működését.
 
 ## 2. Jelenlegi helyzet
 
