@@ -183,46 +183,58 @@ amely egyszerre szolgál gyűjtőfelületként és aktív közösségi térként
 
 
 ## 3. Követelménylista
-**Funkcionális követelmények**
-K01: Felhasználói fiókok kezelése
-K01.1. A felhasználónak lehetősége van e-mail cím, egyedi felhasználónév és jelszó megadásával fiókot létrehozni.
-K01.2. A rendszer ellenőrzi az adatok validitását (pl. e-mail formátum, foglalt felhasználónév).
-K01.3. A regisztrált felhasználók be tudnak jelentkezni a felhasználónevük/e-mail címük és jelszavuk segítségével.
-K01.4. A bejelentkezett felhasználóknak lehetőségük van kijelentkezni.
-K01.5. A felhasználó kérhet jelszó-visszaállítást az e-mail címére küldött linken keresztül.
-K02: Tartalom böngészése és keresése
-K02.1. A vendég és regisztrált felhasználók is láthatják a jóváhagyott viccek listáját lapozható formában.
-K02.2. A felhasználók szabadszavas keresést indíthatnak, amely a viccek címében és szövegében is keres.
-K02.3. A vicclista rendezhető népszerűség (értékelések száma) és dátum szerint (legújabb elöl).
-K03: Felhasználói profil és tartalomkezelés
-K03.1. Minden regisztrált felhasználó rendelkezik egy saját profiloldallal, ahol láthatja a személyes adatait és a beküldött vicceit.
-K03.2. A felhasználó egy űrlapon keresztül új viccet küldhet be, amely "Függő" státuszba kerül.
-K03.3. A felhasználó a profiloldalán láthatja a beküldött vicceinek státuszát (Függő, Jóváhagyott, Elutasított).
-K03.4. Lehetősége van a saját, még jóvá nem hagyott vicceinek szerkesztésére és törlésére.
-K04: Közösségi interakciók
-K04.1. A bejelentkezett felhasználók egy "tetszik" gombbal értékelhetnek egy viccet (egy viccet csak egyszer).
-K04.2. A felhasználók szöveges hozzászólást fűzhetnek a viccekhez.
-K04.3. A felhasználók jelezhetik az adminisztrátorok felé, ha egy viccet vagy hozzászólást nem megfelelőnek találnak.
-K05: Adminisztrátori funkciók
-K05.1. Az adminisztrátorok egy külön, jelszóval védett felületen érik el a moderációs és statisztikai funkciókat.
-K05.2. Az adminisztrátorok listázhatják a "Függő" státuszú vicceket, amelyeket jóváhagyhatnak vagy elutasíthatnak.
-K05.3. Az adminisztrátorok látják és kezelhetik a felhasználók által jelentett tartalmakat.
-K05.4. Az adminisztrátoroknak lehetőségük van egy viccet megjelölni "A hét vicce"-ként.
-K05.5. Az adminisztrátorok megtekinthetik a portál statisztikáit (pl. legtöbbet értékelt viccek, legaktívabb felhasználók).
-**Nem-funkcionális követelmények**
-K06: Felhasználói felület és használhatóság
-K06.1. A felületnek reszponzívnak kell lennie, igazodva a mobil, tablet és asztali képernyőméretekhez.
-K06.2. A rendszernek helyesen kell működnie a legnépszerűbb böngészők (Chrome, Firefox, Safari, Edge) legfrissebb verziójában.
-K07: Teljesítmény
-K07.1. Az oldalak 95%-ának betöltési ideje normál terhelés mellett nem haladhatja meg az 1 másodpercet.
-K07.2. A rendszernek képesnek kell lennie legalább 50 egyidejű felhasználó zökkenőmentes kiszolgálására.
-K08: Biztonság
-K08.1. A felhasználói jelszavakat erős kriptográfiai hash (pl. bcrypt) algoritmussal, sózva kell tárolni.
-K08.2. A rendszernek meg kell felelnie a GDPR adatkezelési és adattörlési előírásainak.
-K09: Architektúra és technológia
-K09.1. A frontend (React) és backend (Flask) logikailag elválasztva, egy REST API-n keresztül kommunikál.
-K09.2. A rendszernek relációs adatbázist (SQL) kell használnia az adatok tárolására.
-K09.3. A forráskódnak tisztának, dokumentáltnak és könnyen karbantarthatónak kell lennie.
+## Funkcionális követelmények
+
+### K01: Felhasználói fiókok kezelése
+- **K01.1.** A felhasználónak lehetősége van e-mail cím, egyedi felhasználónév és jelszó megadásával fiókot létrehozni.
+- **K01.2.** A rendszer ellenőrzi az adatok validitását (pl. e-mail formátum, foglalt felhasználónév).
+- **K01.3.** A regisztrált felhasználók be tudnak jelentkezni a felhasználónevük/e-mail címük és jelszavuk segítségével.
+- **K01.4.** A bejelentkezett felhasználóknak lehetőségük van kijelentkezni.
+- **K01.5.** A felhasználó kérhet jelszó-visszaállítást az e-mail címére küldött linken keresztül.
+
+### K02: Tartalom böngészése és keresése
+- **K02.1.** A vendég és regisztrált felhasználók is láthatják a jóváhagyott viccek listáját lapozható formában.
+- **K02.2.** A felhasználók szabadszavas keresést indíthatnak, amely a viccek címében és szövegében is keres.
+- **K02.3.** A vicclista rendezhető népszerűség (értékelések száma) és dátum szerint (legújabb elöl).
+
+### K03: Felhasználói profil és tartalomkezelés
+- **K03.1.** Minden regisztrált felhasználó rendelkezik egy saját profiloldallal, ahol láthatja a személyes adatait és a beküldött vicceit.
+- **K03.2.** A felhasználó egy űrlapon keresztül új viccet küldhet be, amely "Függő" státuszba kerül.
+- **K03.3.** A felhasználó a profiloldalán láthatja a beküldött vicceinek státuszát (Függő, Jóváhagyott, Elutasított).
+- **K03.4.** Lehetősége van a saját, még jóvá nem hagyott vicceinek szerkesztésére és törlésére.
+
+### K04: Közösségi interakciók
+- **K04.1.** A bejelentkezett felhasználók egy "tetszik" gombbal értékelhetnek egy viccet (egy viccet csak egyszer).
+- **K04.2.** A felhasználók szöveges hozzászólást fűzhetnek a viccekhez.
+- **K04.3.** A felhasználók jelezhetik az adminisztrátorok felé, ha egy viccet vagy hozzászólást nem megfelelőnek találnak.
+
+### K05: Adminisztrátori funkciók
+- **K05.1.** Az adminisztrátorok egy külön, jelszóval védett felületen érik el a moderációs és statisztikai funkciókat.
+- **K05.2.** Az adminisztrátorok listázhatják a "Függő" státuszú vicceket, amelyeket jóváhagyhatnak vagy elutasíthatnak.
+- **K05.3.** Az adminisztrátorok látják és kezelhetik a felhasználók által jelentett tartalmakat.
+- **K05.4.** Az adminisztrátoroknak lehetőségük van egy viccet megjelölni "A hét vicce"-ként.
+- **K05.5.** Az adminisztrátorok megtekinthetik a portál statisztikáit (pl. legtöbbet értékelt viccek, legaktívabb felhasználók).
+
+---
+
+## Nem-funkcionális követelmények
+
+### K06: Felhasználói felület és használhatóság
+- **K06.1.** A felületnek reszponzívnak kell lennie, igazodva a mobil, tablet és asztali képernyőméretekhez.
+- **K06.2.** A rendszernek helyesen kell működnie a legnépszerűbb böngészők (Chrome, Firefox, Safari, Edge) legfrissebb verziójában.
+
+### K07: Teljesítmény
+- **K07.1.** Az oldalak 95%-ának betöltési ideje normál terhelés mellett nem haladhatja meg az 1 másodpercet.
+- **K07.2.** A rendszernek képesnek kell lennie legalább 50 egyidejű felhasználó zökkenőmentes kiszolgálására.
+
+### K08: Biztonság
+- **K08.1.** A felhasználói jelszavakat erős kriptográfiai hash (pl. bcrypt) algoritmussal, sózva kell tárolni.
+- **K08.2.** A rendszernek meg kell felelnie a GDPR adatkezelési és adattörlési előírásainak.
+
+### K09: Architektúra és technológia
+- **K09.1.** A frontend (React) és backend (Flask) logikailag elválasztva, egy REST API-n keresztül kommunikál.
+- **K09.2.** A rendszernek relációs adatbázist (SQL) kell használnia az adatok tárolására.
+- **K09.3.** A forráskódnak tisztának, dokumentáltnak és könnyen karbantarthatónak kell lennie.
 
 
 
