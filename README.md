@@ -154,14 +154,24 @@ A portál három szerepkörre épül:
   kijelöli a „hét viccét”, valamint statisztikai adatokkal felügyeli a rendszer működését.
 
 ## 2. Jelenlegi helyzet
-Jelenleg a viccek megosztása szétszórt platformokon történik: fórumokon, 
-közösségi médiában, hírfolyamban. Hiányzik egy **központi, strukturált 
-humorportál**, ahol:
-- könnyű a kereshetőség,
-- van közösségi interakció (értékelés, komment),
-- van minőségi szűrés adminisztráció segítségével.
+A humor online megosztása jelenleg széttagolt módon zajlik.  
+A legtöbb felhasználó közösségi oldalak idővonalán, zárt chatcsoportokban 
+vagy niche fórumokon oszt meg vicceket, amelyek gyorsan elvesznek a 
+folyamatos információáradatban.  
+A dedikált magyar viccoldalak többsége régi technológiára épül, nem reszponzív, 
+és a legtöbbnél hiányzik az átgondolt kategorizálás vagy a korszerű keresés.  
 
-A Viccportál ezt a hiányt pótolja, modern technológiákkal.
+További hiányosságok:  
+- **Nincs rendszeres moderálás**: a sértő vagy irreleváns tartalmak megmaradnak.  
+- **Kevés közösségi funkció**: korlátozott vagy nincs hozzászólási lehetőség.  
+- **Reklámok dominanciája**: gyakran a viccek olvashatóságát is rontják.  
+- **Krónikus struktúrahiány**: egyes oldalak még mindig statikus HTML 
+  alapú tartalmakat mutatnak adatbázis-kezelés nélkül.  
+
+Az új portál ezt az állapotot oldja fel. A cél egy átlátható, 
+strukturált, biztonságos és mobilbarát megoldás bevezetése, 
+amely egyszerre szolgál gyűjtőfelületként és aktív közösségi térként.
+
 
 ## 3. Követelménylista
 **Funkcionális követelmények**
