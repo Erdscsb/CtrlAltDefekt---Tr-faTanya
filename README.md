@@ -364,7 +364,15 @@ A felhasználói folyamat ez esetben így néz ki:
 
 
 ## 10. Funkció -- követelmény megfeleltetés
-
+- **Regisztráció/Bejelentkezés** ↔ K01  
+- **Böngészés/Keresés** ↔ K02  
+- **Feltöltés/Szerkesztés/Törlés** ↔ K03  
+- **Értékelés és komment** ↔ K04  
+- **Tartalom jelentés** ↔ K05  
+- **Admin moderáció** ↔ K06  
+- **Hét vicce** ↔ K07  
+- **Statisztikai modul** ↔ K08  
+- **Profil kezelése** ↔ K09
 
 ## 11. Fogalomszótár
 **Adminisztrátor (Admin)**: Olyan kiemelt jogosultságú felhasználói szerepkör, aki felelős a beküldött tartalmak (viccek, hozzászólások) ellenőrzéséért, jóváhagyásáért (moderálásáért), a felhasználói jelentések kezeléséért, valamint a „Hét vicce” funkció menedzseléséért.
