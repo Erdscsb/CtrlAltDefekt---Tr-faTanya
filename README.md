@@ -210,7 +210,6 @@ K07.2. A rendszernek képesnek kell lennie legalább 50 egyidejű felhasználó 
 K08: Biztonság
 K08.1. A felhasználói jelszavakat erős kriptográfiai hash (pl. bcrypt) algoritmussal, sózva kell tárolni.
 K08.2. A rendszernek meg kell felelnie a GDPR adatkezelési és adattörlési előírásainak.
-K08.3. A fejlesztés során védekezni kell az OWASP Top 10-ben szereplő leggyakoribb támadási vektorok ellen.
 K09: Architektúra és technológia
 K09.1. A frontend (React) és backend (Flask) logikailag elválasztva, egy REST API-n keresztül kommunikál.
 K09.2. A rendszernek relációs adatbázist (SQL) kell használnia az adatok tárolására.
