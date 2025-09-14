@@ -245,8 +245,6 @@ K09.3. A forráskódnak tisztának, dokumentáltnak és könnyen karbantartható
 - „Hét vicce” kiválasztása → publikálás a főoldalra.
 - Kimutatások generálása (legtöbbet értékelt viccek, legaktívabb felhasználók).
 
----
-
 ## 7. Megfeleltetés
 
 
@@ -254,6 +252,31 @@ K09.3. A forráskódnak tisztának, dokumentáltnak és könnyen karbantartható
 
 
 ## 9. Forgatókönyv
+
+### Forgatókönyv 1 – Új vicc feltöltése
+1. Regisztrált felhasználó bejelentkezik.  
+2. Rákattint a „Vicc feltöltése” menüre.  
+3. Kitölti az űrlapot: cím, kategória, szöveg.  
+4. Rendszer függő státuszba helyezi.  
+5. Admin panelen megjelenik az új vicc.  
+6. Admin jóváhagyja → publikálódik.  
+7. Közösség értékelheti, kommentelheti.  
+
+### Forgatókönyv 2 – Moderáció
+1. Admin bejelentkezik az admin felületre.  
+2. Megnyitja a jelentett viccek listáját.  
+3. Ellenőrzi a bejegyzést.  
+4. Eldönti: inaktiválás vagy végleges törlés.  
+5. Naplózás történik.  
+6. Felhasználó értesítést kap a változtatásról.  
+
+### Forgatókönyv 3 – „Hét vicce”
+1. Hét végén admin az admin panelben belép.  
+2. Átnézi az adott héten beküldött vicceket.  
+3. Kiválaszt egyet, kijelöli „Hét viccének”.  
+4. A főoldalon kiemelt boxban megjelenik.  
+5. Felhasználók böngészése közben mindig látják.  
+6. Az előző heti viccek archívumba kerülnek.  
 
 
 ## 10. Funkció -- követelmény megfeleltetés
