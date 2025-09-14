@@ -52,7 +52,20 @@ kezelése történik. A rendszer a lehető legmodernebb webes technológiákra
 skálázhatóságot és a karbantarthatóságot.
 
 ## 4. Funkcionális követelmények
-
+A rendszernek biztosítania kell az alapvető funkciókat, amelyek a
+felhasználói élmény szempontjából elengedhetetlenek. Ilyen a
+regisztráció és bejelentkezés biztonságos kezelése, a jelszavak
+titkosított tárolása, valamint a felhasználói profilok kialakítása. A
+viccekhez kapcsolódó funkciók közé tartozik az új viccek feltöltése,
+meglévők böngészése, keresés és kategorizálás, valamint az értékelés és
+hozzászólás lehetősége. Az adminisztrátorok számára elérhető kell legyen
+a moderációs funkció, amely révén jóváhagyhatják vagy elutasíthatják a
+beküldött vicceket.
+Továbbá fontos a reszponzív megjelenítés, hogy a portál mobilról és
+tabletről is élvezhető legyen. A funkciók közé tartozik még a
+felhasználók közötti interakció támogatása (pl. kommentelés), valamint a
+statisztikai adatok (pl. legtöbb értékelést kapott viccek)
+megjelenítése.
 
 ## 5. Rendszerre vonatkozó törvények, szabványok, ajánlások
 A rendszer fejlesztése a vonatkozó jogszabályok és szabványok betartásával történik.
@@ -161,6 +174,26 @@ A Viccportál ezt a hiányt pótolja, modern technológiákkal.
 
 ## 6. Használati esetek
 
+### 6.1. Vendég
+- Viccek böngészése, keresése.
+- A részletező oldal megtekintése.
+- Regisztrációs felület elérése.
+
+### 6.2. Regisztrált felhasználó
+- Bejelentkezés után saját profil létrejön.
+- Saját viccek feltöltése → státusz: „függő” (admin jóváhagyásra vár).
+- Saját feltöltések szerkesztése vagy törlése.
+- Más vicceinek értékelése, kommentelése.
+- Nem megfelelő tartalom jelentése.
+
+### 6.3. Adminisztrátor
+- Moderáció: függő státuszú viccek jóváhagyása/elutasítása.
+- Tartalmak jelentésének kezelése.
+- Felhasználók aktivitásának követése.
+- „Hét vicce” kiválasztása → publikálás a főoldalra.
+- Kimutatások generálása (legtöbbet értékelt viccek, legaktívabb felhasználók).
+
+---
 
 ## 7. Megfeleltetés
 
