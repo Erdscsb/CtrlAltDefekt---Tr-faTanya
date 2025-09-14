@@ -141,7 +141,14 @@ A portál három szerepkörre épül:
   kijelöli a „hét viccét”, valamint statisztikai adatokkal felügyeli a rendszer működését.
 
 ## 2. Jelenlegi helyzet
+Jelenleg a viccek megosztása szétszórt platformokon történik: fórumokon, 
+közösségi médiában, hírfolyamban. Hiányzik egy **központi, strukturált 
+humorportál**, ahol:
+- könnyű a kereshetőség,
+- van közösségi interakció (értékelés, komment),
+- van minőségi szűrés adminisztráció segítségével.
 
+A Viccportál ezt a hiányt pótolja, modern technológiákkal.
 
 ## 3. Követelménylista
 
