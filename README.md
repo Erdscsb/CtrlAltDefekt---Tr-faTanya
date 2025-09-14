@@ -218,9 +218,43 @@ K09.3. A forráskódnak tisztának, dokumentáltnak és könnyen karbantartható
 
 
 ## 4. Jelenlegi üzleti folyamatok modellje
+Az üzleti logika jelenlegi állapotában decentralizált.  
+Viccek megosztása történik, de nincsen egységes, jól karbantartható felület.  
+A meglévő oldalak üzleti működése főként hirdetésekre épül, 
+kevés közösségépítő szándékkal.  
+A moderátorok vagy adminisztrátorok szerepe gyakran hiányzik, 
+melynek eredményeként a tartalom sokszor szervezetlen és 
+irreleváns bejegyzések is napokig láthatók.  
+
+A felhasználói folyamat így néz ki most:  
+1. Felhasználó közösségi platformra posztol egy viccet.  
+2. A poszt elérhető csoporton belül, de nem kereshető vissza kategóriák alapján.  
+3. Mások reakciója lájkokra és megosztásokra korlátozódik.  
+4. Hosszabb távon a vicc elvész, nincsen archivált felület.  
+
+Ez az állapot nem kedvez az értékes humor gyűjtésének, 
+és nem képez fenntartható modellt egy komolyabb viccportál számára.
 
 
 ## 5. Igényelt üzleti folyamatok modellje
+Az új üzleti folyamat a következő elvek szerint épül fel:  
+
+- **Felhasználói részvétel**: regisztráció után bárki saját viccet küldhet be, 
+  amit a közösség és az admin is értékelhet.  
+- **Minőségbiztosítás**: viccek listájának átbocsátása előzetes admin szűrésen.  
+- **Interaktív funkciók**: hozzászólások, értékelés és jelentés 
+  támogatják a közösségi élményt.  
+- **Heti ciklus**: a hét viccének kijelölésével folyamatos frissesség tartható fenn.  
+- **Adatvezérelt működés**: statisztikai funkciók monitorozzák a népszerű tartalmat 
+  és a felhasználói aktivitást.  
+
+A felhasználói folyamat ez esetben így néz ki:  
+1. Felhasználó feltölt egy viccet.  
+2. Rendszer feldolgozza → „függő státuszba” helyezi.  
+3. Admin átnézi → jóváhagyja vagy elutasítja.  
+4. Jóváhagyás után a közösség értékelheti és kommentelheti.  
+5. Heti ciklusban a legjobb viccek közül admin kiválaszt egyet kiemeltnek.  
+6. A statisztikai modul elemzi a tevékenységet, és segíti a további döntéseket.  
 
 
 ## 6. Használati esetek
