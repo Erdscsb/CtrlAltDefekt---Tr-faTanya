@@ -245,10 +245,52 @@ K09.3. A forráskódnak tisztának, dokumentáltnak és könnyen karbantartható
 - „Hét vicce” kiválasztása → publikálás a főoldalra.
 - Kimutatások generálása (legtöbbet értékelt viccek, legaktívabb felhasználók).
 
-## 7. Megfeleltetés
+## 7. Megfeleltetés (funkció vs. követelmény)
+| Funkció                  | Követelmény |
+|---------------------------|-------------|
+| Regisztráció, login       | K01         |
+| Böngészés, keresés        | K02         |
+| Új vicc feltöltése        | K03         |
+| Értékelés, komment        | K04         |
+| Tartalom jelentése        | K05         |
+| Moderációs felület        | K06         |
+| „Hét vicce” funkció       | K07         |
+| Statisztikai modul        | K08         |
+| Profiloldal kezelése      | K09         |
 
+---
 
-## 8. Képernyő tervek
+## 8. Képernyőtervek
+
+### 8.1. Főoldal
+- Top navigáció: Böngészés, Hét vicce, Belépés/Regisztráció.  
+- „Hét vicce” kiemelt doboz.  
+- Viccek listája paginálva, értékeléssel.  
+- Oldalsáv: kategóriák listája.  
+
+### 8.2. Vicc részletező oldal
+- Teljes szöveg, cím, kategória, beküldő neve.  
+- Értékelés gombok.  
+- Komment mező.  
+- Jelentés funkció gomb.  
+
+### 8.3. Regisztráció/Bejelentkezés
+- Email és jelszó mező validációval.  
+- Hibajelzés valós időben.  
+- GDPR-hoz tartozó elfogadó jelölőnégyzet.  
+
+### 8.4. Felhasználói profil
+- Saját feltöltések listája.  
+- Feltöltés szerkesztési/törlési lehetőség.  
+- Profiladatok (pl. név, avatar) módosítása.  
+
+### 8.5. Admin felület
+- Függő viccek listája jóváhagyáshoz.  
+- Jelentett tartalmak áttekintése.  
+- „Hét vicce” választó modul.  
+- Statisztikák vizualizációja (értékelések száma, aktív felhasználók, feltöltések).  
+
+---
 
 
 ## 9. Forgatókönyv
