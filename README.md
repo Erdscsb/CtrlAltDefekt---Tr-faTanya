@@ -128,16 +128,27 @@ K09. A fejlesztés és üzemeltetés során szabványos webes technológiákat (
 
 
 ## 9. Fogalomszótár
-**Adminisztrátor (Admin)**: Olyan kiemelt jogosultságú felhasználói szerepkör, aki felelős a beküldött tartalmak (viccek, hozzászólások) ellenőrzéséért, jóváhagyásáért (moderálásáért), a felhasználói jelentések kezeléséért, valamint a „Hét vicce” funkció menedzseléséért.
-**Backend**: A webalkalmazás „motorja”, a szerveren futó, Flask keretrendszerrel megvalósított logika. Felelős az adatbázis-kezelésért, a felhasználói kérések feldolgozásáért, a hitelesítésért és a REST API biztosításáért.
-**Frontend**: A webalkalmazás látható, grafikus felhasználói felülete, amivel a látogatók a böngészőjükön keresztül interakcióba lépnek. A projektben ez a React keretrendszerrel készül, ami dinamikus és gyors felhasználói élményt tesz lehetővé.
-**Felhasználói szerepkör**: A rendszerben egy felhasználó jogosultsági szintjét meghatározó kategória. A portál három szerepkört különböztet meg: Vendég (csak böngészhet), Regisztrált felhasználó (beküldhet, értékelhet) és Adminisztrátor (moderálhat, felügyelhet).
-**Felhasználó által generált tartalom (User-Generated Content - UGC)**: Minden olyan tartalom (viccek, hozzászólások, értékelések), amelyet nem a weboldal üzemeltetője, hanem annak regisztrált felhasználói hoznak létre és küldenek be.
-**"Függő" státusz**: A felhasználók által beküldött viccek alapértelmezett állapota a jóváhagyási folyamatban. Az ilyen státuszú tartalom még nem publikus, az adminisztrátor döntésére vár, hogy megjelenhet-e az oldalon.
-**Moderálás**: Az a folyamat, melynek során az adminisztrátor felülvizsgálja a „függő” státuszú vagy jelentett tartalmakat, és dönt azok közzétételéről, elutasításáról vagy eltávolításáról a weboldal szabályzatának megfelelően.
-**Reszponzív felület**: Olyan webes felület, amely automatikusan igazodik a különböző képernyőméretekhez (pl. mobil, tablet, asztali számítógép), így minden eszközön optimális és könnyen használható megjelenést biztosít.
-**REST API (Application Programming Interface)**: Egy kommunikációs protokoll és architektúra, amelyen keresztül a Frontend (React) és a Backend (Flask) adatokat cserél egymással. Ez biztosítja a két réteg független fejleszthetőségét és a tiszta adatkommunikációt.
-**SQL (Structured Query Language)**: Strukturált lekérdezőnyelv, amelyet a rendszer a relációs adatbázisban (esetünkben SQLite) tárolt adatok kezelésére, lekérdezésére és módosítására használ.
+## Fogalomtár
+
+-   **Adminisztrátor (Admin):** Olyan kiemelt jogosultságú felhasználói szerepkör, aki felelős a beküldött tartalmak (viccek, hozzászólások) ellenőrzéséért, jóváhagyásáért (moderálásáért), a felhasználói jelentések kezeléséért, valamint a „Hét vicce” funkció menedzseléséért.
+
+-   **Backend:** A webalkalmazás „motorja”, a szerveren futó, Flask keretrendszerrel megvalósított logika. Felelős az adatbázis-kezelésért, a felhasználói kérések feldolgozásáért, a hitelesítésért és a REST API biztosításáért.
+
+-   **Frontend:** A webalkalmazás látható, grafikus felhasználói felülete, amivel a látogatók a böngészőjükön keresztül interakcióba lépnek. A projektben ez a React keretrendszerrel készül, ami dinamikus és gyors felhasználói élményt tesz lehetővé.
+
+-   **Felhasználói szerepkör:** A rendszerben egy felhasználó jogosultsági szintjét meghatározó kategória. A portál három szerepkört különböztet meg: Vendég (csak böngészhet), Regisztrált felhasználó (beküldhet, értékelhet) és Adminisztrátor (moderálhat, felügyelhet).
+
+-   **Felhasználó által generált tartalom (User-Generated Content - UGC):** Minden olyan tartalom (viccek, hozzászólások, értékelések), amelyet nem a weboldal üzemeltetője, hanem annak regisztrált felhasználói hoznak létre és küldenek be.
+
+-   **"Függő" státusz:** A felhasználók által beküldött viccek alapértelmezett állapota a jóváhagyási folyamatban. Az ilyen státuszú tartalom még nem publikus, az adminisztrátor döntésére vár, hogy megjelenhet-e az oldalon.
+
+-   **Moderálás:** Az a folyamat, melynek során az adminisztrátor felülvizsgálja a „függő” státuszú vagy jelentett tartalmakat, és dönt azok közzétételéről, elutasításáról vagy eltávolításáról a weboldal szabályzatának megfelelően.
+
+-   **Reszponzív felület:** Olyan webes felület, amely automatikusan igazodik a különböző képernyőméretekhez (pl. mobil, tablet, asztali számítógép), így minden eszközön optimális és könnyen használható megjelenést biztosít.
+
+-   **REST API (Application Programming Interface):** Egy kommunikációs protokoll és architektúra, amelyen keresztül a Frontend (React) és a Backend (Flask) adatokat cserél egymással. Ez biztosítja a két réteg független fejleszthetőségét és a tiszta adatkommunikációt.
+
+-   **SQL (Structured Query Language):** Strukturált lekérdezőnyelv, amelyet a rendszer a relációs adatbázisban (esetünkben SQLite) tárolt adatok kezelésére, lekérdezésére és módosítására használ.
 
 # Funkcionális specifikáció -- Viccportál
 
@@ -387,14 +398,25 @@ A felhasználói folyamat ez esetben így néz ki:
 - **Profil kezelése** ↔ K09
 
 ## 11. Fogalomszótár
-**Adminisztrátor (Admin)**: Olyan kiemelt jogosultságú felhasználói szerepkör, aki felelős a beküldött tartalmak (viccek, hozzászólások) ellenőrzéséért, jóváhagyásáért (moderálásáért), a felhasználói jelentések kezeléséért, valamint a „Hét vicce” funkció menedzseléséért.
-**Backend**: A webalkalmazás „motorja”, a szerveren futó, Flask keretrendszerrel megvalósított logika. Felelős az adatbázis-kezelésért, a felhasználói kérések feldolgozásáért, a hitelesítésért és a REST API biztosításáért.
-**Frontend**: A webalkalmazás látható, grafikus felhasználói felülete, amivel a látogatók a böngészőjükön keresztül interakcióba lépnek. A projektben ez a React keretrendszerrel készül, ami dinamikus és gyors felhasználói élményt tesz lehetővé.
-**Felhasználói szerepkör**: A rendszerben egy felhasználó jogosultsági szintjét meghatározó kategória. A portál három szerepkört különböztet meg: Vendég (csak böngészhet), Regisztrált felhasználó (beküldhet, értékelhet) és Adminisztrátor (moderálhat, felügyelhet).
-**Felhasználó által generált tartalom (User-Generated Content - UGC)**: Minden olyan tartalom (viccek, hozzászólások, értékelések), amelyet nem a weboldal üzemeltetője, hanem annak regisztrált felhasználói hoznak létre és küldenek be.
-**"Függő" státusz**: A felhasználók által beküldött viccek alapértelmezett állapota a jóváhagyási folyamatban. Az ilyen státuszú tartalom még nem publikus, az adminisztrátor döntésére vár, hogy megjelenhet-e az oldalon.
-**Moderálás**: Az a folyamat, melynek során az adminisztrátor felülvizsgálja a „függő” státuszú vagy jelentett tartalmakat, és dönt azok közzétételéről, elutasításáról vagy eltávolításáról a weboldal szabályzatának megfelelően.
-**Reszponzív felület**: Olyan webes felület, amely automatikusan igazodik a különböző képernyőméretekhez (pl. mobil, tablet, asztali számítógép), így minden eszközön optimális és könnyen használható megjelenést biztosít.
-**REST API (Application Programming Interface)**: Egy kommunikációs protokoll és architektúra, amelyen keresztül a Frontend (React) és a Backend (Flask) adatokat cserél egymással. Ez biztosítja a két réteg független fejleszthetőségét és a tiszta adatkommunikációt.
-**SQL (Structured Query Language)**: Strukturált lekérdezőnyelv, amelyet a rendszer a relációs adatbázisban (esetünkben SQLite) tárolt adatok kezelésére, lekérdezésére és módosítására használ.
+## Fogalomtár
+
+-   **Adminisztrátor (Admin):** Olyan kiemelt jogosultságú felhasználói szerepkör, aki felelős a beküldött tartalmak (viccek, hozzászólások) ellenőrzéséért, jóváhagyásáért (moderálásáért), a felhasználói jelentések kezeléséért, valamint a „Hét vicce” funkció menedzseléséért.
+
+-   **Backend:** A webalkalmazás „motorja”, a szerveren futó, Flask keretrendszerrel megvalósított logika. Felelős az adatbázis-kezelésért, a felhasználói kérések feldolgozásáért, a hitelesítésért és a REST API biztosításáért.
+
+-   **Frontend:** A webalkalmazás látható, grafikus felhasználói felülete, amivel a látogatók a böngészőjükön keresztül interakcióba lépnek. A projektben ez a React keretrendszerrel készül, ami dinamikus és gyors felhasználói élményt tesz lehetővé.
+
+-   **Felhasználói szerepkör:** A rendszerben egy felhasználó jogosultsági szintjét meghatározó kategória. A portál három szerepkört különböztet meg: Vendég (csak böngészhet), Regisztrált felhasználó (beküldhet, értékelhet) és Adminisztrátor (moderálhat, felügyelhet).
+
+-   **Felhasználó által generált tartalom (User-Generated Content - UGC):** Minden olyan tartalom (viccek, hozzászólások, értékelések), amelyet nem a weboldal üzemeltetője, hanem annak regisztrált felhasználói hoznak létre és küldenek be.
+
+-   **"Függő" státusz:** A felhasználók által beküldött viccek alapértelmezett állapota a jóváhagyási folyamatban. Az ilyen státuszú tartalom még nem publikus, az adminisztrátor döntésére vár, hogy megjelenhet-e az oldalon.
+
+-   **Moderálás:** Az a folyamat, melynek során az adminisztrátor felülvizsgálja a „függő” státuszú vagy jelentett tartalmakat, és dönt azok közzétételéről, elutasításáról vagy eltávolításáról a weboldal szabályzatának megfelelően.
+
+-   **Reszponzív felület:** Olyan webes felület, amely automatikusan igazodik a különböző képernyőméretekhez (pl. mobil, tablet, asztali számítógép), így minden eszközön optimális és könnyen használható megjelenést biztosít.
+
+-   **REST API (Application Programming Interface):** Egy kommunikációs protokoll és architektúra, amelyen keresztül a Frontend (React) és a Backend (Flask) adatokat cserél egymással. Ez biztosítja a két réteg független fejleszthetőségét és a tiszta adatkommunikációt.
+
+-   **SQL (Structured Query Language):** Strukturált lekérdezőnyelv, amelyet a rendszer a relációs adatbázisban (esetünkben SQLite) tárolt adatok kezelésére, lekérdezésére és módosítására használ.
 
