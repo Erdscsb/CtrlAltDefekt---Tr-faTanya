@@ -143,6 +143,45 @@ Ha a jövőben például egy mobilalkalmazást is szeretnénk a portálhoz, az i
 
 # 12. Telepítési terv
 
+A rendszer egy modern webalkalmazás, amely egy szerveroldali (backend) és egy kliensoldali (frontend) komponensből áll. A telepítési folyamat ennek megfelelően két részre bontható: a végfelhasználók számára szükséges hozzáférésre és a szerver oldali komponensek üzembe helyezésére.
+
+## Kliensoldali hozzáférés (Felhasználóknak)
+
+A szoftver egy webes alkalmazás, így a felhasználóknak nem szükséges semmilyen programot telepíteniük a saját eszközeikre. A portál használatához csupán egy internetkapcsolatra és egy modern böngészőprogramra van szükség. A kliensek közvetlenül az interneten keresztül csatlakoznak a webszerverre.
+
+### Támogatott böngészők:
+* Google Chrome (legfrissebb verzió)
+* Mozilla Firefox (legfrissebb verzió)
+* Safari (legfrissebb verzió)
+* Microsoft Edge (legfrissebb verzió)
+
+---
+
+## Szerveroldali telepítés (Üzemeltetőknek)
+
+A szerveroldali komponensek telepítése magában foglalja a backend alkalmazás, a frontend fájlok és az adatbázis beállítását egy webszerveren.
+
+### Backend (Flask API)
+
+1.  **Környezet előkészítése:** Győződjön meg róla, hogy a szerveren telepítve van a megfelelő Python verzió.
+2.  **Forráskód letöltése:** Klónozza a projekt backend repositoryját a szerverre.
+3.  **Függőségek telepítése:** Hozzon létre egy virtuális környezetet, majd telepítse a szükséges Python csomagokat 
+4.  **Konfiguráció:** Állítsa be a környezeti változókat, például az adatbázis elérési útját és a titkosítási kulcsokat.
+5.  **Futtatás:** Indítsa el a Flask alkalmazást egy production-ready WSGI szerverrel (pl. Gunicorn vagy uWSGI), amelyet egy reverse proxy (pl. Nginx) mögé helyez.
+
+### Frontend (React alkalmazás)
+
+1.  **Környezet előkészítése:** Győződjön meg róla, hogy a build folyamathoz szükséges Node.js és npm (vagy yarn) telepítve van.
+2.  **Függőségek telepítése:** A frontend projekt mappájában futtassa az `npm install` parancsot.
+3.  **Production build készítése:** Futtassa az `npm run build` parancsot. Ez létrehoz egy `build` mappát, amely a statikus, optimalizált HTML, CSS és JavaScript fájlokat tartalmazza.
+4.  **Kiszolgálás:** Másolja a `build` mappa tartalmát a webszerver (pl. Nginx) által kiszolgált gyökérkönyvtárba. A webszervert úgy kell konfigurálni, hogy a beérkező kéréseket ezekre a statikus fájlokra irányítsa.
+
+### Adatbázis (SQL)
+
+A projekt alapértelmezetten SQLite adatbázist használ, ami egy szerver nélküli, fájlalapú megoldás. Ebben az esetben nincs szükség külön adatbázis-szerver telepítésére. A Flask alkalmazás automatikusan létrehozza az adatbázisfájlt az első indításkor. Biztosítani kell, hogy az alkalmazásnak legyen írási joga a megadott könyvtárban.
+
+![Telepítési terv](./assets/telepitesi_terv.png)
+
 # 13. Karbantartási terv
 
 ## Cél
