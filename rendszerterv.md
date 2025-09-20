@@ -82,6 +82,63 @@ szabályokat figyelembe véve.
 
 # 10. Implementációs terv
 
+Az alábbi terv részletezi a **Viccportál** fejlesztése során alkalmazott technológiákat, azok felhasználásának módját és az indoklást a technológiai döntések mögött.
+
+---
+
+## Frontend (Kliensoldal)
+
+**Technológiák:** React, JavaScript (ES6+), HTML5, CSS3  
+
+A felhasználói felület egy modern, komponensalapú **Single-Page Application (SPA)** lesz, amelyet a **React** könyvtár segítségével valósítunk meg.  
+A komponensek (pl. viccek listája, regisztrációs űrlap, profiloldal) logikáját JavaScriptben írjuk, a struktúrát HTML5-ben, a megjelenést pedig CSS3-ban, a reszponzivitást szem előtt tartva.
+
+**Miért ezeket használjuk?**  
+A React lehetővé teszi egy gyors, dinamikus és felhasználóbarát felület létrehozását, ahol az oldalak közötti navigáció és az adatok frissítése nem igényel teljes oldaltöltést.  
+A komponensalapú architektúra biztosítja a kód újrafelhasználhatóságát, átláthatóságát és könnyű karbantarthatóságát, ami elengedhetetlen a jövőbeni bővítésekhez.
+
+---
+
+## Backend (Szerveroldal)
+
+**Technológiák:** Python, Flask  
+
+A szerveroldali logikát és az adatkommunikációt egy **Flask alapú REST API** fogja biztosítani.  
+A Python nyelvre épülő Flask keretrendszer felel az adatbázis-műveletek végrehajtásáért, a felhasználói kérések (pl. új vicc beküldése, bejelentkezés) feldolgozásáért, a felhasználói hitelesítésért és a jogosultságkezelésért.  
+A jelszavakat **„sózott” bcrypt hasheléssel** tároljuk a biztonság érdekében.
+
+**Miért ezeket használjuk?**  
+A Flask egy pehelykönnyű, mégis erőteljes keretrendszer, amely ideális választás egy tisztán API funkciót betöltő backendhez. Nem tartalmaz felesleges komponenseket, így a fejlesztés gyors és hatékony.  
+A Python széles körben elterjedt, stabil nyelv, amely támogatja a tiszta kód írását.
+
+---
+
+## Adatbázis
+
+**Technológiák:** SQL, implementációként SQLite  
+
+A felhasználói adatokat, vicceket, értékeléseket és hozzászólásokat egy relációs, SQL-alapú adatbázisban tároljuk.  
+A fejlesztési és kezdeti fázisban az egyszerűsége miatt **SQLite** adatbázismotort használunk, amely egyetlen fájlban tárolja az összes adatot, megkönnyítve a telepítést és a hordozhatóságot.
+
+**Miért ezeket használjuk?**  
+Az SQL adatbázis garantálja az adatok konzisztenciáját és integritását a relációs séma segítségével.  
+Az SQLite tökéletes a projekt indulásához, de a szabványos SQL használata miatt a rendszer később minimális erőfeszítéssel átmigrálható egy nagyobb teljesítményű adatbázis-kezelőre (pl. PostgreSQL, MySQL), amennyiben a terhelés ezt megköveteli.
+
+---
+
+## Architektúra és Kommunikáció
+
+**Technológiák:** REST API, JSON  
+
+A rendszer két fő rétegből áll: a frontendből és a backendből.  
+A két réteg teljesen el van választva egymástól, és kizárólag egy jól definiált REST API-n keresztül kommunikálnak.  
+A frontend HTTP kéréseket küld a backend API végpontjaira, a backend pedig JSON formátumban küldi vissza a válaszokat.
+
+**Miért ezeket használjuk?**  
+Ez a modern, **„fej nélküli” (headless)** architektúra rendkívül rugalmas.  
+Lehetővé teszi a frontend és backend komponensek független fejlesztését, tesztelését és skálázását.  
+Ha a jövőben például egy mobilalkalmazást is szeretnénk a portálhoz, az is csatlakozhatna ugyanerre a REST API-ra, anélkül, hogy a backend logikán változtatni kellene.
+
 # 11. Tesztterv
 
 # 12. Telepítési terv
