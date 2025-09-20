@@ -6,6 +6,8 @@
 
 # 3. Üzleti folyamatok modellje
 
+![Üzleti folyamatok modellje](./assets/uzleti_folyamatok_modellje.png)
+
 # 4. Követelmények
 
 # 5. Funkcionális terv
