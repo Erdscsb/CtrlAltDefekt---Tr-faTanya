@@ -8,6 +8,10 @@ Egy modern, közösségi viccportál React frontenddel, Flask REST API back-endd
   - A projekt célja, érintettek, funkcionális és nem-funkcionális követelmények, jogi/szabványos háttér.
 - Funkcionális specifikáció: [funkspec.md](./funkspec.md)
   - Részletes működés: használati esetek, képernyőtervek, folyamatok, „Hét vicce”, moderáció, statisztikák.
+- Rendszerterv: [rendszerterv.md](./rendszerterv.md)
+  - Műszaki terv: architektúra, adatbázis séma, komponensek közötti kapcsolatok.
+  - Tervek: tesztelési folyamat, telepítési környezet, karbantartási és üzemeltetési stratégia.
+
 
 ## Technológiai stack
 
