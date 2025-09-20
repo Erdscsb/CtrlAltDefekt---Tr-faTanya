@@ -2,6 +2,18 @@
 
 # 1. A rendszer célja
 
+A rendszer célja egy modern, **közösségi alapú, webes viccportál** létrehozása, amely megoldást kínál a humoros tartalmak jelenlegi széttagolt és rendszertelen online megosztására. A platform egy **központi, könnyen kezelhető felületet** biztosít, ahol a felhasználók strukturált formában böngészhetik, kereshetik, megoszthatják és értékelhetik a különböző vicceket.
+
+A portálon három fő felhasználói szerepkör kerül kialakításra:
+
+* **Vendégek:** Böngészhetik és kereshetik a nyilvános vicceket.
+* **Regisztrált felhasználók:** Aktívan részt vehetnek a közösségi életben. Saját vicceket küldhetnek be felülvizsgálatra, értékelhetik és kommentelhetik mások tartalmait, valamint személyes profilt kezelhetnek.
+* **Adminisztrátorok:** Felelnek a tartalom minőségéért, moderálják a beküldött vicceket és hozzászólásokat, valamint statisztikák segítségével felügyelik a portál működését.
+
+---
+
+Fontos szempont, hogy a rendszer **reszponzív kialakítást** kapjon, így asztali számítógépeken, tableteken és mobil eszközökön egyaránt kényelmes felhasználói élményt nyújt. Az alkalmazás fő platformja a web, nem cél natív mobilalkalmazások (pl. iOS, Android) fejlesztése. Összességében a projekt egy olyan **aktív, közösségi teret** kíván létrehozni, amely a felhasználói interakciókra építve egy minőségileg szűrt, hosszú távon fenntartható és folyamatosan bővülő magyar viccadatbázist hoz létre.
+
 # 2. Projektterv
 
 # 3. Üzleti folyamatok modellje
