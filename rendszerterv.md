@@ -144,3 +144,89 @@ Ha a jövőben például egy mobilalkalmazást is szeretnénk a portálhoz, az i
 # 12. Telepítési terv
 
 # 13. Karbantartási terv
+
+## Cél
+A karbantarthatósági terv célja, hogy biztosítsa a Viccportál hosszú távú működését, egyszerű frissíthetőségét, hibajavítását és a folyamatos fejlesztést, minimalizálva a rendszer leállásának kockázatát.
+
+---
+
+## Karbantartás típusai
+
+### 1. Funkcionális karbantartás
+- **Leírás**: Új funkciók hozzáadása, meglévő funkciók bővítése vagy módosítása.  
+- **Eljárás**:
+  - Új funkció fejlesztése külön branch-en (`feature/új_funkció`).
+  - Unit tesztek írása az új funkciókhoz.
+  - Kód review és integráció fő branch-be (pl. `main`).
+  - Staging környezetben tesztelés, majd éles telepítés.
+
+### 2. Hibajavító karbantartás
+- **Leírás**: A felmerülő hibák javítása a backend vagy frontend oldalán.  
+- **Eljárás**:
+  - Hibajegy (issue) rögzítése GitHub-on.
+  - Javítás külön branch-en (`bugfix/hibaleiras`).
+  - Tesztelés unit és integrációs tesztekkel.
+  - Merge a fő branch-be, staging tesztelés után élesítés.
+
+### 3. Biztonsági karbantartás
+- **Leírás**: Biztonsági rések javítása, frissítések alkalmazása.  
+- **Eljárás**:
+  - Backend és frontend függőségek rendszeres frissítése.
+  - Adatbázis szoftver és szerver operációs rendszer frissítése.
+  - Titkos kulcsok, jelszavak és környezeti változók rendszeres ellenőrzése.
+  - GDPR és adatvédelmi előírások folyamatos követése.
+
+### 4. Adatkarbantartás
+- **Leírás**: Adatbázis optimalizálása, mentések készítése, archiválás.  
+- **Eljárás**:
+  - Napi/hetente automatikus adatbázis mentés.
+  - Feltöltött tartalmak (pl. képek, profilképek) mentése.
+  - Régi, inaktív tartalmak archiválása a rendszer teljesítményének javítása érdekében.
+
+---
+
+## Kódminőség biztosítása
+
+- **Dokumentáció**:
+  - Minden funkcióhoz részletes docstring.
+  - API végpontok dokumentálása (pl. Swagger vagy Postman).
+- **Kód review**:
+  - Pull requestek ellenőrzése legalább egy másik fejlesztő által.
+- **Tesztelés**:
+  - Unit tesztek minden backend metódushoz.
+  - Integrációs tesztek frontend-backend kommunikációhoz.
+  - Automatikus CI/CD pipeline használata (pl. GitHub Actions).
+
+---
+
+## Verziókezelés
+
+- **Git használata** a forráskód nyomon követésére.
+- Minden csapattagnak külön branch. Szerepkörök előre eggyeztetése.
+- Verzió címkézés minden éles release-nél (pl. v1.0.0).
+
+---
+
+## Monitoring és hibakövetés
+
+- **Logolás**:
+  - Flask backend logok naplózása.
+  - Frontend hibák rögzítése (pl. Sentry).
+- **Értesítések**:
+  - Kritikus hibák és biztonsági események emailben adminnak.
+- **Rendszeres ellenőrzés**:
+  - Teljesítmény és terhelés monitoring (pl. CPU, memória, válaszidő).
+  - Kliensoldali hibák figyelése.
+
+---
+
+## Karbantartási ütemterv
+
+| Típus | Gyakoriság | Feladat |
+|-------|------------|---------|
+| Funkcionális | Igény szerint | Új funkciók implementálása, tesztelése |
+| Hibajavítás | Hiba esetén | Hiba felderítése, javítás, tesztelés |
+| Biztonsági | Havonta | Függőségfrissítések, rendszer- és adatvédelmi ellenőrzés |
+| Adatkarbantartás | Hetente | Adatbázis mentés, archiválás, optimalizálás |
+
+![Karbantartási terv](./assets/karbantartasi_terv.png)
