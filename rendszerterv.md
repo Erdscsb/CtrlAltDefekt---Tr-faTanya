@@ -16,6 +16,51 @@ Fontos szempont, hogy a rendszer **reszponzív kialakítást** kapjon, így aszt
 
 # 2. Projektterv
 
+## Projektszerepkörök, felelősségek
+
+A projektet a **CtrlAltDefekt** csapat fejleszti.
+
+**Projektszerepkörök, felelősségek:**
+
+* **Scrum Master:** Tusnádi Szabolcs
+* **Product Owner:** Erdős Csaba
+
+**Projektmunkások és felelősségek:**
+
+* **Backend fejlesztő:** Lovas Gergő
+    * **Feladata:** A szerveroldali logika és a REST API fejlesztése Flask keretrendszerrel. Felelős az SQL adatbázis-struktúra kialakításáért, a felhasználói adatok biztonságos kezeléséért (hitelesítés, jelszótárolás), valamint a viccek feltöltéséhez és moderálásához szükséges szerveroldali funkciók létrehozásáért.
+* **Frontend fejlesztő:** Jóni Attila
+    * **Feladata:** A kliensoldali, reszponzív felhasználói felület (UI) megvalósítása React keretrendszerrel. Felelős a dizájn alapján a komponensek felépítéséért, a backend API-val való zökkenőmentes kommunikáció biztosításáért, valamint a magas szintű felhasználói élmény kialakításáért mobil, tablet és asztali nézeteken egyaránt.
+
+---
+
+## Ütemterv
+
+Az alábbi ütemterv a specifikációban meghatározott fő funkciókat bontja le feladatokra.
+
+| Funkció / Story | Feladat / Task | Prioritás | Becslés | Aktuális becslés | Eltelt idő | Hátralévő idő |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **Tervezési fázis** | Követelményspecifikáció | 0 | 12 | 12 | 12 | 0 |
+| | Funkcionális specifikáció | 0 | 12 | 12 | 12 | 0 |
+| | Rendszerterv | 0 | 16 | 16 | 16 | 0 |
+| **Alaparchitektúra** | Adatmodell megtervezése | 0 | 8 | 8 | 0 | 8 |
+| | SQL adatbázis létrehozása | 1 | 4 | 4 | 0 | 4 |
+| | Flask Backend alapok (API váz) | 1 | 12 | 12 | 0 | 12 |
+| | React Frontend alapok (projektstruktúra) | 1 | 8 | 8 | 0 | 8 |
+| **Felhasználói fiókok (K01)** | Regisztrációs felület (UI) | 1 | 6 | 6 | 0 | 6 |
+| | Bejelentkezési felület (UI) | 1 | 4 | 4 | 0 | 4 |
+| | Backend logika (regisztráció, login) | 1 | 12 | 12 | 0 | 12 |
+| | Felhasználói profil oldal (K09) | 2 | 8 | 8 | 0 | 8 |
+| **Tartalomkezelés (K02, K03)** | Viccek böngészése, keresése | 1 | 10 | 10 | 0 | 10 |
+| | Új vicc feltöltése űrlap | 2 | 6 | 6 | 0 | 6 |
+| | Viccek státuszának kezelése (backend) | 2 | 8 | 8 | 0 | 8 |
+| **Közösségi funkciók (K04, K05)** | Értékelés ('like') funkció | 2 | 8 | 8 | 0 | 8 |
+| | Hozzászólás szekció | 3 | 12 | 12 | 0 | 12 |
+| | Tartalom jelentése funkció | 3 | 6 | 6 | 0 | 6 |
+| **Admin felület (K06, K07, K08)** | Moderációs felület | 2 | 16 | 16 | 0 | 16 |
+| | "A hét vicce" funkció | 3 | 8 | 8 | 0 | 8 |
+| | Statisztikai modul | 3 | 12 | 12 | 0 | 12 |
+
 # 3. Üzleti folyamatok modellje
 
 ![Üzleti folyamatok modellje](./assets/uzleti_folyamatok_modellje.png)
