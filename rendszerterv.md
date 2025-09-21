@@ -129,6 +129,36 @@ Validációk:
 
 # 6. Fizikai környezet
 
+Célplatform:
+- Webes alkalmazás: modern böngészők (Chrome, Firefox, Edge, Safari) aktuális verziók.
+- Reszponzív működés mobilon és tableten.
+
+Hálózati környezet:
+- Backend REST API HTTP(S) felett.
+- HTTPS kötelező prod környezetben.
+- Tűzfal szabályok: 80/443 bejövő a reverse proxy-ra (prod), belső kommunikáció API és DB között lokális/host-szinten.
+
+Infrastruktúra (alap):
+- Fejlesztői környezet: lokális gép (Node.js, Python, SQLite).
+- Teszt/Stage: egy gépes vagy konténeres környezet 
+
+Engedélyezések:
+- Portok: 3000 (React dev), 5000 (Flask dev), 80/443 (prod).
+- Nincsenek megvásárolt komponensek; nyílt forrású könyvtárak (licencek ellenőrzése).
+
+Fejlesztői eszközök:
+- Szerkesztők/IDE: VS Code (Prettier, ESLint), PyCharm/VS Code Python.
+- Csomagkezelés: npm/yarn pnpm (frontend), pip/pipenv/poetry (backend).
+- Build/Run: React scripts/Vite, Flask CLI vagy gunicorn (prod).
+- Adatbázis: SQLite CLI, DB Browser for SQLite.
+- Verziókezelés: Git + GitHub/GitLab.
+- Tesztelés: Jest/RTL, Cypress/Playwright (frontend); pytest (backend).
+- Dokumentáció: Markdown, OpenAPI/Swagger (backend).
+- Konténer (opcionális): Docker, docker-compose.
+
+---
+
+
 # 7. Absztrakt domain modell
 
 Fő entitások és kapcsolatok (rövid leírás):
