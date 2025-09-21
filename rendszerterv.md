@@ -89,6 +89,101 @@ Integritási szabályok:
 ![UML terv](./assets/uml.png)
 # 8. Architekturális terv
 
+Áttekintés:
+- Háromrétegű webalkalmazás: React frontend (SPA), Flask REST API, SQLite adatbázis.
+- Frontend és backend teljesen elkülönített; JSON-alapú kommunikáció.
+- Auth: JWT (HttpOnly cookie vagy Authorization header, környezetfüggően), role-based access control.
+
+Backend (Flask):
+- Struktúra:
+  - app/__init__.py (app factory)
+  - app/config.py (ENV alapú konfiguráció)
+  - app/models/*.py (SQLAlchemy ORM entitások)
+  - app/schemas/*.py (pydantic/marshmallow validáció)
+  - app/routes/*.py (blueprintek: auth, jokes, comments, votes, reports, admin, stats)
+  - app/services/*.py (üzleti logika: moderation, weekly_pick, stats)
+  - app/repositories/*.py (adat-hozzáférési réteg)
+  - app/security/*.py (auth, rate limiting, password hashing)
+  - app/utils/*.py (pagination, filters, error handling)
+- Technológiák:
+  - Flask, Flask-RESTful vagy Flask Blueprint + flask-jwt-extended
+  - SQLAlchemy (SQLite driver), Alembic migrációk (későbbi RDBMS váltáshoz)
+  - bcrypt/argon2 jelszóhash
+  - Marshmallow/Pydantic séma validáció
+  - Swagger/OpenAPI (flasgger vagy apispec) – API doksi
+- Fő végpontok (minták):
+  - Auth: POST /auth/register, POST /auth/login, POST /auth/logout, POST /auth/refresh
+  - Users: GET /me, PATCH /me
+  - Jokes: GET /jokes?query=&category=&tag=&sort=&page=, GET /jokes/{id}, POST /jokes, PATCH /jokes/{id}, DELETE /jokes/{id}
+  - Votes: POST /jokes/{id}/vote, DELETE /jokes/{id}/vote
+  - Comments: GET /jokes/{id}/comments, POST /jokes/{id}/comments, PATCH /comments/{id}, DELETE /comments/{id}
+  - Reports: POST /reports (joke/comment), GET /admin/reports, PATCH /admin/reports/{id}
+  - Moderation: GET /admin/jokes/pending, POST /admin/jokes/{id}/approve, POST /admin/jokes/{id}/reject, POST /admin/jokes/{id}/deactivate
+  - Weekly pick: GET /weekly, GET /weekly/archive, POST /admin/weekly (kijelölés)
+  - Stats: GET /admin/stats?from=&to=
+- Biztonság:
+  - Role-based access control (decoratorok: @require_user, @require_admin)
+  - Input sanitization, XSS/SQLi védelem (ORM + escaping)
+  - Rate limiting (pl. Flask-Limiter) a kritikus végpontokra
+  - CORS kontroll (frontend domain)
+  - CSRF védelem, ha cookie alapú auth
+- Hibatűrés és naplózás:
+  - Strukturált log (JSON) prod-ban
+  - Hiba központi kezelő (HTTP 4xx/5xx egységes formátum)
+  - AuditLog írás admin akciókra és moderációra
+
+Web kliens (React):
+- Struktúra:
+  - src/
+    - app/ (router, store, providers)
+    - pages/ (Home, Browse, JokeDetails, SubmitJoke, Profile, Admin/*)
+    - components/ (JokeCard, VoteButton, CommentList, ReportModal, Filters)
+    - features/ (auth, jokes, comments, reports, weekly, stats)
+    - services/ (api client – axios/fetch wrapper)
+    - hooks/, utils/, styles/
+- Technológiák:
+  - React + React Router
+  - Állapotkezelés: Redux Toolkit / Zustand / React Query (ajánlott React Query az API cache-hez)
+  - UI: saját komponensek + utility CSS (Tailwind) vagy MUI (opcionális)
+  - Formok: React Hook Form + Zod/Yup validáció
+  - i18n (opcionális, magyar alap)
+- Biztonság a kliensen:
+  - Token tárolás: HttpOnly cookie preferált, vagy memóriában (XSS kockázat csökkentése)
+  - Kimeneti escaping, veszélyes HTML tiltása (kommenteknél, viccek szövegénél plain text)
+- UX alapelvek:
+  - Reszponzív rácsszerkezet, mobil-first
+  - Üzenetek/toastok a műveletekhez (siker/hiba)
+  - Hozzáférhetőség: fókuszkezelés, aria-label-ek, kontraszt
+
+Adatbázis (SQLite):
+- Előny: egyszerű, beágyazott, dev gyors; később migrálható PostgreSQL-re.
+- Sématervezés az Absztrakt domain modell szerint (User, Joke, Comment, Vote, Report, Category, Tag, JokeTag, WeeklyPick, AuditLog).
+- Indexek: jokes(title), votes(joke_id,user_id unique), comments(joke_id, created_at), reports(status), weekly_pick(week_start, week_end unique).
+
+Telepítési architektúra:
+- Dev: frontend (npm start) + backend (flask run) + SQLite file.
+- Prod (ajánlott): reverse proxy (nginx/caddy) → gunicorn + Flask → SQLite fájl (szükség esetén háttértár lock-beállítások); vagy Docker-compose: web, api, (később db).
+- Környezeti változók: SECRET_KEY, JWT_SECRET, DATABASE_URL, CORS_ORIGIN, LOG_LEVEL, ADMIN_EMAIL stb.
+
+API kommunikáció:
+- JSON request/response.
+- Hibák: egységes objektum { error: { code, message, details } }
+- Paginálás: ?page=&page_size=; válasz meta: { items, page, page_size, total }
+
+Teljesítmény és cache:
+- Lista végpontoknál indexek + limit/offset.
+- React Query cache kliens oldalon.
+- Később bővítés: HTTP cache header-ek, ETag/If-None-Match.
+
+Migrálhatóság:
+- ORM + Alembic migrációs script-ek előkészítése.
+- Absztrakciós réteg a repository-kban (SQL-agnosztikus logika).
+
+Monitoring/Observability (később):
+- Alapszintű request logok, error rate.
+- Egészségügyi végpont: GET /health (DB elérhetőség ellenőrzése).
+
+
 # 9. Adatbázis terv
 
 A Viccportál adatbázisának célja a felhasználói adatok, a viccek, a közösségi
@@ -197,8 +292,6 @@ A frontend HTTP kéréseket küld a backend API végpontjaira, a backend pedig J
 Ez a modern, **„fej nélküli” (headless)** architektúra rendkívül rugalmas.  
 Lehetővé teszi a frontend és backend komponensek független fejlesztését, tesztelését és skálázását.  
 Ha a jövőben például egy mobilalkalmazást is szeretnénk a portálhoz, az is csatlakozhatna ugyanerre a REST API-ra, anélkül, hogy a backend logikán változtatni kellene.
-
-# 11. Tesztterv
 
 # 11. Tesztterv
 
