@@ -22,6 +22,35 @@ Fontos szempont, hogy a rendszer **reszponzív kialakítást** kapjon, így aszt
 
 # 4. Követelmények
 
+A programnak nagyvonalakban az alábbi képességeket kell teljesítenie:
+- Felhasználók regisztrációja és biztonságos bejelentkezése.
+- Viccek böngészése, keresése, szűrése (kategória, címkék, népszerűség).
+- Viccek beküldése (felhasználó), jóváhagyása (admin), szerkesztése/törlése (saját).
+- Értékelés (like/dislike vagy upvote), hozzászólás, tartalom-jelentés.
+- Moderáció (jelentések kezelése, ideiglenes inaktiválás, törlés).
+- „Hét vicce” admin általi kijelölése és kiemelt megjelenítés.
+- Statisztikai kimutatások (legtöbbet értékelt viccek, legaktívabb felhasználók, időszaki bontások).
+- Profiloldal (saját adatok, saját viccek, aktivitások).
+- Naplózás és audit események (moderációs események, be-/kijelentkezés, admin akciók).
+
+Funkcionális követelmények:
+- Felhasználói fiókkezelés (regisztráció, e-mail/jelszó, jelszó reset).
+- Jogosultságkezelés (vendég, felhasználó, admin).
+- Vicc CRUD (Create saját, Read mindenki, Update/Delete saját vagy admin).
+- Keresés/szűrés/paginálás API-k szövegre, címkére, kategóriára, időszakra.
+- Interakciók: értékelés (idempotens, felhasználónként 1 szavazat), kommentelés, jelentés.
+- Moderációs munkaáram (beküldött viccek -> függő -> jóváhagyott/elutasított).
+- „Hét vicce” kijelölés és publikáció dátumhoz kötve.
+- Statisztikai végpontok és admin dashboard komponensek.
+- Értesítések a kliens felé (pl. sikeres beküldés, moderációs döntés megjelenítése UI-ban).
+
+Nem funkcionális követelmények:
+- Biztonság: jelszavak sózott-hash-elt tárolása (bcrypt/argon2), JWT alapú auth, CSRF védelem a szükséges pontokon, input validáció és sanitization.
+- Adatvédelem: a felhasználók nem férhetnek hozzá mások személyes adataihoz a nyilvános mezőkön (megjelenített név, azonosító) túl; hozzáférés-naplózás admin akciókhoz.
+- Skálázhatóság: horizontális skálázás előkészítése (stateless API, külső session-mentesség), migrálhatóság SQLite-ról PostgreSQL-re.
+- Megbízhatóság: API-k determinisztikus válaszai, input- és állapotvalidáció; hibatűrés alap szintje (graceful error handling).
+
+
 # 5. Funkcionális terv
 
 # 6. Fizikai környezet
