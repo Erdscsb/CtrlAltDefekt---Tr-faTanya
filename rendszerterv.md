@@ -200,6 +200,75 @@ Ha a jövőben például egy mobilalkalmazást is szeretnénk a portálhoz, az i
 
 # 11. Tesztterv
 
+# 11. Tesztterv
+
+## Tesztelés célja
+A tesztelés során ellenőrizzük, hogy a Viccportál minden funkciója a specifikációban meghatározott módon működik-e.  
+A vizsgálat kiterjed a különálló komponensekre (backend, adatbázis, kliensoldali megjelenítés), ezek integrációjára, valamint a felhasználói élményre különböző környezetekben.  
+A cél, hogy a rendszer stabil, biztonságos és könnyen használható legyen.  
+
+---
+
+## Tesztelési szintek
+
+### Egységtesztelés (Unit test)
+- A fejlesztés közben minden olyan metódushoz és osztályhoz készülnek tesztesetek, ahol kritikus a helyes működés.  
+- Példák: jelszó-ellenőrzés, adatbázis-lekérdezések, bejelentkezési folyamat.  
+- Cél: magas kódlefedettség, hibák korai kiszűrése.  
+
+### Integrációs tesztelés
+- Ellenőrzi, hogy a különböző modulok összekapcsolva is helyesen működnek-e.  
+- Példák:  
+  - A regisztrációs űrlap adatainak mentése bekerül-e az adatbázisba.  
+  - Egy értékelés leadása helyesen frissíti-e a vicc átlagpontszámát.  
+
+### Rendszertesztelés
+- A teljes portál működésének átfogó vizsgálata.  
+- Ellenőrzi, hogy a funkcionális specifikációban szereplő összes funkció elérhető és hibamentes.  
+
+### Alfa teszt
+- Belső tesztelési fázis, amelyet a fejlesztőcsapat végez.  
+- Tesztkörnyezetek:  
+  - Böngészők: Chrome, Firefox, Safari, Opera  
+  - Mobil: Android 8.0+, iOS 13+  
+
+### Béta teszt
+- Külső felhasználókkal zajlik.  
+- A visszajelzések alapján derülnek ki a használhatósági hibák és a teljesítményproblémák.  
+- Tesztidő: 1 hét (szükség esetén meghosszabbítható).  
+
+---
+
+## Tesztelendő fő funkciók
+
+### Felhasználói kezelés
+- Regisztráció: új fiók létrehozása, hibás adatok kezelése.  
+- Bejelentkezés: helyes adatokkal sikeres belépés, hibás adatoknál figyelmeztetés.  
+
+### Tartalom kezelés
+- Viccek feltöltése: bejelentkezett felhasználó új viccet tudjon hozzáadni.  
+- Értékelés: minden felhasználó egy viccre egyszer szavazhat.  
+- Kommentelés: hozzászólások írása, hibás input esetén hibaüzenet.  
+
+### Böngészés és megjelenítés
+- Viccek listázása és szűrése (legújabb, legnépszerűbb, legjobb értékelés).  
+- Reszponzív működés különböző képernyőméreteken (1280x720, 1366x768, 1920x1080).  
+
+### Admin funkciók
+- Jelentett viccek áttekintése és kezelése.  
+- Felhasználók tiltása.  
+- Nem megfelelő tartalom törlése.  
+
+---
+
+## Tesztelési folyamat
+1. **Fejlesztés közbeni tesztelés** – egység- és integrációs tesztek folyamatos futtatása.  
+2. **Belső átvizsgálás (alfa teszt)** – a csapat tagjai kipróbálják a funkciókat több környezetben.  
+3. **Külső próba (béta teszt)** – meghívott felhasználók visszajelzéseket adnak a használhatóságról.  
+4. **Hibajavítás és újratesztelés** – a hibák kijavítása után újabb körben ellenőrizzük a rendszer stabilitását. 
+
+![Teszt terv](./assets/tesztterv.png)
+
 # 12. Telepítési terv
 
 A rendszer egy modern webalkalmazás, amely egy szerveroldali (backend) és egy kliensoldali (frontend) komponensből áll. A telepítési folyamat ennek megfelelően két részre bontható: a végfelhasználók számára szükséges hozzáférésre és a szerver oldali komponensek üzembe helyezésére.
