@@ -28,6 +28,65 @@ Fontos szempont, hogy a rendszer **reszponzív kialakítást** kapjon, így aszt
 
 # 7. Absztrakt domain modell
 
+## 7. Absztrakt domain modell
+
+Fő entitások és kapcsolatok (rövid leírás):
+
+- User (Felhasználó)
+  - id, email (egyedi), password_hash, display_name, role (guest/user/admin), created_at, status (active/suspended/deleted), avatar_url (opcionális)
+  - Kapcsolatok: has-many Jokes, has-many Comments, has-many Votes, has-many Reports
+
+- Joke (Vicc)
+  - id, title, body, author_id (User), status (pending/approved/rejected/inactive/deleted), created_at, approved_at, category_id (opcionális), tags (sok-sok Tag kapcsolattal)
+  - Derivált mezők: score (szavazatok összesítése), comments_count
+  - Kapcsolatok: belongs-to User, has-many Comments, has-many Votes, has-many Reports
+
+- Comment (Hozzászólás)
+  - id, joke_id, author_id, body, status (visible/hidden/deleted), created_at
+  - Kapcsolatok: belongs-to User, belongs-to Joke, has-many Reports
+
+- Vote (Szavazat)
+  - id, joke_id, user_id, value (+1/-1 vagy like boolean), created_at
+  - Unikális: (joke_id, user_id)
+
+- Report (Jelentés)
+  - id, target_type (joke/comment), target_id, reporter_id, reason (enum), note (szöveg), status (new/under_review/closed), created_at, closed_at, resolution (enum)
+
+- Category (Kategória)
+  - id, name (egyedi), description, order_index
+  - Kapcsolatok: has-many Jokes
+
+- Tag (Címke)
+  - id, name (egyedi), slug
+  - Kapcsolatok: many-to-many Jokes (JokeTag pivot)
+
+- WeeklyPick (Hét vicce)
+  - id, joke_id, week_start (date), week_end (date), created_by (admin_id), created_at
+  - Egy hétre egy rekord (egyedi constraint a hét intervallumra)
+
+- AuditLog (Audit napló)
+  - id, actor_id (User/admin), action (enum/string), target_type, target_id, metadata (JSON), created_at
+
+Kapcsolati összefoglaló:
+- User 1—N Joke
+- User 1—N Comment
+- User 1—N Vote
+- User 1—N Report
+- Joke 1—N Comment
+- Joke 1—N Vote
+- Joke 1—N Report
+- Joke N—M Tag (JokeTag)
+- Joke N—1 Category
+- WeeklyPick 1—1 Joke (hétre egy kijelölt vicc)
+- AuditLog N—1 User (actor)
+
+Integritási szabályok:
+- Vicc csak approved státuszban jelenhet meg nyilvánosan.
+- Report célpontja létező Joke/Comment lehet; lezáráskor resolution kitöltendő.
+- Vote egyedisége (joke_id, user_id) páron.
+- WeeklyPick hét intervallumonként legfeljebb egy rekord.
+
+![UML terv](./assets/uml.png)
 # 8. Architekturális terv
 
 # 9. Adatbázis terv
