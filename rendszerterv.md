@@ -53,6 +53,80 @@ Nem funkcionális követelmények:
 
 # 5. Funkcionális terv
 
+Rendszerszereplők:
+- Vendég (auth nélküli)
+- Regisztrált felhasználó
+- Adminisztrátor
+
+Rendszerhasználati esetek és lefutásaik:
+
+Vendég:
+- Böngészés: főoldal, „Hét vicce”, viccek listája, részletek megtekintése.
+- Keresés és szűrés: kategória/címke/népszerűség/időszak szerint, lapozással.
+- Regisztráció/bejelentkezés kezdeményezése.
+- Hibák és jogosultsághiány esetén átirányítás loginra.
+![Vendeg-jogok](./assets/vendeg-jogok.png)
+Regisztrált felhasználó:
+- Profil megtekintése és szerkesztése (megjelenített név, avatar, bio).
+- Vicc beküldése: űrlap (cím, szöveg, kategória, címkék), státusz = „függő”.
+- Saját viccek szerkesztése/törlése (csak függő vagy jóváhagyott, audit naplózás).
+- Értékelés: upvote/downvote (vagy like), egy felhasználó egy szavazat, módosítható.
+- Hozzászólás: létrehozás, szerkesztés/törlés (saját), jelentés.
+- Tartalom jelentése: kategorizált okkal (sértő, spam, jogsértő stb.), rövid indoklással.
+- „Hét vicce” megtekintése és archívum lapozása.
+- Fiók törlésének kezdeményezése (GDPR), saját személyes adatok exportja (plaintext/JSON).
+![Regisztrált-jogok](./assets/regisztralt-jogok.png)
+Adminisztrátor:
+- Moderációs queue: „Függő” viccek listája, előnézet, jóváhagy/elutasít (indok).
+- Jelentések kezelése: viccek/kommentek ideiglenes inaktiválása, végleges törlés.
+- Felhasználó-kezelés: fiók felfüggesztése (átmeneti), törlése súlyos jogsértésnél (audit).
+- „Hét vicce” kiválasztása: heti időablak szűrés, kézi kijelölés, ütemezett publikáció.
+- Statisztikák: időszakos metrikák (feltöltések száma, aktív felhasználók, értékelések), top viccek.
+- Napló megtekintése: moderációs és admin akciók audit trailje (read-only UI).
+- Rendszerbeállítások: kategóriák/címkék adminisztrációja (opcionális).
+![Adminisztrátori-jogok](./assets/admin-jogok.png)
+Menü-hierarchiák:
+
+BEJELENTKEZÉS/REGISZTRÁCIÓ
+- Bejelentkezés
+- Regisztráció
+- Elfelejtett jelszó
+- Adatvédelmi tájékoztató / Felhasználási feltételek
+
+FŐMENÜ (Vendég)
+- Főoldal (Hét vicce + friss viccek)
+- Böngészés (szűrők)
+- Keresés
+- Bejelentkezés / Regisztráció
+
+FŐMENÜ (Felhasználó)
+- Főoldal
+- Böngészés / Keresés
+- Vicc feltöltése
+- Profilom (saját viccek, adatok)
+- Kijelentkezés
+
+ADMIN MENÜ
+- Moderációs várólista
+- Jelentések
+- Hét vicce
+- Statisztikák
+- Kategóriák/Címkék (opcionális)
+- Naplók (audit)
+
+Állapotgépek (röviden):
+- Vicc státusz: Függő -> Jóváhagyott | Elutasított | Inaktivált | Törölt
+- Jelentés státusz: Új -> Vizsgálat alatt -> Lezárt (intézkedéssel/indoklással)
+- Szavazat: Nincs -> Like/Dislike (törölhető/módosítható)
+
+Validációk:
+- Vicc: kötelező cím (max 100-150 karakter), kötelező szöveg (max 10-20k karakter), tiltott szavak szűrése (alap), duplikátum ellenőrzés (heurisztika).
+- Komment: max 2-3k karakter.
+- Fiók: e-mail formátum, jelszó erősség (min hossz, szám/betű kombó), név/alias megengedett karakterei.
+
+---
+
+
 # 6. Fizikai környezet
 
 # 7. Absztrakt domain modell
