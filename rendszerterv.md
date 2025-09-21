@@ -28,8 +28,6 @@ Fontos szempont, hogy a rendszer **reszponzív kialakítást** kapjon, így aszt
 
 # 7. Absztrakt domain modell
 
-## 7. Absztrakt domain modell
-
 Fő entitások és kapcsolatok (rövid leírás):
 
 - User (Felhasználó)
