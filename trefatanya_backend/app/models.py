@@ -37,16 +37,14 @@ class Ertekeles(db.Model):
     __tablename__ = 'Ertekeles'
     
     id = db.Column(db.Integer, primary_key=True)
-    tipus = db.Column(db.String(50), nullable=False) # e.g., 'upvote', 'downvote'
+    tipus = db.Column(db.String(50), nullable=False)
     datum = db.Column(db.String(50), nullable=False, default=current_time_iso)
     
-    # Foreign Keys
     ertekeles_felhasznalo_id = db.Column(
         db.Integer, db.ForeignKey('Felhasznalo.id', ondelete='CASCADE'), nullable=False)
     ertekelo_vicc_id = db.Column(
         db.Integer, db.ForeignKey('Vicc.id', ondelete='CASCADE'), nullable=False)
         
-    # Composite Unique Constraint (User can only rate a joke once)
     __table_args__ = (
         db.UniqueConstraint('ertekeles_felhasznalo_id', 'ertekelo_vicc_id'),
     )
