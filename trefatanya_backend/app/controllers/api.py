@@ -11,9 +11,16 @@ def list_jokes():
     """Endpoint to return a list of all jokes."""
 
     jokes = db.session.query(
-        Vicc.id, Vicc.cim, Vicc.szoveg, Vicc.statusz, Vicc.letrehozas_datum,
+        Vicc.id, 
+        Vicc.cim, 
+        Vicc.szoveg, 
+        Vicc.statusz, 
+        Vicc.letrehozas_datum,
         Felhasznalo.felhasznalonev.label('bekuldo_neve')
-    ).join(Felhasznalo, Vicc.bekuldo_id == Felhasznalo.id).all()
+    ).outerjoin(
+        Felhasznalo, 
+        Vicc.bekuldo_id == Felhasznalo.id
+    ).all()
 
     jokes_list = [
         {
