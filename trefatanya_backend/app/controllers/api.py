@@ -5,6 +5,40 @@ from app.models import Vicc, Felhasznalo
 # Create a Blueprint for our API routes
 api_bp = Blueprint('api', __name__)
 
+# Endpoint: GET /api/v1/jokes/<joke_id>
+@api_bp.route('/jokes/<int:joke_id>', methods=['GET'])
+def get_single_joke(joke_id):
+    """Endpoint to return a single joke by its ID, with submitter details."""
+    
+    # Use the ORM query to fetch the specific joke and join the user info
+    joke = db.session.query(
+        Vicc.id, 
+        Vicc.cim, 
+        Vicc.szoveg, 
+        Vicc.statusz, 
+        Vicc.letrehozas_datum,
+        Felhasznalo.felhasznalonev.label('bekuldo_neve')
+    ).outerjoin(
+        Felhasznalo, 
+        Vicc.bekuldo_id == Felhasznalo.id
+    ).filter(Vicc.id == joke_id).first()
+
+    if not joke:
+        return jsonify({"error": f"Joke with ID {joke_id} not found."}), 404
+
+    joke_data = {
+        'id': joke.id,
+        'cim': joke.cim,
+        'szoveg': joke.szoveg,
+        'statusz': joke.statusz,
+        'letrehozas_datum': joke.letrehozas_datum,
+        'bekuldo_neve': joke.bekuldo_neve
+    }
+
+    return jsonify(joke_data)
+
+
+
 # Endpoint: GET /api/v1/jokes
 @api_bp.route('/jokes', methods=['GET'])
 def list_jokes():
@@ -20,7 +54,7 @@ def list_jokes():
     ).outerjoin(
         Felhasznalo, 
         Vicc.bekuldo_id == Felhasznalo.id
-    ).all()
+    ).filter(Vicc.statusz != 'deleted').all()
 
     jokes_list = [
         {
