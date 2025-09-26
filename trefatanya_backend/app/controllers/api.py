@@ -1,5 +1,5 @@
 from flask import Blueprint, request, jsonify, abort
-from app.__init__ import db
+from app import db
 from app.models import Vicc, Felhasznalo
 
 # Create a Blueprint for our API routes

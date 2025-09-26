@@ -1,5 +1,5 @@
+from . import db
 from datetime import datetime
-from .__init__ import db
 
 # Helper function to get the current time in the required format
 def current_time_iso():

@@ -2,32 +2,30 @@ from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
 from .config import Config
 
-# Initialize SQLAlchemy outside of the function so it can be imported by models.py
 db = SQLAlchemy()
 
 def create_app(config_class=Config):
     app = Flask(__name__, instance_relative_config=True)
     app.config.from_object(config_class)
 
-    # 1. Initialize Extensions
-    db.init_app(app) # Attach the db object to the app
+    # 1. INITIALIZE DB WITH APP
+    db.init_app(app) 
 
-    # 2. Register Blueprints (Controllers)
+    # 2. Register Blueprints (Crucial: api.py must not rely on db.init_app to run)
     from app.controllers.api import api_bp
     app.register_blueprint(api_bp, url_prefix='/api/v1')
 
-    # 3. Create the instance folder if it doesn't exist
+    # 3. Create instance folder
     try:
         import os
         os.makedirs(app.instance_path)
     except OSError:
         pass
 
-    # *** Database Creation Logic ***
-    # This context is needed to run database commands
+    # 4. Create Tables within the application context
     with app.app_context():
-        from . import models
-        
+        # *** Import models here, AFTER db.init_app() has run. ***
+        from . import models 
         db.create_all() 
         
     return app
