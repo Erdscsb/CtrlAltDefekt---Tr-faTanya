@@ -37,7 +37,36 @@ def get_single_joke(joke_id):
 
     return jsonify(joke_data)
 
+# Endpoint: DELETE /api/v1/jokes/<joke_id>
+@api_bp.route('/jokes/<int:joke_id>', methods=['DELETE'])
+def soft_delete_joke(joke_id):
+    """Endpoint to soft delete a joke by setting its status to 'deleted'."""
+    
+    # 1. Find the joke by ID
+    joke = Vicc.query.get(joke_id)
 
+    if not joke:
+        return jsonify({"error": f"Joke with ID {joke_id} not found."}), 404
+
+    # 2. Check current status (Optional: Prevent deleting already deleted items)
+    if joke.statusz == 'deleted':
+        return jsonify({"message": f"Joke ID {joke_id} is already marked as deleted."}), 200
+
+    try:
+        # 3. Update the status
+        joke.statusz = 'deleted'
+        
+        # 4. Commit the change to the database
+        db.session.commit()
+        
+        return jsonify({
+            "message": f"Joke ID {joke_id} has been successfully soft-deleted.",
+            "new_status": joke.statusz
+        }), 200
+
+    except Exception as e:
+        db.session.rollback()
+        return jsonify({"error": "Failed to update joke status."}), 500
 
 # Endpoint: GET /api/v1/jokes
 @api_bp.route('/jokes', methods=['GET'])
