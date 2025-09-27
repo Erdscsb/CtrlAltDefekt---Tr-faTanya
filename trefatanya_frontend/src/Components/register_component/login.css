@@ -1,0 +1,203 @@
+/* register.css */
+
+/* Alap stílusok a regisztrációs űrlap tárolójához */
+.register-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Teljes képernyőmagasságot kitölti vertikálisan */
+    background-color: #EFF5D2; /* Nagyon világos sárgászöld háttér */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 20px; /* Belső térköz minden oldalon */
+    box-sizing: border-box; /* Padding nem növeli a box méretét */
+}
+
+/* Maga a regisztrációs kártya/form */
+.register-form-card {
+    background-color: white; /* Tiszta fehér kártya háttér */
+    padding: 40px;
+    border-radius: 12px; /* Lágyan lekerekített sarkok */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1); /* Lágy árnyék */
+    width: 100%;
+    max-width: 450px; /* Maximális szélesség asztalon */
+    text-align: center;
+    box-sizing: border-box;
+}
+
+/* Cím stílusai */
+.register-form-card h2 {
+    color: #556B2F; /* Sötét olívazöld cím */
+    margin-bottom: 30px;
+    font-size: 2.2em;
+    font-weight: 700;
+}
+
+/* Form csoportok (label + input) */
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block; /* A label legyen külön sorban */
+    margin-bottom: 8px;
+    color: #556B2F; /* Sötét olívazöld label szöveg */
+    font-weight: 600;
+    font-size: 0.95em;
+}
+
+/* Input mezők */
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"] {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #C6D870; /* Világos olívazöld keret */
+    border-radius: 8px; /* Lekerekített input mezők */
+    font-size: 1.05em;
+    color: #556B2F; /* Sötét olívazöld szöveg az inputban */
+    background-color: #F8FBF0; /* Nagyon enyhén színes háttér */
+    transition: border-color 0.3s ease, box-shadow 0.3s ease; /* Átmenetek fókuszra */
+    box-sizing: border-box; /* Padding nem növeli a box méretét */
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="email"]:focus,
+.form-group input[type="password"]:focus {
+    border-color: #8FA31E; /* Fókuszban élénkebb zöld keret */
+    box-shadow: 0 0 0 3px rgba(143, 163, 30, 0.2); /* Lágy fókusz árnyék */
+    outline: none; /* Böngésző alapértelmezett fókusz keretének kikapcsolása */
+}
+
+/* Jelszó erősítési mező (ha van) */
+.form-group input[type="password"]::placeholder {
+    color: #AAB96E; /* Halványabb placeholder szöveg */
+}
+
+/* GDPR checkbox */
+.gdpr-checkbox-group {
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Középre igazítás */
+    margin-top: 25px;
+    margin-bottom: 30px;
+    font-size: 0.9em;
+}
+
+.gdpr-checkbox-group input[type="checkbox"] {
+    margin-right: 10px;
+    /* Egyedi checkbox stílusok, ha szükséges */
+    appearance: none; /* Alapértelmezett checkbox eltüntetése */
+    width: 20px;
+    height: 20px;
+    border: 2px solid #8FA31E;
+    border-radius: 4px;
+    position: relative;
+    cursor: pointer;
+    background-color: white;
+}
+
+.gdpr-checkbox-group input[type="checkbox"]:checked {
+    background-color: #8FA31E; /* Pipa háttérszíne */
+    border-color: #8FA31E;
+}
+
+.gdpr-checkbox-group input[type="checkbox"]:checked::after {
+    content: '✔'; /* Pipa ikon (Unicode) */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 14px;
+    line-height: 1;
+}
+
+.gdpr-checkbox-group label {
+    color: #556B2F;
+    cursor: pointer;
+    margin: 0; /* Alapértelmezett margin felülírása */
+}
+
+/* Regisztráció gomb */
+.register-button {
+    background-color: #8FA31E; /* Élénk zöld gomb háttér */
+    color: white; /* Fehér gomb szöveg */
+    border: none;
+    padding: 15px 30px;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: 700;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 5px 15px rgba(143, 163, 30, 0.3); /* Lágy árnyék gombnak */
+}
+
+.register-button:hover {
+    background-color: #A3BF2D; /* Sötétebb zöld hover állapotban */
+    transform: translateY(-2px); /* Enyhe felemelkedés hoverre */
+}
+
+.register-button:active {
+    transform: translateY(0); /* Visszaáll eredeti pozícióba kattintáskor */
+}
+
+/* Hibaüzenetek stílusa */
+.error-message {
+    color: #e74c3c; /* Piros hibaüzenet */
+    margin-top: 15px;
+    font-size: 0.9em;
+    text-align: center;
+}
+
+/* Linkek, pl. "Már van fiókod? Jelentkezz be!" */
+.login-link {
+    margin-top: 25px;
+    font-size: 0.95em;
+    color: #556B2F; /* Sötét olívazöld link szöveg */
+}
+
+.login-link a {
+    color: #8FA31E; /* Élénk zöld link */
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.login-link a:hover {
+    color: #556B2F; /* Sötétebb zöld hoverre */
+    text-decoration: underline;
+}
+
+/* Reszponzív beállítások */
+@media (max-width: 600px) {
+    .register-form-card {
+        padding: 25px;
+        border-radius: 0; /* Mobilon teljesen széles lehet, lekerekítés nélkül */
+        box-shadow: none; /* Nincs árnyék mobilon */
+    }
+
+    .register-form-card h2 {
+        font-size: 1.8em;
+        margin-bottom: 20px;
+    }
+
+    .form-group input {
+        padding: 12px 15px;
+        font-size: 1em;
+    }
+
+    .register-button {
+        padding: 12px 20px;
+        font-size: 1em;
+    }
+}
+
+@media (max-height: 700px) and (max-width: 600px) {
+    .register-container {
+        min-height: auto; /* Kisebb képernyőknél ne erőltesse a 100vh-t, görgethető legyen */
+        align-items: flex-start; /* Fent legyen az űrlap, ne középen */
+        padding-top: 10px;
+    }
+}
