@@ -17,7 +17,7 @@ import CloseIcon from '@mui/icons-material/Close';
 import axios from 'axios';
 
 // Konstansok
-const API_BASE_URL = 'http://localhost:3000/v1';
+const API_BASE_URL = 'http://localhost:5000/v1';
 const JOKES_PER_PAGE = 5;
 
 const AdminJokeManagement = () => {
@@ -31,7 +31,7 @@ const AdminJokeManagement = () => {
         setLoading(true);
         setError(null);
         try {
-        const response = await axios.get(`${API_BASE_URL}/aproveneededjokes`, {
+        const response = await axios.get(`${API_BASE_URL}/pendingJokes`, {
             params: {
             page: currentPage,
             limit: JOKES_PER_PAGE,
@@ -61,7 +61,7 @@ const AdminJokeManagement = () => {
 
         try {
         // FRISSÍTSD DÉLUTÁN A SAJÁT APIRA!!!!! 
-        await axios.post(`${API_BASE_URL}/jokeaction`, {
+        await axios.post(`${API_BASE_URL}/pendingJokes`, {
             id: jokeId,
             status: action, // szám vagy string, nem emlékszek, délután fixálás
         });
