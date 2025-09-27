@@ -1,6 +1,176 @@
-.App {
-  font-family: Arial, sans-serif;
-  position: relative;
-  min-height: 100vh;
+/* === GLOBÁLIS STÍLUSOK ÉS VÁLTOZÓK === */
+:root {
+    --szin-sotet-oliva: #556B2F;
+    --szin-kozep-oliva: #8FA31E;
+    --szin-vilagos-oliva: #C6D870;
+    --szin-hatter: #EFF5D2;
+    --szin-feher: #ffffff;
+    --szin-szoveg: #333;
+
+    --betucsalad: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', 'Helvetica Neue', Arial, sans-serif;
 }
 
+/* Alapvető reset és alapbeállítások */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--betucsalad);
+    background-color: var(--szin-hatter);
+    color: var(--szin-szoveg);
+    line-height: 1.6;
+}
+
+/* === ALKALMAZÁS ELRENDEZÉSE === */
+/*
+  Az .App konténer flexboxot használ, hogy a fejléc (header)
+  és a tartalom (main) vertikálisan elrendeződjön, és a tartalom
+  kitöltse a fennmaradó helyet.
+*/
+.App {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Fő tartalomterület, ahol a különböző oldalak megjelennek */
+.App-main-content {
+    flex-grow: 1; /* Kitölti a rendelkezésre álló helyet a fejléc alatt */
+    padding: 2rem; /* Térköz a tartalom körül */
+    width: 100%;
+    max-width: 1200px; /* Maximális szélesség a jobb olvashatóságért */
+    margin: 0 auto; /* Középre igazítja a tartalom konténerét */
+}
+
+/* === FEJLÉC (HEADER) STÍLUSOK === */
+.App-header {
+    background-color: var(--szin-feher);
+    padding: 1rem 2rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.App-logo {
+    height: 50px;
+    border-radius: 50%;
+}
+
+.header-title {
+    color: var(--szin-sotet-oliva);
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-decoration: none;
+    margin: 0 20px;
+}
+
+.header-auth-section {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Térköz a gombok között */
+}
+
+/* Általános gomb stílus a fejlécben */
+.header-btn {
+    font-family: var(--betucsalad);
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+/* Bejelentkezés és Admin gombok stílusa */
+.login-btn, .admin-header-btn {
+    background-color: var(--szin-kozep-oliva);
+    color: var(--szin-feher);
+}
+
+.login-btn:hover, .admin-header-btn:hover {
+    background-color: var(--szin-sotet-oliva);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Kijelentkezés gomb stílusa */
+.logout-btn {
+    background-color: transparent;
+    color: var(--szin-sotet-oliva);
+    border-color: var(--szin-vilagos-oliva);
+}
+
+.logout-btn:hover {
+    background-color: var(--szin-sotet-oliva);
+    color: var(--szin-feher);
+    border-color: var(--szin-sotet-oliva);
+}
+
+/* Placeholder komponens (már vannak benne Tailwind stílusok, de adunk neki egy alapot) */
+.placeholder-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 70vh; /* Nem foglalja el a teljes képernyőt, hogy látszódjon a fejléc */
+    text-align: center;
+}
+
+.placeholder-container h1 {
+    font-size: 2.5rem;
+    color: var(--szin-sotet-oliva);
+}
+
+.placeholder-container p {
+    font-size: 1.1rem;
+    color: var(--szin-kozep-oliva);
+}
+
+
+/* === RESZPONZÍV BEÁLLÍTÁSOK === */
+@media (max-width: 768px) {
+    .App-header {
+        padding: 0.8rem 1rem;
+        flex-direction: column; /* Mobilon egymás alá kerülhetnek az elemek, ha sok van */
+        gap: 10px;
+    }
+
+    .App-main-content {
+        padding: 1rem; /* Kisebb térköz mobilon */
+    }
+
+    .header-title {
+        font-size: 1.5rem;
+    }
+
+    .header-auth-section {
+        width: 100%;
+        justify-content: space-around; /* Gombok szétterülnek */
+    }
+
+    .header-btn {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .App-header {
+        flex-direction: row; /* Kismobilon ismét egy sorban, hogy ne legyen túl magas */
+        justify-content: space-between;
+    }
+
+    .header-title {
+        display: none; /* A legkisebb képernyőn a címet elrejthetjük helytakarékosság miatt */
+    }
+}
