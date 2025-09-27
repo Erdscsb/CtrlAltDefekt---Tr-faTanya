@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
+import Sidebar from './sidebar_component/sidebar';
+import './App.css';
 
 function HomePage() {
   return (
@@ -11,14 +13,14 @@ function HomePage() {
 }
 
 function AppHeader({ handleOpenSidebar }) {
-  {/*const { isAuth, user, logout } = useAuth();*/}
+  /*const { isAuth, user, logout } = useAuth();*/
 
   return (
     <header className="App-header">
       <button className="menu-btn" onClick={handleOpenSidebar}>
         ☰
       </button>
-      <h1>TréfaTanya</h1>
+      <img width={100} height={100} src="/logo.jpg" alt="logo" />
       <div className="header-auth-section">
         <Link to="/admin" className="admin-header-btn">
           Admin
@@ -59,7 +61,7 @@ function App() {
   return (
     <Router>
         <div className="App">
-          {/*<Sidebar isOpen={isSidebarOpen} onClose={handleCloseSidebar} />*/}
+          <Sidebar isOpen={isSidebarOpen} onClose={handleCloseSidebar} />
 
           {isSidebarOpen && <div className="overlay" onClick={handleCloseSidebar}></div>}
 
