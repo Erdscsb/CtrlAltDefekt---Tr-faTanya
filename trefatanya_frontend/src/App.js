@@ -3,6 +3,7 @@ import './App.css';
 import AdminPanel from './Components/admin_component/AdminDashBoard';
 import AdminJokesManagement from './Components/admin_component/adminJokeManagement';
 import AdminJokesOverview from './Components/admin_component/adminAllJokesOverview';
+import AppHeader from './Components/header_component/header';
 function HomePage() {
   return (
     <div>
@@ -27,6 +28,7 @@ function App() {
 
   return (
     <Router>
+      <AppHeader />
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/login" element={<Placeholder page="login"/>} />
