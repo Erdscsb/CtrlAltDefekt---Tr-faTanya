@@ -5,6 +5,8 @@ import AdminJokesManagement from './Components/admin_component/adminJokeManageme
 import AdminJokesOverview from './Components/admin_component/adminAllJokesOverview';
 import AppHeader from './Components/header_component/header';
 import HomePage from './Components/homepage_component/homepage';
+import RegisterPage from './Components/register_component/register';
+import LoginPage from './Components/login_component/login';
 
 
 
@@ -24,8 +26,8 @@ function App() {
       <AppHeader />
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/login" element={<Placeholder page="login"/>} />
-          <Route path="/register" element={<Placeholder page="register"/>} />
+          <Route path="/login" element={<LoginPage/>} />
+          <Route path="/register" element={<RegisterPage/>} />
           <Route path="/admin" element={<AdminPanel page="admin"/>} />
           <Route path="/admin/adminjokesmanagement" element={<AdminJokesManagement page="AdminJokesManagement"/>} />
             {/* KÉSŐBBRE, HA MÁR MEGVAN AZ API HÍVÁS <Route path="/admin/adminjokesmanagement/:ids" element={<AdminJokesManagement page="AdminJokesManagement"/>} /> */} 
