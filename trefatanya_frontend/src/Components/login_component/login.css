@@ -1,0 +1,130 @@
+:root {
+    --szin-sotet-oliva: #556B2F;
+    --szin-kozep-oliva: #8FA31E;
+    --szin-vilagos-oliva: #C6D870;
+    --szin-hatter: #EFF5D2;
+    --szin-feher: #ffffff;
+    --szin-szoveg: #333;
+    --betucsalad: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+
+    /* Local variables for login page */
+    --primary-color: var(--szin-kozep-oliva);
+    --primary-hover-color: var(--szin-sotet-oliva);
+    --container-bg-color: var(--szin-feher);
+    --input-border-color: var(--szin-vilagos-oliva);
+    --input-focus-border-color: var(--primary-color);
+    --box-shadow-color: rgba(0, 0, 0, 0.08);
+    --error-color: #d9534f;
+}
+
+body {
+    margin: 0;
+    font-family: var(--betucsalad);
+    background-color: var(--szin-hatter);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: var(--szin-szoveg);
+}
+
+.login-container {
+    background-color: var(--container-bg-color);
+    padding: 2.5rem 3rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px var(--box-shadow-color);
+    width: 100%;
+    max-width: 400px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.login-form h2 {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--szin-sotet-oliva);
+}
+
+.input-group {
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--szin-sotet-oliva);
+}
+
+.input-group input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--input-border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: var(--input-focus-border-color);
+    box-shadow: 0 0 0 3px rgba(143, 163, 30, 0.2);
+}
+
+button[type="submit"] {
+    width: 100%;
+    padding: 0.9rem;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--primary-color);
+    color: var(--szin-feher);
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    margin-top: 0.5rem;
+}
+
+button[type="submit"]:hover {
+    background-color: var(--primary-hover-color);
+}
+
+button[type="submit"]:active {
+    transform: scale(0.98);
+}
+
+.extra-links {
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    color: var(--szin-sotet-oliva);
+}
+
+.extra-links a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: text-decoration 0.3s ease;
+}
+
+.extra-links a:hover {
+    text-decoration: underline;
+}
+
+.extra-links span {
+    margin: 0 0.5rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    .login-container {
+        padding: 2rem;
+        margin: 1rem;
+    }
+
+    .login-form h2 {
+        font-size: 1.8rem;
+    }
+}
