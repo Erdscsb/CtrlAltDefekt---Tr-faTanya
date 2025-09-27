@@ -204,4 +204,155 @@ def handle_joke_vote(joke_id):
     except Exception as e:
         db.session.rollback()
         return jsonify({"error": f"Váratlan hiba történt: {str(e)}"}), 500
+    
+# Endpoint: GET /api/v1/jokes/<joke_id>
+@api_bp.route('/jokes/<int:joke_id>', methods=['GET'])
+def get_single_joke(joke_id):
+    """Endpoint to return a single joke by its ID, with submitter details and net score."""
+    
+    # 1. Define the Net Score calculation
+    net_score = func.sum(
+        case(
+            (Ertekeles.tipus == 'upvote', 1),
+            (Ertekeles.tipus == 'downvote', -1),
+            else_=0
+        )
+    ).label('net_score')
+
+    # 2. Build the query
+    joke = db.session.query(
+        Vicc.id, 
+        Vicc.cim, 
+        Vicc.szoveg, 
+        Vicc.statusz, 
+        Vicc.letrehozas_datum,
+        Felhasznalo.felhasznalonev.label('bekuldo_neve'),
+        net_score # <-- Include the calculated score
+    ).outerjoin(
+        Felhasznalo, 
+        Vicc.bekuldo_id == Felhasznalo.id
+    ).outerjoin( # <-- New join to the Ertekeles table
+        Ertekeles, 
+        Vicc.id == Ertekeles.ertekelo_vicc_id
+    ).filter(
+        Vicc.id == joke_id # Filter for the specific joke ID
+    ).group_by( # Group by the Joke ID and all other selected columns
+        Vicc.id, 
+        Vicc.cim, 
+        Vicc.szoveg, 
+        Vicc.statusz, 
+        Vicc.letrehozas_datum,
+        Felhasznalo.felhasznalonev
+    ).first() # Get the single result
+
+    if not joke:
+        # Return 404 Not Found if the ID doesn't exist
+        return jsonify({"error": f"Joke with ID {joke_id} not found."}), 404
+
+    # 3. Serialization
+    joke_data = {
+        'id': joke.id,
+        'cim': joke.cim,
+        'szoveg': joke.szoveg,
+        'statusz': joke.statusz,
+        'letrehozas_datum': joke.letrehozas_datum,
+        'bekuldo_neve': joke.bekuldo_neve,
+        # Convert the score to an integer, defaulting to 0 if it's None (no votes)
+        'net_score': int(joke.net_score) if joke.net_score is not None else 0 
+    }
+
+    return jsonify(joke_data)
+
+# Endpoint: DELETE /api/v1/jokes/<joke_id>
+@api_bp.route('/jokes/<int:joke_id>', methods=['DELETE'])
+def soft_delete_joke(joke_id):
+    """Endpoint to soft delete a joke by setting its status to 'deleted'."""
+    
+    # 1. Find the joke by ID
+    joke = Vicc.query.get(joke_id)
+
+    if not joke:
+        return jsonify({"error": f"Joke with ID {joke_id} not found."}), 404
+
+    # 2. Check current status (Optional: Prevent deleting already deleted items)
+    if joke.statusz == 'deleted':
+        return jsonify({"message": f"Joke ID {joke_id} is already marked as deleted."}), 200
+
+    try:
+        # 3. Update the status
+        joke.statusz = 'deleted'
+        
+        # 4. Commit the change to the database
+        db.session.commit()
+        
+        return jsonify({
+            "message": f"Joke ID {joke_id} has been successfully soft-deleted.",
+            "new_status": joke.statusz
+        }), 200
+
+    except Exception as e:
+        db.session.rollback()
+        return jsonify({"error": "Failed to update joke status."}), 500
+
+# Endpoint: GET /api/v1/jokes
+@api_bp.route('/jokes', methods=['GET'])
+def list_jokes():
+    """Endpoint to return a list of all jokes with submitter and net score."""
+
+    # 1. Define the Net Score calculation
+    net_score = func.sum(
+        case(
+            # If the rating is 'upvote', count it as +1
+            (Ertekeles.tipus == 'upvote', 1),
+            # If the rating is 'downvote', count it as -1
+            (Ertekeles.tipus == 'downvote', -1),
+            # Otherwise (e.g., if there's no rating), count as 0
+            else_=0
+        )
+    ).label('net_score')
+
+    # 2. Build the main query
+    jokes = db.session.query(
+        Vicc.id, 
+        Vicc.cim, 
+        Vicc.szoveg, 
+        Vicc.statusz, 
+        Vicc.letrehozas_datum,
+        Felhasznalo.felhasznalonev.label('bekuldo_neve'),
+        net_score # <-- Include the calculated score
+    ).outerjoin(
+        Felhasznalo, 
+        Vicc.bekuldo_id == Felhasznalo.id
+    ).outerjoin( # <-- New join to the Ertekeles table
+        Ertekeles, 
+        Vicc.id == Ertekeles.ertekelo_vicc_id
+    ).filter(
+        Vicc.statusz != 'deleted' # Exclude soft-deleted jokes
+    ).group_by( # <-- CRITICAL: Must group by all non-aggregated columns
+        Vicc.id, 
+        Vicc.cim, 
+        Vicc.szoveg, 
+        Vicc.statusz, 
+        Vicc.letrehozas_datum,
+        Felhasznalo.felhasznalonev
+    ).order_by(
+        Vicc.letrehozas_datum.desc() # Optional: order by newest first
+    ).all()
+
+    # 3. Serialize the results
+    jokes_list = [
+        {
+            'id': j.id,
+            'cim': j.cim,
+            'szoveg': j.szoveg,
+            'statusz': j.statusz,
+            'letrehozas_datum': j.letrehozas_datum,
+            'bekuldo_neve': j.bekuldo_neve,
+            'net_score': int(j.net_score) if j.net_score is not None else 0 # <-- Include the score
+        } 
+        for j in jokes
+    ]
+
+    return jsonify(jokes_list)
+
 
