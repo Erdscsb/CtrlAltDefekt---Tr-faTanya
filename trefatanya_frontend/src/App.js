@@ -4,14 +4,7 @@ import AdminPanel from './Components/admin_component/AdminDashBoard';
 import AdminJokesManagement from './Components/admin_component/adminJokeManagement';
 import AdminJokesOverview from './Components/admin_component/adminAllJokesOverview';
 import AppHeader from './Components/header_component/header';
-function HomePage() {
-  return (
-    <div>
-      <h1>Welcome to the Home Page</h1>
-      <p>This is the main content of the home page.</p>
-    </div>
-  );
-}
+import HomePage from './Components/homepage_component/homepage';
 
 
 
