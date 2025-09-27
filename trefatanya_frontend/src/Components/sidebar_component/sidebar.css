@@ -1,15 +1,15 @@
 
 .sidebar {
   height: 100%;
-  width: 0;
+  width: 0; /* Start closed */
   position: fixed;
   z-index: 950 !important;
   top: 0;
   left: 0;
-  background-color: #333;
+  background-color: var(--szin-sotet-oliva); /* Use theme color */
   overflow-x: hidden;
   transition: width 0.5s ease-in-out;
-  padding-top: 60px;
+  padding-top: 80px; /* Increased padding for better spacing */
   box-shadow: 2px 0 5px rgba(0,0,0,0.5);
   box-sizing: border-box; 
 }
@@ -25,32 +25,37 @@
 }
 
 .sidebar-nav li .sidebar-link {
-  padding: 8px 8px 8px 32px;
+  padding: 12px 15px 12px 32px; /* Increased padding */
   text-decoration: none;
-  font-size: 20px;
-  color: #818181;
+  font-size: 1.1rem; /* Relative font size */
+  font-weight: 500;
+  color: var(--szin-hatter); /* Lighter theme color for text */
   display: block;
-  transition: 0.3s;
+  transition: color 0.3s ease, background-color 0.3s ease; /* Smoother transition */
   white-space: nowrap;
+  border-left: 4px solid transparent; /* For active/hover indicator */
 }
 
 .sidebar-nav li .sidebar-link:hover {
-  color: #f1f1f1;
-  background-color: #555;
+  color: var(--szin-feher);
+  background-color: var(--szin-kozep-oliva);
+  border-left-color: var(--szin-vilagos-oliva); /* Highlight on hover */
 }
 
 .close-btn {
   position: absolute;
-  top: 10px;
+  top: 15px; /* Adjusted position */
   right: 25px;
-  font-size: 36px;
+  font-size: 42px; /* Larger for better touch target */
+  font-weight: 300;
   background: none;
   border: none;
-  color: #818181;
+  color: var(--szin-vilagos-oliva); /* Use theme color */
   cursor: pointer;
-  transition: 0.3s;
+  transition: color 0.3s ease, transform 0.2s ease;
 }
 
 .close-btn:hover {
-  color: #f1f1f1;
+  color: var(--szin-feher);
+  transform: rotate(90deg); /* Add a subtle animation */
 }
