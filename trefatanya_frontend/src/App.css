@@ -18,6 +18,20 @@
   box-sizing: border-box;
 }
 
+.App-logo {
+  position: absolute;
+  top: -25px;       /* korábban -20px volt, most lejjebb */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  z-index: 10;
+}
+
+
+
 .App-header h1 {
   margin: auto;
   font-size: 2em;

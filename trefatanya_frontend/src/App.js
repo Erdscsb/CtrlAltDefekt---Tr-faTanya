@@ -20,7 +20,7 @@ function AppHeader({ handleOpenSidebar }) {
       <button className="menu-btn" onClick={handleOpenSidebar}>
         ☰
       </button>
-      <img width={100} height={100} src="/logo.jpg" alt="logo" />
+      <img src="/logo.jpg" alt="logo" className="App-logo" />
       <div className="header-auth-section">
         <Link to="/admin" className="admin-header-btn">
           Admin
@@ -28,7 +28,7 @@ function AppHeader({ handleOpenSidebar }) {
         <Link to="/login" className="login-btn">
           Bejelentkezés
         </Link>
-
+        {/*TODO: Bejelenkezés-kijelenkezés logika kialakítása*/}
         <button className="logout-btn">
           Kijelentkezés
         </button>
