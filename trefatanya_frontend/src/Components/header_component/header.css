@@ -1,74 +1,92 @@
+/* Using variables from App.css for consistency */
 .App-header {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   padding: 10px 20px;
-  background-color: #f8f8f8;
-  border-bottom: 1px solid #eee;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-  position: fixed;
+  background-color: var(--szin-feher);
+  border-bottom: 1px solid var(--szin-vilagos-oliva);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  position: sticky; /* Changed from fixed to sticky to be less disruptive */
   top: 0;
   left: 0;
   width: 100%;
   box-sizing: border-box;
+  z-index: 1000;
 }
 
 .App-logo {
-  position: absolute;
-  top: -40px;       /* korábban -20px volt, most lejjebb */
-  left: 50%;
-  transform: translateX(-50%);
-  width: 150px;
-  height: 150px;
-  border-radius: 50%;
-  object-fit: cover;
-  z-index: 10;
+  /* The logo is now part of the flex layout */
+  position: middle;
+  width: 75px;  /* Reduced size to fit inside the header */
+  height: 75px;
 }
-
-
-
-.App-header h1 {
-  margin: auto;
-  font-size: 2em;
-  font-variant: small-caps;
-  color: #333;
-  text-align: center;
-  }
 
 .menu-btn {
   font-size: 30px;
   cursor: pointer;
   background: none;
   border: none;
-  color: #333;
+  color: var(--szin-sotet-oliva);
   padding: 5px 10px;
-  transition: 0.3s;
+  transition: color 0.3s ease, transform 0.2s ease;
   flex-shrink: 0;
 }
 
 .menu-btn:hover {
-  color: #007bff;
+  color: var(--szin-kozep-oliva);
+  transform: scale(1.1);
 }
+
+.header-auth-section {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* Space between buttons */
+}
+
+/* General button style for consistency with App.css */
 .login-btn, .logout-btn, .admin-header-btn {
-  background-color: #007bff;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  padding: 8px 15px;
-  font-size: 0.9em;
+  font-family: var(--betucsalad);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 10px 20px;
+  border-radius: 8px;
   cursor: pointer;
   text-decoration: none;
-  transition: background-color 0.3s ease;
+  transition: all 0.3s ease;
+  border: none;
   white-space: nowrap;
 }
 
-.login-btn:hover, .logout-btn:hover {
-  background-color: #0056b3;
+.login-btn, .admin-header-btn {
+  background-color: var(--szin-kozep-oliva);
+  color: var(--szin-feher);
 }
 
-.admin-header-btn {
-  background-color: #6c757d;
+.login-btn:hover, .admin-header-btn:hover {
+  background-color: var(--szin-sotet-oliva);
+  transform: translateY(-2px);
 }
 
-.admin-header-btn:hover {
-  background-color: #5a6268;
+.logout-btn {
+  background-color: transparent;
+  color: var(--szin-sotet-oliva);
+  border: 2px solid var(--szin-vilagos-oliva);
+}
+
+.logout-btn:hover {
+  background-color: var(--szin-sotet-oliva);
+  color: var(--szin-feher);
+  border-color: var(--szin-sotet-oliva);
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .header-auth-section {
+    gap: 8px;
+  }
+  .login-btn, .logout-btn, .admin-header-btn {
+    padding: 8px 12px;
+    font-size: 0.9rem;
+  }
 }
