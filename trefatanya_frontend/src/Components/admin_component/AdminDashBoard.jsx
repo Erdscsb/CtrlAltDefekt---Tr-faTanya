@@ -1,4 +1,5 @@
-import React from 'react'
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   Container,
   Typography,
@@ -11,19 +12,10 @@ import {
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
 import SettingsIcon from '@mui/icons-material/Settings';
 
-// Ideális esetben a navigációt a React Router (vagy más router) kezelné.
-// Itt most csak szimuláljuk a kattintást egy console.log-gal.
-const handleApproveClick = () => {
-  console.log('Navigálás a Viccek Elfogadása oldalra...');
-  // Pl.: navigate('/admin/approve-jokes');
-};
-
-const handleManageClick = () => {
-  console.log('Navigálás a Viccek Kezelése oldalra...');
-  // Pl.: navigate('/admin/manage-jokes');
-};
-
 const AdminDashBoard = () => {
+  let navigate = useNavigate();
+
+
   return (
      <Container maxWidth="md">
       <Box sx={{ my: 4, textAlign: 'center' }}>
@@ -55,7 +47,7 @@ const AdminDashBoard = () => {
           }}
         >
           <CardActionArea
-            onClick={handleApproveClick}
+            onClick={() => navigate("/admin/adminjokesmanagement")}
             sx={{
               display: 'flex',
               flexDirection: 'column',
@@ -85,7 +77,7 @@ const AdminDashBoard = () => {
           }}
         >
           <CardActionArea
-            onClick={handleManageClick}
+            onClick={() => navigate('/admin/adminjokesoverview')}
             sx={{
               display: 'flex',
               flexDirection: 'column',

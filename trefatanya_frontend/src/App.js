@@ -3,8 +3,8 @@ import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import Sidebar from './Components/sidebar_component/sidebar';
 import './App.css';
 import AdminPanel from './Components/admin_component/AdminDashBoard';
-import AdminJokesManagement from './Components/admin_component/adminJokeManagement'
-import AdminJokesOverview from './Components/admin_component/adminAllJokesOverview'
+import AdminJokesManagement from './Components/admin_component/AdminJokeManagement';
+import AdminJokesOverview from './Components/admin_component/AdminAllJokesOverview';
 function HomePage() {
   return (
     <div>
@@ -75,8 +75,10 @@ function App() {
               <Route path="/login" element={<Placeholder page="login"/>} />
               <Route path="/register" element={<Placeholder page="register"/>} />
               <Route path="/admin" element={<AdminPanel page="admin"/>} />
-              <Route path="/adminjokesmanagement" element={<AdminJokesManagement page="AdminJokesManagement"/>} />
-              <Route path="/adminjokesoverview" element={<AdminJokesOverview page="AdminJokesOverview"/>} />
+              <Route path="/admin/adminjokesmanagement" element={<AdminJokesManagement page="AdminJokesManagement"/>} />
+               {/* KÉSŐBBRE, HA MÁR MEGVAN AZ API HÍVÁS <Route path="/admin/adminjokesmanagement/:ids" element={<AdminJokesManagement page="AdminJokesManagement"/>} /> */} 
+              <Route path="/admin/adminjokesoverview" element={<AdminJokesOverview page="AdminJokesOverview"/>} />
+               {/* KÉSŐBBRE, HA MÁR MEGVAN AZ API HÍVÁS <Route path="/admin/adminjokesoverview/:ids" element={<AdminJokesOverview page="AdminJokesOverview"/>} /> /> */} 
               <Route path="/profile" element={<Placeholder page="profile"/>} />
               <Route path="/add-joke" element={<Placeholder page="addjoke"/>} />
             </Routes>
