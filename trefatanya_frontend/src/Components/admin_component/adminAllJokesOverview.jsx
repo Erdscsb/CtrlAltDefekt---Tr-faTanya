@@ -21,7 +21,7 @@ import {
 import SearchIcon from '@mui/icons-material/Search';
 
 //Konstansok
-const API_BASE_URL = 'http://localhost:3000/v1';
+const API_BASE_URL = 'http://localhost:5000/v1';
 const JOKES_PER_PAGE = 12; // Pl. 4 oszlop * 3 sor, vagy 3 oszlop * 4 sor
 
 const AdminAllJokesOverview = () => {
@@ -49,7 +49,7 @@ const AdminAllJokesOverview = () => {
         setLoading(true);
         setError(null);
         try {
-        const response = await axios.get(`${API_BASE_URL}/alljokes`, {
+        const response = await axios.get(`${API_BASE_URL}/jokes`, {
             params: {
             page: page,
             limit: JOKES_PER_PAGE,
@@ -88,7 +88,7 @@ const AdminAllJokesOverview = () => {
 
         try {
         // API hívás a státusz frissítésére. PUT vagy PATCH metódus javasolt.
-        await axios.patch(`${API_BASE_URL}/jokes/${jokeId}/status`, {
+        await axios.patch(`${API_BASE_URL}/jokes/${jokeId}`, {
             status: newStatus,
         });
         } catch (err) {

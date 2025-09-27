@@ -355,4 +355,64 @@ def list_jokes():
 
     return jsonify(jokes_list)
 
+# Endpoint: GET /api/v1/pendingJokes
+# Get Pending Jokes
+@api_bp.route('/pendingjokes', methods=['GET'])
+def list_jokes():
+    """Endpoint to return a list of all jokes with submitter and net score."""
 
+    # 1. Define the Net Score calculation
+    net_score = func.sum(
+        case(
+            # If the rating is 'upvote', count it as +1
+            (Ertekeles.tipus == 'upvote', 1),
+            # If the rating is 'downvote', count it as -1
+            (Ertekeles.tipus == 'downvote', -1),
+            # Otherwise (e.g., if there's no rating), count as 0
+            else_=0
+        )
+    ).label('net_score')
+
+    # 2. Build the main query
+    jokes = db.session.query(
+        Vicc.id, 
+        Vicc.cim, 
+        Vicc.szoveg, 
+        Vicc.statusz, 
+        Vicc.letrehozas_datum,
+        Felhasznalo.felhasznalonev.label('bekuldo_neve'),
+        net_score # <-- Include the calculated score
+    ).outerjoin(
+        Felhasznalo, 
+        Vicc.bekuldo_id == Felhasznalo.id
+    ).outerjoin( # <-- New join to the Ertekeles table
+        Ertekeles, 
+        Vicc.id == Ertekeles.ertekelo_vicc_id
+    ).filter(
+        Vicc.statusz == 'pending' # Exclude soft-deleted jokes
+    ).group_by( # <-- CRITICAL: Must group by all non-aggregated columns
+        Vicc.id, 
+        Vicc.cim, 
+        Vicc.szoveg, 
+        Vicc.statusz, 
+        Vicc.letrehozas_datum,
+        Felhasznalo.felhasznalonev
+    ).order_by(
+        Vicc.letrehozas_datum.desc() # Optional: order by newest first
+    ).all()
+
+    # 3. Serialize the results
+    jokes_list = [
+        {
+            'id': j.id,
+            'cim': j.cim,
+            'szoveg': j.szoveg,
+            'statusz': j.statusz,
+            'letrehozas_datum': j.letrehozas_datum,
+            'bekuldo_neve': j.bekuldo_neve,
+            'net_score': int(j.net_score) if j.net_score is not None else 0 # <-- Include the score
+        } 
+        for j in jokes
+    ]
+
+    return jsonify(jokes_list)
