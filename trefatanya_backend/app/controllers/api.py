@@ -1,30 +1,24 @@
 from flask import Blueprint, request, jsonify, g
 from sqlalchemy import func, case
-# --- FRISSÍTETT IMPORT ---
 from app import db, bcrypt
-# --- FRISSÍTETT IMPORT ---
 from app.models import Vicc, Felhasznalo, Ertekeles, SessionToken
-# --- ÚJ IMPORT ---
 from datetime import datetime, timedelta
-import secrets # Biztonságos token generáláshoz
-from functools import wraps # Dekorátor készítéséhez
-
+import secrets 
+from functools import wraps
 
 # Create a Blueprint for our API routes
 api_bp = Blueprint('api', __name__)
 
 #====================================================================
-#   Hitelesítést Kezelő Dekorátor
+#   Hitelesítést Kezelő Dekorátorok
 #====================================================================
 def token_required(f):
     """
     Dekorátor, ami ellenőrzi a session tokent a request header-ben.
-    Ha a token érvényes, a felhasználót elérhetővé teszi a 'g.current_user'-en keresztül.
     """
     @wraps(f)
     def decorated(*args, **kwargs):
         token = None
-        # A tokent az 'Authorization: Bearer <token>' headerből olvassuk ki
         if 'Authorization' in request.headers:
             auth_header = request.headers['Authorization']
             try:
@@ -40,16 +34,26 @@ def token_required(f):
         if not session or session.is_expired():
             return jsonify({"error": "Érvénytelen vagy lejárt token."}), 401
         
-        # A bejelentkezett felhasználó adatait a 'g' globális objektumhoz csatoljuk
         g.current_user = session.user
         
         return f(*args, **kwargs)
 
     return decorated
 
+def admin_required(f):
+    """
+    Dekorátor, ami ellenőrzi, hogy a bejelentkezett felhasználó 'admin' szerepkörrel rendelkezik-e.
+    """
+    @wraps(f)
+    def decorated(*args, **kwargs):
+        if g.current_user.szerepkor != 'admin':
+            return jsonify({"error": "Hozzáférés megtagadva. Adminisztrátori jogosultság szükséges."}), 403
+        return f(*args, **kwargs)
+
+    return decorated
 
 #====================================================================
-#   Felhasználói Fiókok Kezelése (bcrypt és Tokenek)
+#   Felhasználói Fiókok Kezelése (Authentication)
 #====================================================================
 
 @api_bp.route('/auth/register', methods=['POST'])
@@ -62,7 +66,6 @@ def register_user():
        Felhasznalo.query.filter_by(email=data['email']).first():
         return jsonify({"error": "A felhasználónév vagy e-mail cím már foglalt."}), 409
 
-    # Jelszó hashelése bcrypt-tel
     password_hash = bcrypt.generate_password_hash(data['jelszo']).decode('utf-8')
 
     new_user = Felhasznalo(
@@ -82,13 +85,11 @@ def login_user():
 
     user = Felhasznalo.query.filter_by(email=data['email']).first()
 
-    # Jelszó ellenőrzése bcrypt-tel
     if not user or not bcrypt.check_password_hash(user.jelszo_hash, data['jelszo']):
         return jsonify({"error": "Hibás e-mail cím vagy jelszó."}), 401
 
-    # Session token generálása és mentése
     token = secrets.token_hex(32)
-    expires_at = datetime.now() + timedelta(hours=24) # A token 24 óráig érvényes
+    expires_at = datetime.now() + timedelta(hours=24) 
     
     new_session = SessionToken(token=token, expires_at=expires_at, user_id=user.id)
     db.session.add(new_session)
@@ -98,11 +99,12 @@ def login_user():
         "message": "Sikeres bejelentkezés.",
         "token": token,
         "expires_at": expires_at.isoformat(),
-        "user": {"id": user.id, "felhasznalonev": user.felhasznalonev}
+        # Feltételezzük, hogy a Felhasznalo modell tartalmazza a szerepkört
+        "user": {"id": user.id, "felhasznalonev": user.felhasznalonev, "szerepkor": user.szerepkor} 
     }), 200
 
 @api_bp.route('/auth/logout', methods=['POST'])
-@token_required # Csak bejelentkezett felhasználó tud kijelentkezni
+@token_required
 def logout_user():
     """Kijelentkezés a token törlésével."""
     auth_header = request.headers['Authorization']
@@ -115,23 +117,37 @@ def logout_user():
     
     return jsonify({"message": "Sikeres kijelentkezés."}), 200
 
+#====================================================================
+#   Felhasználói Profil (ÚJ Végpont)
+#====================================================================
+
+@api_bp.route('/profile', methods=['GET'])
+@token_required
+def get_user_profile():
+    """Végpont a bejelentkezett felhasználó profiladatainak lekérésére."""
+    user = g.current_user
+    
+    return jsonify({
+        "id": user.id,
+        "felhasznalonev": user.felhasznalonev,
+        "email": user.email,
+        "szerepkor": user.szerepkor,
+        "regisztracio_datum": user.regisztracio_datum
+    }), 200
 
 #====================================================================
-#   Viccek Kezelése (Védett Végpontokkal)
+#   Viccek Kezelése
 #====================================================================
 
-# --- VICC BEKÜLDÉSE (MÁR VÉDETT) ---
 @api_bp.route('/jokes', methods=['POST'])
-@token_required # Védett végpont, csak bejelentkezett felhasználó érheti el
+@token_required 
 def add_joke():
     """Végpont új vicc beküldésére. A beküldő a hitelesített felhasználó."""
     data = request.get_json()
     if not data or 'cim' not in data or 'szoveg' not in data:
         return jsonify({"error": "Hiányzó mezők: 'cim' és 'szoveg' szükséges."}), 400
 
-    # A beküldő ID-ját a tokenből nyerjük ki, nem a request body-ból!
     bekuldo_id = g.current_user.id
-
     new_joke = Vicc(cim=data['cim'], szoveg=data['szoveg'], bekuldo_id=bekuldo_id)
 
     db.session.add(new_joke)
@@ -143,20 +159,14 @@ def add_joke():
         "status": "pending"
     }), 201
         
-
-# --- SZAVAZÁS (MÁR VÉDETT) ---
 @api_bp.route('/jokes/<int:joke_id>/vote', methods=['POST'])
-@token_required # Védett végpont
+@token_required
 def handle_joke_vote(joke_id):
-    """
-    Kezeli a szavazást. A szavazó a hitelesített felhasználó.
-    Várt JSON: {"vote_type": "upvote" | "downvote" | "clear"}
-    """
+    """Kezeli a szavazást. A szavazó a hitelesített felhasználó."""
     data = request.get_json()
     if not data or 'vote_type' not in data:
         return jsonify({"error": "Hiányzó mező: 'vote_type'."}), 400
 
-    # A felhasználó ID-t a tokenből vesszük, nem a request body-ból!
     user_id = g.current_user.id
     vote_type = data['vote_type'].lower()
 
@@ -205,12 +215,10 @@ def handle_joke_vote(joke_id):
         db.session.rollback()
         return jsonify({"error": f"Váratlan hiba történt: {str(e)}"}), 500
     
-# Endpoint: GET /api/v1/jokes/<joke_id>
 @api_bp.route('/jokes/<int:joke_id>', methods=['GET'])
 def get_single_joke(joke_id):
     """Endpoint to return a single joke by its ID, with submitter details and net score."""
     
-    # 1. Define the Net Score calculation
     net_score = func.sum(
         case(
             (Ertekeles.tipus == 'upvote', 1),
@@ -219,7 +227,6 @@ def get_single_joke(joke_id):
         )
     ).label('net_score')
 
-    # 2. Build the query
     joke = db.session.query(
         Vicc.id, 
         Vicc.cim, 
@@ -227,29 +234,22 @@ def get_single_joke(joke_id):
         Vicc.statusz, 
         Vicc.letrehozas_datum,
         Felhasznalo.felhasznalonev.label('bekuldo_neve'),
-        net_score # <-- Include the calculated score
+        net_score
     ).outerjoin(
         Felhasznalo, 
         Vicc.bekuldo_id == Felhasznalo.id
-    ).outerjoin( # <-- New join to the Ertekeles table
+    ).outerjoin(
         Ertekeles, 
         Vicc.id == Ertekeles.ertekelo_vicc_id
     ).filter(
-        Vicc.id == joke_id # Filter for the specific joke ID
-    ).group_by( # Group by the Joke ID and all other selected columns
-        Vicc.id, 
-        Vicc.cim, 
-        Vicc.szoveg, 
-        Vicc.statusz, 
-        Vicc.letrehozas_datum,
-        Felhasznalo.felhasznalonev
-    ).first() # Get the single result
+        Vicc.id == joke_id
+    ).group_by(
+        Vicc.id, Vicc.cim, Vicc.szoveg, Vicc.statusz, Vicc.letrehozas_datum, Felhasznalo.felhasznalonev
+    ).first()
 
     if not joke:
-        # Return 404 Not Found if the ID doesn't exist
         return jsonify({"error": f"Joke with ID {joke_id} not found."}), 404
 
-    # 3. Serialization
     joke_data = {
         'id': joke.id,
         'cim': joke.cim,
@@ -257,32 +257,31 @@ def get_single_joke(joke_id):
         'statusz': joke.statusz,
         'letrehozas_datum': joke.letrehozas_datum,
         'bekuldo_neve': joke.bekuldo_neve,
-        # Convert the score to an integer, defaulting to 0 if it's None (no votes)
         'net_score': int(joke.net_score) if joke.net_score is not None else 0 
     }
 
     return jsonify(joke_data)
 
-# Endpoint: DELETE /api/v1/jokes/<joke_id>
 @api_bp.route('/jokes/<int:joke_id>', methods=['DELETE'])
+@token_required # Védelem hozzáadva: csak bejelentkezett felhasználó törölhet
 def soft_delete_joke(joke_id):
     """Endpoint to soft delete a joke by setting its status to 'deleted'."""
     
-    # 1. Find the joke by ID
     joke = Vicc.query.get(joke_id)
 
     if not joke:
         return jsonify({"error": f"Joke with ID {joke_id} not found."}), 404
 
-    # 2. Check current status (Optional: Prevent deleting already deleted items)
+    # (OPCIONÁLIS) Itt lehetne ellenőrizni, hogy a felhasználó admin, VAGY a vicc beküldője
+    if g.current_user.id != joke.bekuldo_id and g.current_user.szerepkor != 'admin':
+        return jsonify({"error": "Nincs jogosultsága a vicc törléséhez."}), 403
+
+
     if joke.statusz == 'deleted':
         return jsonify({"message": f"Joke ID {joke_id} is already marked as deleted."}), 200
 
     try:
-        # 3. Update the status
         joke.statusz = 'deleted'
-        
-        # 4. Commit the change to the database
         db.session.commit()
         
         return jsonify({
@@ -294,52 +293,117 @@ def soft_delete_joke(joke_id):
         db.session.rollback()
         return jsonify({"error": "Failed to update joke status."}), 500
 
-# Endpoint: GET /api/v1/jokes
+#====================================================================
+#   Jóváhagyás/Elutasítás (Admin Végpontok)
+#====================================================================
+
+@api_bp.route('/jokes/<int:joke_id>/accept', methods=['POST'])
+@token_required
+@admin_required
+def accept_joke(joke_id):
+    """Jóváhagyja (elfogadja) a viccet ('pending' -> 'accepted')."""
+    return _update_joke_status(joke_id, 'accepted', 'Jóváhagyva')
+
+@api_bp.route('/jokes/<int:joke_id>/reject', methods=['POST'])
+@token_required
+@admin_required
+def reject_joke(joke_id):
+    """Elutasítja a viccet ('pending' -> 'rejected')."""
+    return _update_joke_status(joke_id, 'rejected', 'Elutasítva')
+
+def _update_joke_status(joke_id, new_status, action_hu):
+    """Segédfüggvény a státusz frissítéséhez."""
+    joke = Vicc.query.get(joke_id)
+
+    if not joke:
+        return jsonify({"error": f"Vicc ID {joke_id} nem található."}), 404
+    
+    if joke.statusz == new_status:
+        return jsonify({"message": f"A vicc már {action_hu.lower()} állapotban van."}), 200
+
+    try:
+        joke.statusz = new_status
+        db.session.commit()
+        
+        return jsonify({
+            "message": f"Vicc ID {joke_id} státusza sikeresen módosítva: {action_hu}.",
+            "new_status": new_status
+        }), 200
+
+    except Exception as e:
+        db.session.rollback()
+        return jsonify({"error": "Sikertelen státusz frissítés."}), 500
+
+
+#====================================================================
+#   Listázás Végpontok (Fixált nevekkel és szűréssel)
+#====================================================================
+
+# 1. CSAK ELFOGADOTT VICCEK LISTÁJA (Nyilvános /jokes)
 @api_bp.route('/jokes', methods=['GET'])
-def list_jokes():
-    """Endpoint to return a list of all jokes with submitter and net score."""
+def list_accepted_jokes(): # <-- Ezt a nevet használd!
+    """Végpont, amely CSAK az 'accepted' státuszú vicceket listázza (nyilvános)."""
+    return _list_jokes_by_status('accepted')
 
-    # 1. Define the Net Score calculation
+# 2. ÖSSZES VICC LISTÁJA (Admin/Moderátor használatra - /jokes/all)
+@api_bp.route('/jokes/all', methods=['GET'])
+@token_required
+@admin_required
+def list_all_jokes(): # <-- Ezt a nevet használd!
+    """Végpont, amely az ÖSSZES (accepted, pending, rejected) viccet listázza."""
+    # A status_filter=None jelzi a segédfüggvénynek, hogy minden aktív vicc kell.
+    return _list_jokes_by_status(status_filter=None) 
+
+# 3. Függőben lévő viccek listája (Admin/Moderátor használatra - /jokes/pending)
+@api_bp.route('/jokes/pending', methods=['GET'])
+@token_required
+@admin_required
+def list_pending_jokes(): # <-- Ezt a nevet használd!
+    """Végpont, amely CSAK a 'pending' státuszú vicceket listázza."""
+    return _list_jokes_by_status('pending')
+
+
+def _list_jokes_by_status(status_filter):
+    """Segédfüggvény a vicc listák generálásához státusz alapján."""
+    
     net_score = func.sum(
         case(
-            # If the rating is 'upvote', count it as +1
             (Ertekeles.tipus == 'upvote', 1),
-            # If the rating is 'downvote', count it as -1
             (Ertekeles.tipus == 'downvote', -1),
-            # Otherwise (e.g., if there's no rating), count as 0
             else_=0
         )
     ).label('net_score')
 
-    # 2. Build the main query
-    jokes = db.session.query(
+    query = db.session.query(
         Vicc.id, 
         Vicc.cim, 
         Vicc.szoveg, 
         Vicc.statusz, 
         Vicc.letrehozas_datum,
         Felhasznalo.felhasznalonev.label('bekuldo_neve'),
-        net_score # <-- Include the calculated score
+        net_score
     ).outerjoin(
         Felhasznalo, 
         Vicc.bekuldo_id == Felhasznalo.id
-    ).outerjoin( # <-- New join to the Ertekeles table
+    ).outerjoin(
         Ertekeles, 
         Vicc.id == Ertekeles.ertekelo_vicc_id
-    ).filter(
-        Vicc.statusz != 'deleted' # Exclude soft-deleted jokes
-    ).group_by( # <-- CRITICAL: Must group by all non-aggregated columns
-        Vicc.id, 
-        Vicc.cim, 
-        Vicc.szoveg, 
-        Vicc.statusz, 
-        Vicc.letrehozas_datum,
-        Felhasznalo.felhasznalonev
+    )
+
+    if status_filter:
+        # Szűrés a megadott státuszra (pl. 'accepted' vagy 'pending')
+        query = query.filter(Vicc.statusz == status_filter)
+    
+    # Minden listázásnál kizárjuk a 'deleted' állapotú vicceket (soft delete)
+    if status_filter != 'deleted':
+        query = query.filter(Vicc.statusz != 'deleted')
+
+    jokes = query.group_by(
+        Vicc.id, Vicc.cim, Vicc.szoveg, Vicc.statusz, Vicc.letrehozas_datum, Felhasznalo.felhasznalonev
     ).order_by(
-        Vicc.letrehozas_datum.desc() # Optional: order by newest first
+        Vicc.letrehozas_datum.desc()
     ).all()
 
-    # 3. Serialize the results
     jokes_list = [
         {
             'id': j.id,
@@ -348,69 +412,7 @@ def list_jokes():
             'statusz': j.statusz,
             'letrehozas_datum': j.letrehozas_datum,
             'bekuldo_neve': j.bekuldo_neve,
-            'net_score': int(j.net_score) if j.net_score is not None else 0 # <-- Include the score
-        } 
-        for j in jokes
-    ]
-
-    return jsonify(jokes_list)
-
-# Endpoint: GET /api/v1/pendingJokes
-# Get Pending Jokes
-@api_bp.route('/pendingjokes', methods=['GET'])
-def list_jokes():
-    """Endpoint to return a list of all jokes with submitter and net score."""
-
-    # 1. Define the Net Score calculation
-    net_score = func.sum(
-        case(
-            # If the rating is 'upvote', count it as +1
-            (Ertekeles.tipus == 'upvote', 1),
-            # If the rating is 'downvote', count it as -1
-            (Ertekeles.tipus == 'downvote', -1),
-            # Otherwise (e.g., if there's no rating), count as 0
-            else_=0
-        )
-    ).label('net_score')
-
-    # 2. Build the main query
-    jokes = db.session.query(
-        Vicc.id, 
-        Vicc.cim, 
-        Vicc.szoveg, 
-        Vicc.statusz, 
-        Vicc.letrehozas_datum,
-        Felhasznalo.felhasznalonev.label('bekuldo_neve'),
-        net_score # <-- Include the calculated score
-    ).outerjoin(
-        Felhasznalo, 
-        Vicc.bekuldo_id == Felhasznalo.id
-    ).outerjoin( # <-- New join to the Ertekeles table
-        Ertekeles, 
-        Vicc.id == Ertekeles.ertekelo_vicc_id
-    ).filter(
-        Vicc.statusz == 'pending' # Exclude soft-deleted jokes
-    ).group_by( # <-- CRITICAL: Must group by all non-aggregated columns
-        Vicc.id, 
-        Vicc.cim, 
-        Vicc.szoveg, 
-        Vicc.statusz, 
-        Vicc.letrehozas_datum,
-        Felhasznalo.felhasznalonev
-    ).order_by(
-        Vicc.letrehozas_datum.desc() # Optional: order by newest first
-    ).all()
-
-    # 3. Serialize the results
-    jokes_list = [
-        {
-            'id': j.id,
-            'cim': j.cim,
-            'szoveg': j.szoveg,
-            'statusz': j.statusz,
-            'letrehozas_datum': j.letrehozas_datum,
-            'bekuldo_neve': j.bekuldo_neve,
-            'net_score': int(j.net_score) if j.net_score is not None else 0 # <-- Include the score
+            'net_score': int(j.net_score) if j.net_score is not None else 0
         } 
         for j in jokes
     ]
