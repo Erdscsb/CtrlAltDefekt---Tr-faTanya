@@ -7,8 +7,8 @@ import AppHeader from './Components/header_component/header';
 import HomePage from './Components/homepage_component/homepage';
 import RegisterPage from './Components/register_component/register';
 import LoginPage from './Components/login_component/login';
-
-
+import ProfilePage from './Components/profile_component/ProfilePage';
+import JokeView from './Components/jokeview_component/JokeView';
 
 function Placeholder({ page }) {
   return (
@@ -30,10 +30,10 @@ function App() {
           <Route path="/register" element={<RegisterPage/>} />
           <Route path="/admin" element={<AdminPanel page="admin"/>} />
           <Route path="/admin/adminjokesmanagement" element={<AdminJokesManagement page="AdminJokesManagement"/>} />
-            {/* KÉSŐBBRE, HA MÁR MEGVAN AZ API HÍVÁS <Route path="/admin/adminjokesmanagement/:ids" element={<AdminJokesManagement page="AdminJokesManagement"/>} /> */} 
+          <Route path="/admin/adminjokesmanagement/:ids" element={<JokeView page="AdminJokesManagement"/>} />
           <Route path="/admin/adminjokesoverview" element={<AdminJokesOverview page="AdminJokesOverview"/>} />
-            {/* KÉSŐBBRE, HA MÁR MEGVAN AZ API HÍVÁS <Route path="/admin/adminjokesoverview/:ids" element={<AdminJokesOverview page="AdminJokesOverview"/>} /> /> */} 
-          <Route path="/profile" element={<Placeholder page="profile"/>} />
+          <Route path="/admin/adminjokesoverview/:ids" element={<JokeView page="AdminJokesOverview"/>} />
+          <Route path="/profile/:ids" element={<ProfilePage page="profile"/>} />
           <Route path="/add-joke" element={<Placeholder page="addjoke"/>} />
         </Routes>
     </Router>
