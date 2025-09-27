@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import Sidebar from './sidebar_component/sidebar';
 import './App.css';
+import AdminPanel from './admin_component/AdminDashBoard';
 
 function HomePage() {
   return (
@@ -72,7 +73,7 @@ function App() {
               <Route path="/" element={<HomePage />} />
               <Route path="/login" element={<Placeholder page="login"/>} />
               <Route path="/register" element={<Placeholder page="register"/>} />
-              <Route path="/admin" element={<Placeholder page="admin"/>} />
+              <Route path="/admin" element={<AdminPanel page="admin"/>} />
               <Route path="/profile" element={<Placeholder page="profile"/>} />
               <Route path="/add-joke" element={<Placeholder page="addjoke"/>} />
             </Routes>
