@@ -3,7 +3,8 @@ import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import Sidebar from './Components/sidebar_component/sidebar';
 import './App.css';
 import AdminPanel from './Components/admin_component/AdminDashBoard';
-
+import AdminJokesManagement from './Components/admin_component/adminJokeManagement'
+import AdminJokesOverview from './Components/admin_component/adminAllJokesOverview'
 function HomePage() {
   return (
     <div>
@@ -74,6 +75,8 @@ function App() {
               <Route path="/login" element={<Placeholder page="login"/>} />
               <Route path="/register" element={<Placeholder page="register"/>} />
               <Route path="/admin" element={<AdminPanel page="admin"/>} />
+              <Route path="/adminjokesmanagement" element={<AdminJokesManagement page="AdminJokesManagement"/>} />
+              <Route path="/adminjokesoverview" element={<AdminJokesOverview page="AdminJokesOverview"/>} />
               <Route path="/profile" element={<Placeholder page="profile"/>} />
               <Route path="/add-joke" element={<Placeholder page="addjoke"/>} />
             </Routes>
