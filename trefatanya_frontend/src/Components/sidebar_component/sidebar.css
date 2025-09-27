@@ -3,7 +3,7 @@
   height: 100%;
   width: 0;
   position: fixed;
-  z-index: 950;
+  z-index: 950 !important;
   top: 0;
   left: 0;
   background-color: #333;
@@ -11,7 +11,8 @@
   transition: width 0.5s ease-in-out;
   padding-top: 60px;
   box-shadow: 2px 0 5px rgba(0,0,0,0.5);
-  box-sizing: border-box; }
+  box-sizing: border-box; 
+}
 
 .sidebar.open {
   width: 250px;
