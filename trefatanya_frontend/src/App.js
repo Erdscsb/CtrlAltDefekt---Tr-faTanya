@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
-import Sidebar from './sidebar_component/sidebar';
+import Sidebar from './Components/sidebar_component/sidebar';
 import './App.css';
-import AdminPanel from './admin_component/AdminDashBoard';
+import AdminPanel from './Components/admin_component/AdminDashBoard';
 
 function HomePage() {
   return (
