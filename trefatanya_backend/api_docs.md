@@ -1,157 +1,263 @@
 # Flask Jokes API Documentation
 
-This API provides endpoints for managing jokes, users, and voting functionality. All endpoints are prefixed with `/api/v1`.
+This API provides endpoints for managing jokes, users, authentication, and voting functionality. All endpoints are prefixed with `/api/v1`.
 
 ## Base URL
 ```
 http://localhost:5000/api/v1
 ```
 
+## Authentication
+
+Most endpoints require authentication via Bearer token. Include the token in the Authorization header:
+
+```
+Authorization: Bearer <your_token_here>
+```
+
+Tokens are obtained through the login endpoint and are valid for 24 hours.
+
 ## Endpoints Overview
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/jokes` | List all active jokes |
-| GET | `/jokes/<joke_id>` | Get a specific joke by ID |
-| POST | `/jokes` | Submit a new joke |
-| DELETE | `/jokes/<joke_id>` | Soft delete a joke |
-| POST | `/jokes/<joke_id>/vote` | Vote on a joke |
+| Method | Endpoint | Auth Required | Admin Required | Description |
+|--------|----------|---------------|----------------|-------------|
+| POST | `/auth/register` | No | No | Register new user |
+| POST | `/auth/login` | No | No | Login user |
+| POST | `/auth/logout` | Yes | No | Logout user |
+| GET | `/profile` | Yes | No | Get user profile |
+| GET | `/jokes` | No | No | List accepted jokes (public) |
+| GET | `/jokes/all` | Yes | Yes | List all jokes (admin) |
+| GET | `/jokes/pending` | Yes | Yes | List pending jokes (admin) |
+| GET | `/jokes/<joke_id>` | No | No | Get specific joke |
+| POST | `/jokes` | Yes | No | Submit new joke |
+| DELETE | `/jokes/<joke_id>` | Yes | No | Soft delete joke |
+| POST | `/jokes/<joke_id>/vote` | Yes | No | Vote on joke |
+| POST | `/jokes/<joke_id>/accept` | Yes | Yes | Accept joke (admin) |
+| POST | `/jokes/<joke_id>/reject` | Yes | Yes | Reject joke (admin) |
 
 ---
 
-## 1. Get All Jokes
+## Authentication Endpoints
+
+### Register User
+
+**POST** `/api/v1/auth/register`
+
+Register a new user account.
+
+#### Request Body
+```json
+{
+  "felhasznalonev": "username123",
+  "email": "user@example.com",
+  "jelszo": "securepassword"
+}
+```
+
+#### Required Fields
+- `felhasznalonev`: Username (string)
+- `email`: Email address (string)
+- `jelszo`: Password (string)
+
+#### Response (Success)
+```json
+{
+  "message": "Sikeres regisztráció."
+}
+```
+**Status Code**: 201
+
+#### Response (Conflict)
+```json
+{
+  "error": "A felhasználónév vagy e-mail cím már foglalt."
+}
+```
+**Status Code**: 409
+
+### Login User
+
+**POST** `/api/v1/auth/login`
+
+Authenticate user and receive access token.
+
+#### Request Body
+```json
+{
+  "email": "user@example.com",
+  "jelszo": "securepassword"
+}
+```
+
+#### Response (Success)
+```json
+{
+  "message": "Sikeres bejelentkezés.",
+  "token": "abc123def456...",
+  "expires_at": "2025-01-16T15:30:00",
+  "user": {
+    "id": 1,
+    "felhasznalonev": "username123",
+    "szerepkor": "user"
+  }
+}
+```
+**Status Code**: 200
+
+#### Response (Unauthorized)
+```json
+{
+  "error": "Hibás e-mail cím vagy jelszó."
+}
+```
+**Status Code**: 401
+
+### Logout User
+
+**POST** `/api/v1/auth/logout`
+
+**Authentication**: Required
+
+Logout user by invalidating their session token.
+
+#### Response
+```json
+{
+  "message": "Sikeres kijelentkezés."
+}
+```
+**Status Code**: 200
+
+### Get User Profile
+
+**GET** `/api/v1/profile`
+
+**Authentication**: Required
+
+Get current user's profile information.
+
+#### Response
+```json
+{
+  "id": 1,
+  "felhasznalonev": "username123",
+  "email": "user@example.com",
+  "szerepkor": "user",
+  "regisztracio_datum": "2025-01-15 10:00:00"
+}
+```
+**Status Code**: 200
+
+---
+
+## Joke Management Endpoints
+
+### Get Accepted Jokes (Public)
 
 **GET** `/api/v1/jokes`
 
-Returns a list of all active (non-deleted) jokes with their submitter information and net vote scores.
+Returns a list of all accepted (approved) jokes. This is the public endpoint that doesn't require authentication.
 
-### Response
+#### Response
 ```json
 [
   {
     "id": 1,
-    "cim": "Joke Title",
-    "szoveg": "The joke content goes here...",
-    "statusz": "approved",
+    "cim": "Approved Joke Title",
+    "szoveg": "The joke content...",
+    "statusz": "accepted",
     "letrehozas_datum": "2025-01-15 10:30:00",
     "bekuldo_neve": "username123",
     "net_score": 5
-  },
-  {
-    "id": 2,
-    "cim": "Another Joke",
-    "szoveg": "Another funny joke...",
-    "statusz": "pending",
-    "letrehozas_datum": "2025-01-14 15:20:00",
-    "bekuldo_neve": "funnyuser",
-    "net_score": -2
   }
 ]
 ```
 
-### Response Fields
-- `id`: Unique joke identifier
-- `cim`: Joke title
-- `szoveg`: Joke content/text
-- `statusz`: Status (pending, approved, rejected, deleted)
-- `letrehozas_datum`: Creation timestamp
-- `bekuldo_neve`: Username of the person who submitted the joke
-- `net_score`: Net voting score (upvotes - downvotes)
+### Get All Jokes (Admin)
 
----
+**GET** `/api/v1/jokes/all`
 
-## 2. Get Single Joke
+**Authentication**: Required  
+**Admin Rights**: Required
+
+Returns all jokes regardless of status (accepted, pending, rejected) for admin review.
+
+#### Response
+Same format as above, but includes jokes with all statuses.
+
+### Get Pending Jokes (Admin)
+
+**GET** `/api/v1/jokes/pending`
+
+**Authentication**: Required  
+**Admin Rights**: Required
+
+Returns only jokes with "pending" status awaiting moderation.
+
+#### Response
+Same format as above, but only pending jokes.
+
+### Get Single Joke
 
 **GET** `/api/v1/jokes/<joke_id>`
 
 Returns detailed information about a specific joke by its ID.
 
-### Parameters
+#### Parameters
 - `joke_id` (integer, required): The unique ID of the joke
 
-### Example Request
-```
-GET /api/v1/jokes/1
-```
-
-### Response (Success)
+#### Response (Success)
 ```json
 {
   "id": 1,
   "cim": "Why did the chicken cross the road?",
   "szoveg": "To get to the other side!",
-  "statusz": "approved",
+  "statusz": "accepted",
   "letrehozas_datum": "2025-01-15 10:30:00",
   "bekuldo_neve": "comedian123",
   "net_score": 12
 }
 ```
 
-### Response (Not Found)
-```json
-{
-  "error": "Joke with ID 999 not found."
-}
-```
-**Status Code**: 404
-
----
-
-## 3. Submit New Joke
+### Submit New Joke
 
 **POST** `/api/v1/jokes`
 
-Submit a new joke for review. New jokes are automatically set to "pending" status.
+**Authentication**: Required
 
-### Request Body
+Submit a new joke. The authenticated user is automatically set as the submitter.
+
+#### Request Body
 ```json
 {
   "cim": "Joke Title",
-  "szoveg": "The actual joke content",
-  "bekuldo_id": 1
+  "szoveg": "The actual joke content"
 }
 ```
 
-### Required Fields
+#### Required Fields
 - `cim`: The joke title (string)
 - `szoveg`: The joke content (string)
-- `bekuldo_id`: ID of the user submitting the joke (integer)
 
-### Response (Success)
+#### Response (Success)
 ```json
 {
-  "message": "Joke submitted successfully.",
+  "message": "Vicc sikeresen beküldve.",
   "id": 15,
   "status": "pending"
 }
 ```
 **Status Code**: 201
 
-### Response (Error)
-```json
-{
-  "error": "Missing required fields."
-}
-```
-**Status Code**: 400
-
----
-
-## 4. Delete Joke (Soft Delete)
+### Delete Joke (Soft Delete)
 
 **DELETE** `/api/v1/jokes/<joke_id>`
 
-Soft deletes a joke by changing its status to "deleted". The joke remains in the database but won't appear in listings.
+**Authentication**: Required
 
-### Parameters
-- `joke_id` (integer, required): The unique ID of the joke to delete
+Soft deletes a joke. Users can only delete their own jokes, admins can delete any joke.
 
-### Example Request
-```
-DELETE /api/v1/jokes/5
-```
-
-### Response (Success)
+#### Response (Success)
 ```json
 {
   "message": "Joke ID 5 has been successfully soft-deleted.",
@@ -160,60 +266,54 @@ DELETE /api/v1/jokes/5
 ```
 **Status Code**: 200
 
-### Response (Already Deleted)
+#### Response (Forbidden)
 ```json
 {
-  "message": "Joke ID 5 is already marked as deleted."
+  "error": "Nincs jogosultsága a vicc törléséhez."
 }
 ```
-**Status Code**: 200
-
-### Response (Not Found)
-```json
-{
-  "error": "Joke with ID 999 not found."
-}
-```
-**Status Code**: 404
+**Status Code**: 403
 
 ---
 
-## 5. Vote on Joke
+## Voting Endpoints
+
+### Vote on Joke
 
 **POST** `/api/v1/jokes/<joke_id>/vote`
 
-Cast, change, or remove a vote on a specific joke. Users can upvote, downvote, or clear their vote.
+**Authentication**: Required
 
-### Parameters
+Cast, change, or remove a vote on a specific joke. The authenticated user is the voter.
+
+#### Parameters
 - `joke_id` (integer, required): The unique ID of the joke to vote on
 
-### Request Body
+#### Request Body
 ```json
 {
-  "user_id": 1,
   "vote_type": "upvote"
 }
 ```
 
-### Required Fields
-- `user_id`: ID of the user casting the vote (integer)
+#### Required Fields
 - `vote_type`: Type of vote (string)
   - `"upvote"`: Positive vote (+1 to score)
   - `"downvote"`: Negative vote (-1 to score)
   - `"clear"`: Remove existing vote
 
-### Voting Behavior
+#### Voting Behavior
 - **First vote**: Creates a new vote record
 - **Same vote twice**: Removes the vote (toggle off)
 - **Different vote**: Changes the existing vote
 - **Clear**: Removes any existing vote
 
-### Response Examples
+#### Response Examples
 
 **New Vote**
 ```json
 {
-  "message": "New upvote successfully recorded."
+  "message": "Új szavazat rögzítve: upvote."
 }
 ```
 **Status Code**: 201
@@ -221,71 +321,128 @@ Cast, change, or remove a vote on a specific joke. Users can upvote, downvote, o
 **Vote Changed**
 ```json
 {
-  "message": "Vote successfully changed to downvote."
+  "message": "Szavazat módosítva: downvote."
 }
 ```
 **Status Code**: 200
 
-**Vote Toggled Off**
+**Vote Removed**
 ```json
 {
-  "message": "Existing upvote removed (vote toggled off)."
+  "message": "Szavazat visszavonva."
 }
 ```
 **Status Code**: 200
-
-**Vote Cleared**
-```json
-{
-  "message": "Vote successfully cleared."
-}
-```
-**Status Code**: 200
-
-### Error Responses
-
-**Missing Fields**
-```json
-{
-  "error": "Missing required fields (user_id, vote_type)."
-}
-```
-**Status Code**: 400
-
-**Invalid Vote Type**
-```json
-{
-  "error": "Invalid vote_type. Must be 'upvote', 'downvote', or 'clear'."
-}
-```
-**Status Code**: 400
-
-**Joke or User Not Found**
-```json
-{
-  "error": "Joke or User not found."
-}
-```
-**Status Code**: 404
 
 ---
 
+## Admin Moderation Endpoints
+
+### Accept Joke
+
+**POST** `/api/v1/jokes/<joke_id>/accept`
+
+**Authentication**: Required  
+**Admin Rights**: Required
+
+Approve a pending joke, changing its status to "accepted".
+
+#### Response (Success)
+```json
+{
+  "message": "Vicc ID 5 státusza sikeresen módosítva: Jóváhagyva.",
+  "new_status": "accepted"
+}
+```
+**Status Code**: 200
+
+### Reject Joke
+
+**POST** `/api/v1/jokes/<joke_id>/reject`
+
+**Authentication**: Required  
+**Admin Rights**: Required
+
+Reject a pending joke, changing its status to "rejected".
+
+#### Response (Success)
+```json
+{
+  "message": "Vicc ID 5 státusza sikeresen módosítva: Elutasítva.",
+  "new_status": "rejected"
+}
+```
+**Status Code**: 200
+
+---
+
+## User Roles
+
+The API supports two user roles:
+
+- **user**: Standard user (can submit jokes, vote, manage own content)
+- **admin**: Administrator (all user permissions + moderation capabilities)
+
+## Joke Status Flow
+
+1. **pending**: Initial status when joke is submitted
+2. **accepted**: Approved by admin, visible in public listings
+3. **rejected**: Rejected by admin, not visible in public listings
+4. **deleted**: Soft-deleted by user/admin, excluded from all listings
+
 ## Error Handling
 
-All endpoints return appropriate HTTP status codes:
+### Authentication Errors
+
+**Missing Token**
+```json
+{
+  "error": "Hiányzó hitelesítési token."
+}
+```
+**Status Code**: 401
+
+**Invalid Token Format**
+```json
+{
+  "error": "Hibás token formátum. 'Bearer <token>' szükséges."
+}
+```
+**Status Code**: 401
+
+**Expired Token**
+```json
+{
+  "error": "Érvénytelen vagy lejárt token."
+}
+```
+**Status Code**: 401
+
+**Insufficient Permissions**
+```json
+{
+  "error": "Hozzáférés megtagadva. Adminisztrátori jogosultság szükséges."
+}
+```
+**Status Code**: 403
+
+### General Error Codes
 
 - **200 OK**: Successful operation
 - **201 Created**: Resource successfully created
 - **400 Bad Request**: Invalid request data
+- **401 Unauthorized**: Authentication required or invalid
+- **403 Forbidden**: Insufficient permissions
 - **404 Not Found**: Resource not found
+- **409 Conflict**: Resource already exists
 - **500 Internal Server Error**: Server error occurred
-
-Error responses always include an `error` field with a descriptive message.
 
 ## Notes
 
-- All jokes marked as "deleted" are excluded from the GET `/jokes` endpoint
+- Session tokens expire after 24 hours
+- All timestamps are in ISO format: `YYYY-MM-DD HH:MM:SS`
 - The net score calculation: `upvotes - downvotes`
-- Timestamps are in ISO format: `YYYY-MM-DD HH:MM:SS`
-- Vote changes are tracked with timestamps
-- Users can only have one vote per joke at any time
+- Soft-deleted jokes are excluded from all listing endpoints
+- Users can only delete their own jokes (unless admin)
+- Password hashing is handled automatically using bcrypt
+- Hungarian language is used in response messages for user-facing content
