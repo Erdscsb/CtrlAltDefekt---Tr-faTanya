@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import axios from 'axios';
+import React, { useState, useEffect } from 'react';
+//import axios from 'axios';
 import {
   Container,
   Typography,
@@ -19,85 +19,80 @@ import {
   InputAdornment,
 } from '@mui/material';
 import SearchIcon from '@mui/icons-material/Search';
+import api from '../../api';
 
-//Konstansok
-const API_BASE_URL = 'http://localhost:5000/v1';
 const JOKES_PER_PAGE = 12; // Pl. 4 oszlop * 3 sor, vagy 3 oszlop * 4 sor
 
 const AdminAllJokesOverview = () => {
-    const [jokes, setJokes] = useState([]);
-    const [page, setPage] = useState(1);
-    const [totalPages, setTotalPages] = useState(0);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
+  const [allJokes, setAllJokes] = useState([]); // Ebben tároljuk az ÖSSZES viccet
+  const [displayedJokes, setDisplayedJokes] = useState([]); // Ebben csak a megjelenítendő viccek vannak
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [searchTerm, setSearchTerm] = useState('');
 
-    const [searchTerm, setSearchTerm] = useState('');
-    const [debouncedSearchTerm, setDebouncedSearchTerm] = useState(searchTerm);
-
-    // Debouncing a kereséshez, hogy ne terheljük feleslegesen az API-t
-    useEffect(() => {
-        const timerId = setTimeout(() => {
-        setDebouncedSearchTerm(searchTerm);
-        }, 500); // 500ms várakozás gépelés után
-
-        return () => {
-        clearTimeout(timerId);
-        };
-    }, [searchTerm]);
-
-    const fetchJokes = useCallback(async () => {
-        setLoading(true);
-        setError(null);
-        try {
-        const response = await axios.get(`${API_BASE_URL}/jokes`, {
-            params: {
-            page: page,
-            limit: JOKES_PER_PAGE,
-            search: debouncedSearchTerm,
-            },
-        });
-        setJokes(response.data.jokes || []);
-        setTotalPages(response.data.totalPages || 0);
-        } catch (err) {
+  // 1. Adatok lekérése EGYSZER, a komponens betöltődésekor
+  useEffect(() => {
+    const fetchAllJokes = async () => {
+      setLoading(true);
+      setError(null);
+      try {
+        const response = await api.get('/jokes/all');
+        setAllJokes(response.data.jokes || []);
+      } catch (err) {
         setError('Hiba történt a viccek betöltése közben.');
         console.error('API hiba (GET):', err);
-        } finally {
+      } finally {
         setLoading(false);
-        }
-    }, [page, debouncedSearchTerm]);
-
-    useEffect(() => {
-        fetchJokes();
-    }, [fetchJokes]);
-
-    const handleSearchChange = (event) => {
-        setSearchTerm(event.target.value);
-        setPage(1); // Kereséskor mindig az első oldalról indulunk
+      }
     };
+    fetchAllJokes();
+  }, []); // Üres függőségi tömb = csak egyszer fut le
 
-    const handlePageChange = (event, value) => {
-        setPage(value);
-    };
+  // 2. Kliens oldali szűrés és lapozás
+  useEffect(() => {
+    const filtered = allJokes.filter((joke) =>
+      joke.title.toLowerCase().includes(searchTerm.toLowerCase())
+    );
 
-    const handleStatusChange = async (jokeId, newStatus) => {
-        setJokes((prevJokes) =>
-        prevJokes.map((joke) =>
-            joke.id === jokeId ? { ...joke, status: newStatus } : joke
-        )
-        );
+    setTotalPages(Math.ceil(filtered.length / JOKES_PER_PAGE));
 
-        try {
-        // API hívás a státusz frissítésére. PUT vagy PATCH metódus javasolt.
-        await axios.patch(`${API_BASE_URL}/jokes/${jokeId}`, {
-            status: newStatus,
-        });
-        } catch (err) {
-        setError(`Státusz módosítása sikertelen (ID: ${jokeId}).`);
-        console.error('API hiba (PATCH):', err);
-        }
-    };
+    const paginated = filtered.slice(
+      (page - 1) * JOKES_PER_PAGE,
+      page * JOKES_PER_PAGE
+    );
+    setDisplayedJokes(paginated);
+  }, [allJokes, searchTerm, page]);
+
+  const handleSearchChange = (event) => {
+    setSearchTerm(event.target.value);
+    setPage(1); // Kereséskor mindig visszaugrunk az első oldalra
+  };
+
+  const handlePageChange = (event, value) => {
+    setPage(value);
+  };
+
+  const handleStatusChange = async (jokeId, newStatus) => {
+    setAllJokes((prevJokes) =>
+      prevJokes.map((joke) =>
+        joke.id === jokeId ? { ...joke, status: newStatus } : joke
+      )
+    );
+    try {
+      if (newStatus==='deleted') {
+        await api.delete(`/jokes/${jokeId}`);
+      }else
+        await api.get(`/jokes/${jokeId}/status/${newStatus}`);
+    } catch (err) {
+      setError(`Státusz módosítása sikertelen (ID: ${jokeId}).`);
+      console.error('API hiba (PATCH):', err);
+    }
+  };
+
   return (
-     <Container maxWidth="xl" sx={{ py: 4 }}>
+    <Container maxWidth="xl" sx={{ py: 4 }}>
       <Box
         sx={{
           display: 'flex',
@@ -139,17 +134,17 @@ const AdminAllJokesOverview = () => {
         </Alert>
       )}
 
-      {!loading && !error && jokes.length === 0 && (
+      {!loading && displayedJokes.length === 0 && (
         <Alert severity="info">
-          {debouncedSearchTerm
+          {searchTerm
             ? 'Nincs a keresésnek megfelelő találat.'
             : 'Nincsenek megjeleníthető viccek.'}
         </Alert>
       )}
 
-      {!loading && jokes.length > 0 && (
+      {!loading && displayedJokes.length > 0 && (
         <Grid container spacing={3}>
-          {jokes.map((joke) => (
+          {displayedJokes.map((joke) => (
             <Grid item key={joke.id} xs={12} sm={6} md={4} lg={3}>
               <Card
                 sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}
@@ -181,9 +176,9 @@ const AdminAllJokesOverview = () => {
                         handleStatusChange(joke.id, e.target.value)
                       }
                     >
-                      <MenuItem value={'ACTIVE'}>Aktív</MenuItem>
-                      <MenuItem value={'INACTIVE'}>Inaktív</MenuItem>
-                      <MenuItem value={'PENDING'}>Elfogadásra vár</MenuItem>
+                      <MenuItem value={'accepted'}>Elfogadott</MenuItem>
+                      <MenuItem value={'rejected'}>Elutasított</MenuItem>
+                      <MenuItem value={'deleted'}>Törlés</MenuItem>
                     </Select>
                   </FormControl>
                 </CardActions>
@@ -207,4 +202,4 @@ const AdminAllJokesOverview = () => {
   );
 };
 
-export default AdminAllJokesOverview
+export default AdminAllJokesOverview;
