@@ -11,7 +11,6 @@ function RegisterComponent() {
         password: '',
         confirmPassword: ''
     });
-    const [gdprChecked, setGdprChecked] = useState(false);
     const [error, setError] = useState(''); // Hibaüzeneteknek
 
     // Eseménykezelő, ami frissíti a state-et gépelés közben
@@ -32,21 +31,23 @@ function RegisterComponent() {
             setError('Minden mező kitöltése kötelező!');
             return;
         }
-        if (formData.password !== formData.confirmPassword) {
-            setError('A két jelszó nem egyezik!');
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(formData.email)) {
+            setError('Kérjük, adjon meg egy érvényes e-mail címet!');
             return;
         }
-        if (!gdprChecked) {
-            setError('Az adatkezelési tájékoztató elfogadása kötelező!');
+        if (formData.password.length < 8) {
+            setError('A jelszónak legalább 8 karakter hosszúnak kell lennie!');
+            return;
+        }
+        if (formData.password !== formData.confirmPassword) {
+            setError('A két jelszó nem egyezik!');
             return;
         }
 
         // Ha minden rendben van, töröljük a hibaüzenetet és elküldjük az adatokat
         setError('');
         console.log('Regisztrációs adatok:', formData);
-
-        // TODO: Ide jön a backend API hívás a regisztrációs adatok elküldéséhez
-        // pl. fetch('/api/register', { method: 'POST', body: JSON.stringify(formData) ... })
     };
 
     return (
@@ -101,17 +102,6 @@ function RegisterComponent() {
                             onChange={handleChange}
                             required
                         />
-                    </div>
-
-                    <div className="gdpr-checkbox-group">
-                        <input
-                            type="checkbox"
-                            id="gdpr-agree"
-                            name="gdpr-agree"
-                            checked={gdprChecked}
-                            onChange={() => setGdprChecked(!gdprChecked)}
-                        />
-                        <label htmlFor="gdpr-agree">Elfogadom az adatkezelési tájékoztatót</label>
                     </div>
 
                     {/* Hibaüzenet megjelenítése, ha van */}
