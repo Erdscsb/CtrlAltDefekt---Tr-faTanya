@@ -43,23 +43,23 @@ Az alábbi ütemterv a specifikációban meghatározott fő funkciókat bontja l
 | **Tervezési fázis** | Követelményspecifikáció | 0 | 12 | 12 | 12 | 0 |
 | | Funkcionális specifikáció | 0 | 12 | 12 | 12 | 0 |
 | | Rendszerterv | 0 | 16 | 16 | 16 | 0 |
-| **Alaparchitektúra** | Adatmodell megtervezése | 0 | 8 | 8 | 0 | 8 |
-| | SQL adatbázis létrehozása | 1 | 4 | 4 | 0 | 4 |
-| | Flask Backend alapok (API váz) | 1 | 12 | 12 | 0 | 12 |
-| | React Frontend alapok (projektstruktúra) | 1 | 8 | 8 | 0 | 8 |
-| **Felhasználói fiókok (K01)** | Regisztrációs felület (UI) | 1 | 6 | 6 | 0 | 6 |
-| | Bejelentkezési felület (UI) | 1 | 4 | 4 | 0 | 4 |
-| | Backend logika (regisztráció, login) | 1 | 12 | 12 | 0 | 12 |
-| | Felhasználói profil oldal (K09) | 2 | 8 | 8 | 0 | 8 |
+| **Alaparchitektúra** | Adatmodell megtervezése | 0 | 8 | 8 | 8 | 0 |
+| | SQL adatbázis létrehozása | 1 | 4 | 4 | 4 | 0 |
+| | Flask Backend alapok (API váz) | 1 | 12 | 12 | 12 | 0 |
+| | React Frontend alapok (projektstruktúra) | 1 | 8 | 8 | 8 | 0 |
+| **Felhasználói fiókok (K01)** | Regisztrációs felület (UI) | 1 | 6 | 6 | 6 | 0 |
+| | Bejelentkezési felület (UI) | 1 | 4 | 4 | 4 | 0 |
+| | Backend logika (regisztráció, login) | 1 | 12 | 12 | 12 | 0 |
+| | Felhasználói profil oldal (K09) | 2 | 8 | 8 | 8 | 0 |
 | **Tartalomkezelés (K02, K03)** | Viccek böngészése, keresése | 1 | 10 | 10 | 0 | 10 |
-| | Új vicc feltöltése űrlap | 2 | 6 | 6 | 0 | 6 |
-| | Viccek státuszának kezelése (backend) | 2 | 8 | 8 | 0 | 8 |
-| **Közösségi funkciók (K04, K05)** | Értékelés ('like') funkció | 2 | 8 | 8 | 0 | 8 |
-| | Hozzászólás szekció | 3 | 12 | 12 | 0 | 12 |
-| | Tartalom jelentése funkció | 3 | 6 | 6 | 0 | 6 |
-| **Admin felület (K06, K07, K08)** | Moderációs felület | 2 | 16 | 16 | 0 | 16 |
-| | "A hét vicce" funkció | 3 | 8 | 8 | 0 | 8 |
-| | Statisztikai modul | 3 | 12 | 12 | 0 | 12 |
+| | Új vicc feltöltése űrlap | 2 | 6 | 6 | 6 | 0 |
+| | Viccek státuszának kezelése (backend) | 2 | 8 | 8 | 8 | 0 |
+| **Közösségi funkciók (K04, K05)** | Értékelés ('like') funkció | 2 | 8 | 8 | 8 | 0 |
+| | Hozzászólás szekció | 3 | 12 | 12 | 12 | 0 |
+| | Tartalom jelentése funkció | 3 | 6 | 6 | 6 | 0 |
+| **Admin felület (K06, K07, K08)** | Moderációs felület | 2 | 16 | 16 | 16 | 0 |
+| | "A hét vicce" funkció | 3 | 8 | 8 | 8 | 0 |
+| | Statisztikai modul | 3 | 12 | 12 | 12 | 0 |
 
 # 3. Üzleti folyamatok modellje
 
@@ -69,23 +69,19 @@ Az alábbi ütemterv a specifikációban meghatározott fő funkciókat bontja l
 
 A programnak nagyvonalakban az alábbi képességeket kell teljesítenie:
 - Felhasználók regisztrációja és biztonságos bejelentkezése.
-- Viccek böngészése, keresése, szűrése (kategória, címkék, népszerűség).
+- Viccek böngészése, keresése, szűrése népszerűsége szerint.
 - Viccek beküldése (felhasználó), jóváhagyása (admin), szerkesztése/törlése (saját).
-- Értékelés (like/dislike vagy upvote), hozzászólás, tartalom-jelentés.
-- Moderáció (jelentések kezelése, ideiglenes inaktiválás, törlés).
-- „Hét vicce” admin általi kijelölése és kiemelt megjelenítés.
-- Statisztikai kimutatások (legtöbbet értékelt viccek, legaktívabb felhasználók, időszaki bontások).
+- Értékelés (like/dislike).
 - Profiloldal (saját adatok, saját viccek, aktivitások).
 - Naplózás és audit események (moderációs események, be-/kijelentkezés, admin akciók).
 
 Funkcionális követelmények:
-- Felhasználói fiókkezelés (regisztráció, e-mail/jelszó, jelszó reset).
+- Felhasználói fiókkezelés (regisztráció, e-mail/jelszó).
 - Jogosultságkezelés (vendég, felhasználó, admin).
 - Vicc CRUD (Create saját, Read mindenki, Update/Delete saját vagy admin).
-- Keresés/szűrés/paginálás API-k szövegre, címkére, kategóriára, időszakra.
-- Interakciók: értékelés (idempotens, felhasználónként 1 szavazat), kommentelés, jelentés.
-- Moderációs munkaáram (beküldött viccek -> függő -> jóváhagyott/elutasított).
-- „Hét vicce” kijelölés és publikáció dátumhoz kötve.
+- Keresés/szűrés/paginálás API szövegre.
+- Interakciók: értékelés (idempotens, felhasználónként 1 szavazat).
+- Moderációs munkafolyamat (beküldött viccek -> függő -> jóváhagyott/elutasított).
 - Statisztikai végpontok és admin dashboard komponensek.
 - Értesítések a kliens felé (pl. sikeres beküldés, moderációs döntés megjelenítése UI-ban).
 
@@ -106,27 +102,20 @@ Rendszerszereplők:
 Rendszerhasználati esetek és lefutásaik:
 
 Vendég:
-- Böngészés: főoldal, „Hét vicce”, viccek listája, részletek megtekintése.
-- Keresés és szűrés: kategória/címke/népszerűség/időszak szerint, lapozással.
+- Böngészés: főoldal, viccek listája, részletek megtekintése.
+- Keresés és szűrés: népszerűség szerint, lapozással.
 - Regisztráció/bejelentkezés kezdeményezése.
 - Hibák és jogosultsághiány esetén átirányítás loginra.
 ![Vendeg-jogok](./assets/vendeg-jogok.png)
 Regisztrált felhasználó:
-- Profil megtekintése és szerkesztése (megjelenített név, avatar, bio).
-- Vicc beküldése: űrlap (cím, szöveg, kategória, címkék), státusz = „függő”.
+- Profil megtekintése (megjelenített név).
+- Vicc beküldése: űrlap (cím, szöveg), státusz = „függő”.
 - Saját viccek szerkesztése/törlése (csak függő vagy jóváhagyott, audit naplózás).
 - Értékelés: upvote/downvote (vagy like), egy felhasználó egy szavazat, módosítható.
-- Hozzászólás: létrehozás, szerkesztés/törlés (saját), jelentés.
-- Tartalom jelentése: kategorizált okkal (sértő, spam, jogsértő stb.), rövid indoklással.
-- „Hét vicce” megtekintése és archívum lapozása.
-- Fiók törlésének kezdeményezése (GDPR), saját személyes adatok exportja (plaintext/JSON).
 ![Regisztrált-jogok](./assets/regisztralt-jogok.png)
 Adminisztrátor:
-- Moderációs queue: „Függő” viccek listája, előnézet, jóváhagy/elutasít (indok).
-- Jelentések kezelése: viccek/kommentek ideiglenes inaktiválása, végleges törlés.
+- Moderációs queue: „Függő” viccek listája, előnézet, jóváhagy/elutasít.
 - Felhasználó-kezelés: fiók felfüggesztése (átmeneti), törlése súlyos jogsértésnél (audit).
-- „Hét vicce” kiválasztása: heti időablak szűrés, kézi kijelölés, ütemezett publikáció.
-- Statisztikák: időszakos metrikák (feltöltések száma, aktív felhasználók, értékelések), top viccek.
 - Napló megtekintése: moderációs és admin akciók audit trailje (read-only UI).
 - Rendszerbeállítások: kategóriák/címkék adminisztrációja (opcionális).
 ![Adminisztrátori-jogok](./assets/admin-jogok.png)
@@ -135,12 +124,10 @@ Menü-hierarchiák:
 BEJELENTKEZÉS/REGISZTRÁCIÓ
 - Bejelentkezés
 - Regisztráció
-- Elfelejtett jelszó
-- Adatvédelmi tájékoztató / Felhasználási feltételek
 
 FŐMENÜ (Vendég)
-- Főoldal (Hét vicce + friss viccek)
-- Böngészés (szűrők)
+- Főoldal (Friss viccek)
+- Böngészés
 - Keresés
 - Bejelentkezés / Regisztráció
 
@@ -153,20 +140,15 @@ FŐMENÜ (Felhasználó)
 
 ADMIN MENÜ
 - Moderációs várólista
-- Jelentések
-- Hét vicce
 - Statisztikák
-- Kategóriák/Címkék (opcionális)
 - Naplók (audit)
 
 Állapotgépek (röviden):
 - Vicc státusz: Függő -> Jóváhagyott | Elutasított | Inaktivált | Törölt
-- Jelentés státusz: Új -> Vizsgálat alatt -> Lezárt (intézkedéssel/indoklással)
 - Szavazat: Nincs -> Like/Dislike (törölhető/módosítható)
 
 Validációk:
-- Vicc: kötelező cím (max 100-150 karakter), kötelező szöveg (max 10-20k karakter), tiltott szavak szűrése (alap), duplikátum ellenőrzés (heurisztika).
-- Komment: max 2-3k karakter.
+- Vicc: kötelező cím (max 100-150 karakter), kötelező szöveg (max 10-20k karakter).
 - Fiók: e-mail formátum, jelszó erősség (min hossz, szám/betű kombó), név/alias megengedett karakterei.
 
 ---
@@ -188,7 +170,7 @@ Infrastruktúra (alap):
 - Teszt/Stage: egy gépes vagy konténeres környezet 
 
 Engedélyezések:
-- Portok: 3000 (React dev), 5000 (Flask dev), 80/443 (prod).
+- Portok: 3001 (React dev), 5000 (Flask dev), 80/443 (prod).
 - Nincsenek megvásárolt komponensek; nyílt forrású könyvtárak (licencek ellenőrzése).
 
 Fejlesztői eszközök:
@@ -210,7 +192,7 @@ Fő entitások és kapcsolatok (rövid leírás):
 
 - User (Felhasználó)
   - id, email (egyedi), password_hash, display_name, role (guest/user/admin), created_at, status (active/suspended/deleted), avatar_url (opcionális)
-  - Kapcsolatok: has-many Jokes, has-many Comments, has-many Votes, has-many Reports
+  - Kapcsolatok: has-many Jokes, has-many Votes
 
 - Joke (Vicc)
   - id, title, body, author_id (User), status (pending/approved/rejected/inactive/deleted), created_at, approved_at, category_id (opcionális), tags (sok-sok Tag kapcsolattal)
