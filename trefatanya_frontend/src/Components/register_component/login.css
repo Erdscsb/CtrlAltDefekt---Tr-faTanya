@@ -10,6 +10,8 @@
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     padding: 20px; /* Belső térköz minden oldalon */
     box-sizing: border-box; /* Padding nem növeli a box méretét */
+    margin-top: 100px;
+    padding-bottom: 2rem; 
 }
 
 /* Maga a regisztrációs kártya/form */
