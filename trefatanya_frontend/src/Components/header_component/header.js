@@ -8,7 +8,6 @@ function AppHeader() {
   // Betöltéskor lekérjük a user adatokat a LocalStorage-ból
   useEffect(() => {
     const savedUser = JSON.parse(localStorage.getItem("user"));
-    console.log("Header betöltéskor savedUser:", savedUser);
     setUser(savedUser);
   }, []);
 
