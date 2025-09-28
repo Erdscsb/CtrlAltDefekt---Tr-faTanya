@@ -343,7 +343,7 @@ def _update_joke_status(joke_id, new_status, action_hu):
 
 # 1. CSAK ELFOGADOTT VICCEK LISTÁJA (Nyilvános /jokes)
 @api_bp.route('/jokes', methods=['GET'])
-def list_accepted_jokes(): # <-- Ezt a nevet használd!
+def list_accepted_jokes(): 
     """Végpont, amely CSAK az 'accepted' státuszú vicceket listázza (nyilvános)."""
     return _list_jokes_by_status('accepted')
 
@@ -351,7 +351,7 @@ def list_accepted_jokes(): # <-- Ezt a nevet használd!
 @api_bp.route('/jokes/all', methods=['GET'])
 @token_required
 @admin_required
-def list_all_jokes(): # <-- Ezt a nevet használd!
+def list_all_jokes(): 
     """Végpont, amely az ÖSSZES (accepted, pending, rejected) viccet listázza."""
     # A status_filter=None jelzi a segédfüggvénynek, hogy minden aktív vicc kell.
     return _list_jokes_by_status(status_filter=None) 
@@ -360,11 +360,95 @@ def list_all_jokes(): # <-- Ezt a nevet használd!
 @api_bp.route('/jokes/pending', methods=['GET'])
 @token_required
 @admin_required
-def list_pending_jokes(): # <-- Ezt a nevet használd!
+def list_pending_jokes(): 
     """Végpont, amely CSAK a 'pending' státuszú vicceket listázza."""
     return _list_jokes_by_status('pending')
 
+# --- MÓDOSÍTOTT VÉGPONT: EGY FELHASZNÁLÓ VICCEI ---
+@api_bp.route('/users/<int:user_id>/jokes', methods=['GET'])
+@token_required # Hitelesítés szükséges a jogosultság ellenőrzéséhez
+def list_user_jokes(user_id):
+    """
+    Végpont, amely egy adott felhasználó (user_id) vicceit listázza.
+    Ha a felhasználó a saját vicceit kéri le (vagy admin), látja a pending/rejected vicceket is.
+    """
+    user_exists = Felhasznalo.query.get(user_id)
+    if not user_exists:
+        return jsonify({"error": f"Felhasználó ID {user_id} nem található."}), 404
+        
+    # Jogosultság ellenőrzése
+    is_owner_or_admin = (g.current_user.id == user_id) or (g.current_user.szerepkor == 'admin')
+    
+    if is_owner_or_admin:
+        # A tulajdonos vagy admin látja az összes viccet (pending, rejected, accepted)
+        status_filter = None 
+    else:
+        # Mindenki más csak az elfogadott vicceket látja
+        status_filter = 'accepted'
+    
+    jokes_list = _list_user_jokes_query(user_id=user_id, status_filter=status_filter)
+    return jsonify(jokes_list)
 
+# --- SEGÉDFÜGGVÉNY: FELHASZNÁLÓ VICCEINEK LEKÉRDEZÉSE ---
+def _list_user_jokes_query(user_id, status_filter):
+    """
+    Segédfüggvény egy adott felhasználó vicceinek lekérdezésére státuszszűrővel.
+    """
+    net_score = func.sum(
+        case(
+            (Ertekeles.tipus == 'upvote', 1),
+            (Ertekeles.tipus == 'downvote', -1),
+            else_=0
+        )
+    ).label('net_score')
+
+    query = db.session.query(
+        Vicc.id, 
+        Vicc.cim, 
+        Vicc.szoveg, 
+        Vicc.statusz, 
+        Vicc.letrehozas_datum,
+        Felhasznalo.felhasznalonev.label('bekuldo_neve'),
+        net_score
+    ).outerjoin(
+        Felhasznalo, 
+        Vicc.bekuldo_id == Felhasznalo.id
+    ).outerjoin(
+        Ertekeles, 
+        Vicc.id == Ertekeles.ertekelo_vicc_id
+    ).filter(
+        Vicc.bekuldo_id == user_id # Szűrés a felhasználó ID-ra
+    )
+    
+    # Státusz szűrés (ha status_filter=None, akkor nem szűrünk, de a deleted-et kizárjuk alább)
+    if status_filter:
+        query = query.filter(Vicc.statusz == status_filter)
+    
+    # Mindig kizárjuk a 'deleted' vicceket
+    query = query.filter(Vicc.statusz != 'deleted')
+
+    jokes = query.group_by(
+        Vicc.id, Vicc.cim, Vicc.szoveg, Vicc.statusz, Vicc.letrehozas_datum, Felhasznalo.felhasznalonev
+    ).order_by(
+        Vicc.letrehozas_datum.desc()
+    ).all()
+
+    jokes_list = [
+        {
+            'id': j.id,
+            'cim': j.cim,
+            'szoveg': j.szoveg,
+            'statusz': j.statusz,
+            'letrehozas_datum': j.letrehozas_datum,
+            'bekuldo_neve': j.bekuldo_neve,
+            'net_score': int(j.net_score) if j.net_score is not None else 0
+        } 
+        for j in jokes
+    ]
+
+    return jokes_list
+
+# --- EREDETI SEGÉDFÜGGVÉNY A GLOBÁLIS LISTÁKHOZ ---
 def _list_jokes_by_status(status_filter):
     """Segédfüggvény a vicc listák generálásához státusz alapján."""
     
