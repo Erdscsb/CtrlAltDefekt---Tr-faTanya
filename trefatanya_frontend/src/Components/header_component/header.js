@@ -1,20 +1,52 @@
 import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
 import "./header.css";
 
 function AppHeader() {
+  const [user, setUser] = useState(null);
+
+  // Betöltéskor lekérjük a user adatokat a LocalStorage-ból
+  useEffect(() => {
+    const savedUser = JSON.parse(localStorage.getItem("user"));
+    console.log("Header betöltéskor savedUser:", savedUser);
+    setUser(savedUser);
+  }, []);
+
+  const handleLogout = () => {
+    // LocalStorage ürítése
+    localStorage.removeItem("user");
+    localStorage.removeItem("token");
+    setUser(null);
+
+    // Frissítés (opcionális)
+    window.location.reload();
+  };
+
   return (
     <header className="App-header">
-      {/* The menu button is removed as there is no sidebar */}
       <img src="/logo.jpg" alt="logo" className="App-logo" />
+
       <div className="header-auth-section">
-        <Link to="/admin" className="admin-header-btn">
-          Admin
-        </Link>
-        <Link to="/login" className="login-btn">
-          Bejelentkezés
-        </Link>
-        {/* TODO: Bejelenkezés-kijelenkezés logika kialakítása */}
-        <button className="logout-btn">Kijelentkezés</button>
+        {/* Admin gomb csak admin usernek */}
+        {user && user.szerepkor === "admin" && (
+          <Link to="/admin" className="admin-header-btn">
+            Admin
+          </Link>
+        )}
+
+        {/* Bejelentkezés gomb csak akkor, ha nincs user */}
+        {!user && (
+          <Link to="/login" className="login-btn">
+            Bejelentkezés
+          </Link>
+        )}
+
+        {/* Kijelentkezés gomb csak akkor, ha user van */}
+        {user && (
+          <button className="logout-btn" onClick={handleLogout}>
+            Kijelentkezés
+          </button>
+        )}
       </div>
     </header>
   );

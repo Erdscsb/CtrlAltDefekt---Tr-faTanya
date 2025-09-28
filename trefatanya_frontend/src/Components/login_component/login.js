@@ -56,8 +56,9 @@ function LoginComponent() {
 
             console.log('Sikeres bejelentkezés:', data);
             // TODO: Update global state (e.g., with Context or Redux) to reflect logged-in status
-
+            
             navigate('/'); // Redirect to homepage
+            window.location.reload();
 
         } catch (err) {
             setError(err.message || 'Hiba történt a bejelentkezés során.');
