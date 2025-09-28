@@ -3,15 +3,7 @@ import { Container, Typography, TextField, Button, Box, Alert, CircularProgress,
 import './addjoke.css'; // Import the new CSS file
 import axios from 'axios';
 
-const API_BASE_URL = 'http://localhost:5000/v1'; // Adjust if your API is elsewhere
-
-// Example categories. You might want to fetch these from your backend in the future.
-const categories = [
-    'Állatos',
-    'Autós',
-    'Közlekedés',
-    'Móricka',
-];
+const API_BASE_URL = 'http://localhost:5000/api/v1'; // Adjust if your API is elsewhere
 
 function AddJoke() {
     const [formData, setFormData] = useState({
@@ -106,24 +98,6 @@ function AddJoke() {
                     value={formData.text}
                     onChange={handleChange}
                 />
-                <FormControl fullWidth margin="normal" required>
-                    <InputLabel id="category-label">Kategória</InputLabel>
-                    <Select
-                        labelId="category-label"
-                        id="category"
-                        name="category"
-                        value={formData.category}
-                        label="Kategória"
-                        onChange={handleChange}
-                    >
-                        <MenuItem value="" disabled>
-                            <em>Válassz kategóriát</em>
-                        </MenuItem>
-                        {categories.map((category) => (
-                            <MenuItem key={category} value={category}>{category}</MenuItem>
-                        ))}
-                    </Select>
-                </FormControl>
                 {errorMessage && <Alert severity="error" sx={{ mt: 2 }}>{errorMessage}</Alert>}
                 {successMessage && <Alert severity="success" sx={{ mt: 2 }}>{successMessage}</Alert>}
                 <Button
