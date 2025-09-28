@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-//import axios from 'axios';
 import {
   Container,
   Typography,
@@ -10,29 +9,31 @@ import {
   Box,
   CircularProgress,
   Alert,
-  Grid,
   TextField,
   FormControl,
   InputLabel,
   Select,
   MenuItem,
   InputAdornment,
+  Stack, // Grid helyett Stack-et használunk
 } from '@mui/material';
 import SearchIcon from '@mui/icons-material/Search';
 import api from '../../api';
 
-const JOKES_PER_PAGE = 12; // Pl. 4 oszlop * 3 sor, vagy 3 oszlop * 4 sor
+const JOKES_PER_PAGE = 10; // Mivel listanézet van, lehet több is egy oldalon
 
 const AdminAllJokesOverview = () => {
-  const [allJokes, setAllJokes] = useState([]); // Ebben tároljuk az ÖSSZES viccet
-  const [displayedJokes, setDisplayedJokes] = useState([]); // Ebben csak a megjelenítendő viccek vannak
+  const [allJokes, setAllJokes] = useState([]);
+  const [displayedJokes, setDisplayedJokes] = useState([]);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  
+  // Szűrési állapotok
   const [searchTerm, setSearchTerm] = useState('');
+  const [statusFilter, setStatusFilter] = useState('all'); // <-- ÚJ ÁLLAPOT A SZŰRŐHÖZ
 
-  // 1. Adatok lekérése EGYSZER, a komponens betöltődésekor
   useEffect(() => {
     const fetchAllJokes = async () => {
       setLoading(true);
@@ -48,26 +49,42 @@ const AdminAllJokesOverview = () => {
       }
     };
     fetchAllJokes();
-  }, []); // Üres függőségi tömb = csak egyszer fut le
+  }, []);
 
-  // 2. Kliens oldali szűrés és lapozás
+  // Kliens oldali szűrés és lapozás (KOMBINÁLT LOGIKÁVAL)
   useEffect(() => {
-    const filtered = allJokes.filter((joke) =>
-      joke.cim.toLowerCase().includes(searchTerm.toLowerCase())
-    );
+    let processedJokes = [...allJokes];
 
-    setTotalPages(Math.ceil(filtered.length / JOKES_PER_PAGE));
+    // 1. Szűrés állapot szerint (ha nem az 'all' van kiválasztva)
+    if (statusFilter !== 'all') {
+      processedJokes = processedJokes.filter(joke => joke.statusz === statusFilter);
+    }
 
-    const paginated = filtered.slice(
+    // 2. Szűrés keresőmező alapján
+    if (searchTerm) {
+      processedJokes = processedJokes.filter((joke) =>
+        joke.cim.toLowerCase().includes(searchTerm.toLowerCase())
+      );
+    }
+
+    setTotalPages(Math.ceil(processedJokes.length / JOKES_PER_PAGE));
+
+    const paginated = processedJokes.slice(
       (page - 1) * JOKES_PER_PAGE,
       page * JOKES_PER_PAGE
     );
     setDisplayedJokes(paginated);
-  }, [allJokes, searchTerm, page]);
+
+  }, [allJokes, searchTerm, page, statusFilter]); // <-- ÚJ FÜGGŐSÉG: statusFilter
 
   const handleSearchChange = (event) => {
     setSearchTerm(event.target.value);
-    setPage(1); // Kereséskor mindig visszaugrunk az első oldalra
+    setPage(1);
+  };
+
+  const handleStatusFilterChange = (event) => {
+    setStatusFilter(event.target.value);
+    setPage(1); // Szűréskor mindig az első oldalra ugrunk
   };
 
   const handlePageChange = (event, value) => {
@@ -75,43 +92,51 @@ const AdminAllJokesOverview = () => {
   };
 
   const handleStatusChange = async (jokeId, newStatus) => {
-    setAllJokes((prevJokes) =>
-      prevJokes.map((joke) =>
-        joke.id === jokeId ? { ...joke, status: newStatus } : joke
-      )
-    );
+    // Optimista frissítés a törléshez
+    if (newStatus === 'deleted') {
+      setAllJokes((prevJokes) => prevJokes.filter((j) => j.id !== jokeId));
+    } else {
+      setAllJokes((prevJokes) =>
+        prevJokes.map((joke) =>
+          joke.id === jokeId ? { ...joke, statusz: newStatus } : joke
+        )
+      );
+    }
+    
     try {
-      if (newStatus==='deleted') {
+      if (newStatus === 'deleted') {
         await api.delete(`/jokes/${jokeId}`);
-      }else
+      } else {
         await api.post(`/jokes/${jokeId}/${newStatus}`);
+      }
     } catch (err) {
-      setError(`Státusz módosítása sikertelen (ID: ${jokeId}).`);
-      console.error('API hiba (PATCH):', err);
+      setError(`Státusz módosítása sikertelen (ID: ${jokeId}). Kérjük frissítsen.`);
+      console.error('API hiba:', err);
     }
   };
 
   return (
-    <Container maxWidth="xl" sx={{ py: 4 }}>
+    <Container maxWidth="lg" sx={{ py: 4 }}>
+      <Typography variant="h4" component="h1" sx={{ mb: 2 }}>
+        Összes Vicc Kezelése
+      </Typography>
+
+      {/* Szűrők egy közös dobozban */}
       <Box
         sx={{
           display: 'flex',
-          justifyContent: 'space-between',
           alignItems: 'center',
           mb: 4,
           flexWrap: 'wrap',
           gap: 2,
         }}
       >
-        <Typography variant="h4" component="h1">
-          Összes Vicc Kezelése
-        </Typography>
         <TextField
           label="Keresés a viccek címében"
           variant="outlined"
           value={searchTerm}
           onChange={handleSearchChange}
-          sx={{ minWidth: '300px' }}
+          sx={{ flexGrow: 1, minWidth: '250px' }}
           InputProps={{
             startAdornment: (
               <InputAdornment position="start">
@@ -120,6 +145,21 @@ const AdminAllJokesOverview = () => {
             ),
           }}
         />
+        {/* ÚJ STÁTUSZ SZŰRŐ */}
+        <FormControl sx={{ minWidth: '200px' }}>
+          <InputLabel id="status-filter-label">Szűrés állapotra</InputLabel>
+          <Select
+            labelId="status-filter-label"
+            value={statusFilter}
+            label="Szűrés állapotra"
+            onChange={handleStatusFilterChange}
+          >
+            <MenuItem value={'all'}>Minden állapot</MenuItem>
+            <MenuItem value={'pending'}>Ellenőrzésre vár</MenuItem>
+            <MenuItem value={'accepted'}>Elfogadott</MenuItem>
+            <MenuItem value={'rejected'}>Elutasított</MenuItem>
+          </Select>
+        </FormControl>
       </Box>
 
       {loading && (
@@ -128,63 +168,52 @@ const AdminAllJokesOverview = () => {
         </Box>
       )}
 
-      {error && (
-        <Alert severity="error" sx={{ mb: 2 }}>
-          {error}
-        </Alert>
-      )}
+      {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
 
       {!loading && displayedJokes.length === 0 && (
         <Alert severity="info">
-          {searchTerm
-            ? 'Nincs a keresésnek megfelelő találat.'
-            : 'Nincsenek megjeleníthető viccek.'}
+          Nincs a szűrési feltételeknek megfelelő találat.
         </Alert>
       )}
 
       {!loading && displayedJokes.length > 0 && (
-        <Grid container spacing={3}>
+        // A GRID-ET LECSERÉLTÜK STACK-RE
+        <Stack spacing={3}>
           {displayedJokes.map((joke) => (
-            <Grid item key={joke.id} xs={12} sm={6} md={4} lg={3}>
-              <Card
-                sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}
-                variant="outlined"
-              >
-                <CardContent sx={{ flexGrow: 1 }}>
-                  <Typography variant="h6" component="div" gutterBottom>
-                    {joke.cim}
-                  </Typography>
-                  <Typography sx={{ mb: 1.5 }} color="text.secondary">
-                    {joke.bekuldo_neve}
-                  </Typography>
-                  <Typography variant="body2" color="text.secondary">
-                    {joke.szoveg}
-                  </Typography>
-                </CardContent>
-                <CardActions>
-                  <FormControl fullWidth size="small">
-                    <InputLabel id={`status-select-label-${joke.id}`}>
-                      Státusz
-                    </InputLabel>
-                    <Select
-                      labelId={`status-select-label-${joke.id}`}
-                      value={joke.statusz || 'PENDING'}
-                      label="Státusz"
-                      onChange={(e) =>
-                        handleStatusChange(joke.id, e.target.value)
-                      }
-                    >
-                      <MenuItem value={'accepted'}>Elfogadott</MenuItem>
-                      <MenuItem value={'rejected'}>Elutasított</MenuItem>
-                      <MenuItem value={'pending'}>Ellenőrzésre vár</MenuItem>
-                      <MenuItem value={'deleted'}>Törlés</MenuItem>
-                    </Select>
-                  </FormControl>
-                </CardActions>
-              </Card>
-            </Grid>
+            <Card key={joke.id} variant="outlined">
+              <CardContent>
+                <Typography variant="h6" component="div" gutterBottom>
+                  {joke.cim}
+                </Typography>
+                <Typography sx={{ mb: 1.5 }} color="text.secondary">
+                  Beküldő: {joke.bekuldo_neve}
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
+                  {joke.szoveg}
+                </Typography>
+              </CardContent>
+              <CardActions>
+                <FormControl fullWidth size="small" sx={{ maxWidth: '250px', ml: 'auto' }}>
+                  <InputLabel id={`status-select-label-${joke.id}`}>
+                    Státusz
+                  </InputLabel>
+                  <Select
+                    labelId={`status-select-label-${joke.id}`}
+                    value={joke.statusz || 'pending'}
+                    label="Státusz"
+                    onChange={(e) => handleStatusChange(joke.id, e.target.value)}
+                  >
+                    <MenuItem value={'accepted'}>Elfogadott</MenuItem>
+                    <MenuItem value={'rejected'}>Elutasított</MenuItem>
+                    {/* A "pending" opció csak akkor látszik, de nem választható */}
+                    <MenuItem value={'pending'} disabled>Ellenőrzésre vár</MenuItem>
+                    <MenuItem value={'deleted'}>Törlés</MenuItem>
+                  </Select>
+                </FormControl>
+              </CardActions>
+            </Card>
           ))}
-        </Grid>
+        </Stack>
       )}
 
       {totalPages > 1 && (
