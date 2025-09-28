@@ -1,8 +1,8 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import './App.css';
 import AdminPanel from './Components/admin_component/AdminDashBoard';
-import AdminJokesManagement from './Components/admin_component/AdminJokeManagement';
-import AdminJokesOverview from './Components/admin_component/AdminAllJokesOverview';
+import AdminJokesManagement from './Components/admin_component/adminJokeManagement';
+import AdminJokesOverview from './Components/admin_component/adminAllJokesOverview';
 import AppHeader from './Components/header_component/header';
 import HomePage from './Components/homepage_component/homepage';
 import RegisterPage from './Components/register_component/register';
@@ -38,7 +38,7 @@ function App() {
           <Route path="/admin/adminjokesoverview" element={<><AdminRoute/><AdminJokesOverview page="AdminJokesOverview"/></>} />
           <Route path="/admin/adminjokesoverview/:ids" element={<><AdminRoute/><JokeView page="AdminJokesOverview"/></>} />
           <Route path="/profile/" element={<ProfilePage page="profile"/>} />
-          <Route path="/add-joke" element={<AddJoke page="addjoke"/>} />
+          <Route path="/addjoke" element={<AddJoke page="addjoke"/>} />
         </Routes>
     </Router>
   );

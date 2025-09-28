@@ -7,9 +7,8 @@ const API_BASE_URL = 'http://localhost:5000/api/v1'; // Adjust if your API is el
 
 function AddJoke() {
     const [formData, setFormData] = useState({
-        title: '',
-        text: '',
-        category: '',
+        cim: '',
+        szoveg: '',
     });
     const [loading, setLoading] = useState(false);
     const [successMessage, setSuccessMessage] = useState('');
@@ -30,7 +29,7 @@ function AddJoke() {
         setErrorMessage('');
 
         // Basic validation
-        if (!formData.title || !formData.text) {
+        if (!formData.cim || !formData.szoveg) {
             setErrorMessage('Kérjük, tölts ki minden kötelező mezőt!');
             setLoading(false);
             return;
@@ -50,7 +49,7 @@ function AddJoke() {
 
             if (response.status === 201) { // Assuming 201 Created for successful submission
                 setSuccessMessage('A vicc sikeresen beküldve! Elfogadásra vár.');
-                setFormData({ title: '', text: '', category: '' }); // Clear form
+                setFormData({ cim: '', szoveg: ''}); // Clear form
             } else {
                 setErrorMessage(response.data.message || 'Hiba történt a vicc beküldése során.');
             }
@@ -78,10 +77,10 @@ function AddJoke() {
                     margin="normal"
                     required
                     fullWidth
-                    id="title"
+                    id="cim"
                     label="Vicc címe"
-                    name="title"
-                    autoComplete="title"
+                    name="cim"
+                    autoComplete="cim"
                     autoFocus
                     value={formData.title}
                     onChange={handleChange}
@@ -90,12 +89,12 @@ function AddJoke() {
                     margin="normal"
                     required
                     fullWidth
-                    id="text"
+                    id="szoveg"
                     label="Vicc szövege"
-                    name="text"
+                    name="szoveg"
                     multiline
                     rows={6}
-                    value={formData.text}
+                    value={formData.szoveg}
                     onChange={handleChange}
                 />
                 {errorMessage && <Alert severity="error" sx={{ mt: 2 }}>{errorMessage}</Alert>}
