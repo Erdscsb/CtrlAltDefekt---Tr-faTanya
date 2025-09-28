@@ -19,3 +19,10 @@ Egy modern, közösségi viccportál React frontenddel, Flask REST API back-endd
 - Backend: Flask (REST API)
 - Adatbázis: SQLite
 
+## API dokumentáció
+  - Az API által kínált lehetőségek dokumentációja, az adatbázis felépítésének ábrázolása. Elérés: [api_docs.md](./trefatanya_backend/api_docs.md)
+
+## Teszt esetek elérése:
+  - [admin_and_profile_frontend_test_cases.md](./admin_and_profile_frontend_test_cases.md)
+  - [admin_api_test_cases.md](./admin_api_test_cases.md)
+  - [jokes_api_test_cases.md](./jokes_api_test_cases.md)
