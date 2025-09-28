@@ -8,6 +8,7 @@ function HomePage() {
     const saved = localStorage.getItem("votes");
     return saved ? JSON.parse(saved) : {};
   });
+  const [sortOrder, setSortOrder] = useState("newest"); // alapértelmezett
 
   useEffect(() => {
     fetch("http://localhost:5000/api/v1/jokes")
@@ -21,10 +22,9 @@ function HomePage() {
   };
 
   const handleVote = async (id, type) => {
-    const currentVote = votes[id]; // lehet "upvote", "downvote" vagy undefined
+    const currentVote = votes[id];
     let newType = type;
 
-    // Ha ugyanarra nyom újra → törlés
     if (currentVote === type) {
       newType = "clear";
     }
@@ -40,7 +40,6 @@ function HomePage() {
       });
 
       if (res.ok) {
-        // Score módosítása frontenden
         setJokes((prev) =>
           prev.map((joke) => {
             if (joke.id !== id) return joke;
@@ -48,17 +47,11 @@ function HomePage() {
             let newScore = joke.net_score;
 
             if (newType === "upvote") {
-              if (currentVote === "downvote") {
-                newScore += 2; // down→up váltás
-              } else {
-                newScore += 1;
-              }
+              if (currentVote === "downvote") newScore += 2;
+              else newScore += 1;
             } else if (newType === "downvote") {
-              if (currentVote === "upvote") {
-                newScore -= 2; // up→down váltás
-              } else {
-                newScore -= 1;
-              }
+              if (currentVote === "upvote") newScore -= 2;
+              else newScore -= 1;
             } else if (newType === "clear") {
               if (currentVote === "upvote") newScore -= 1;
               if (currentVote === "downvote") newScore += 1;
@@ -68,7 +61,6 @@ function HomePage() {
           })
         );
 
-        // Szavazat elmentése state-be + localStorage-be
         const updatedVotes = { ...votes };
         if (newType === "clear") {
           delete updatedVotes[id];
@@ -84,11 +76,38 @@ function HomePage() {
     }
   };
 
+  // rendezés logika
+  const sortedJokes = [...jokes].sort((a, b) => {
+    if (sortOrder === "newest") {
+      return new Date(b.letrehozas_datum) - new Date(a.letrehozas_datum);
+    } else if (sortOrder === "oldest") {
+      return new Date(a.letrehozas_datum) - new Date(b.letrehozas_datum);
+    } else if (sortOrder === "mostVotes") {
+      return b.net_score - a.net_score;
+    }
+    return 0;
+  });
+
   return (
     <div className="homepage-container">
       <h1 className="homepage-title">Viccek</h1>
+
+      {/* Rendezés választó */}
+      <div className="sort-container">
+        <label htmlFor="sort">Rendezés:</label>
+        <select
+          id="sort"
+          value={sortOrder}
+          onChange={(e) => setSortOrder(e.target.value)}
+        >
+          <option value="newest">🆕 Legújabb</option>
+          <option value="oldest">📅 Legrégebbi</option>
+          <option value="mostVotes">⭐ Legtöbb szavazat</option>
+        </select>
+      </div>
+
       <ul className="joke-list">
-        {jokes.slice(0, visibleCount).map((joke) => {
+        {sortedJokes.slice(0, visibleCount).map((joke) => {
           const userVote = votes[joke.id];
 
           return (

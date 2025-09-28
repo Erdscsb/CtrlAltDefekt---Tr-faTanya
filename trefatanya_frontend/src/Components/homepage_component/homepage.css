@@ -105,3 +105,19 @@
 .vote-btn.down:not(.active):hover {
   background-color: #f8d7da;
 }
+
+.sort-container {
+  margin: 10px 0 20px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sort-container select {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  cursor: pointer;
+  background: white;
+  font-size: 14px;
+}
