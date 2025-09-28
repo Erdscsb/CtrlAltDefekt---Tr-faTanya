@@ -1,8 +1,8 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import './App.css';
 import AdminPanel from './Components/admin_component/AdminDashBoard';
-import AdminJokesManagement from './Components/admin_component/AdminJokeManagement';
-import AdminJokesOverview from './Components/admin_component/AdminAllJokesOverview';
+import AdminJokesManagement from './Components/admin_component/adminJokeManagement';
+import AdminJokesOverview from './Components/admin_component/adminAllJokesOverview';
 import AppHeader from './Components/header_component/header';
 import HomePage from './Components/homepage_component/homepage';
 import RegisterPage from './Components/register_component/register';
