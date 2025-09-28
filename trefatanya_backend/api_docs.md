@@ -2,6 +2,55 @@
 
 This API provides endpoints for managing jokes, users, authentication, and voting functionality. All endpoints are prefixed with `/api/v1`.
 
+## Setup and Installation
+
+### Prerequisites
+- Python 3.7 or higher
+- pip (Python package manager)
+
+### Installation Steps
+
+1. **Clone or download the project** to your local machine
+
+2. **Create a virtual environment**
+   ```bash
+   # Windows
+   python -m venv venv
+   
+   # macOS/Linux
+   python3 -m venv venv
+   ```
+
+3. **Activate the virtual environment**
+   ```bash
+   # Windows (Command Prompt)
+   venv\Scripts\activate
+   
+   # Windows (PowerShell)
+   venv\Scripts\Activate.ps1
+   
+   # macOS/Linux
+   source venv/bin/activate
+   ```
+
+4. **Install required dependencies**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+5. **Run the application**
+   ```bash
+   python run.py
+   ```
+
+The API will be available at `http://localhost:5000`
+
+### Deactivating Virtual Environment
+When you're done working with the project:
+```bash
+deactivate
+```
+
 ## Base URL
 ```
 http://localhost:5000/api/v1
@@ -17,6 +66,8 @@ Authorization: Bearer <your_token_here>
 
 Tokens are obtained through the login endpoint and are valid for 24 hours.
 
+**CORS Support**: The API supports Cross-Origin Resource Sharing (CORS) for requests from `http://localhost:3000` for frontend development.
+
 ## Endpoints Overview
 
 | Method | Endpoint | Auth Required | Admin Required | Description |
@@ -28,6 +79,7 @@ Tokens are obtained through the login endpoint and are valid for 24 hours.
 | GET | `/jokes` | No | No | List accepted jokes (public) |
 | GET | `/jokes/all` | Yes | Yes | List all jokes (admin) |
 | GET | `/jokes/pending` | Yes | Yes | List pending jokes (admin) |
+| GET | `/users/<user_id>/jokes` | Yes | No | List user's jokes |
 | GET | `/jokes/<joke_id>` | No | No | Get specific joke |
 | POST | `/jokes` | Yes | No | Submit new joke |
 | DELETE | `/jokes/<joke_id>` | Yes | No | Soft delete joke |
@@ -196,6 +248,54 @@ Returns only jokes with "pending" status awaiting moderation.
 
 #### Response
 Same format as above, but only pending jokes.
+
+### Get User's Jokes
+
+**GET** `/api/v1/users/<user_id>/jokes`
+
+**Authentication**: Required
+
+Returns jokes submitted by a specific user. Users can see all their own jokes (including pending/rejected), while other users only see accepted jokes from that user. Admins can see all jokes from any user.
+
+#### Parameters
+- `user_id` (integer, required): The unique ID of the user whose jokes to retrieve
+
+#### Permission Logic
+- **Own jokes**: User sees all their jokes (pending, rejected, accepted)
+- **Other user's jokes**: Only accepted jokes are visible
+- **Admin**: Sees all jokes from any user
+
+#### Response (Success)
+```json
+[
+  {
+    "id": 1,
+    "cim": "My Joke Title",
+    "szoveg": "The joke content...",
+    "statusz": "pending",
+    "letrehozas_datum": "2025-01-15 10:30:00",
+    "bekuldo_neve": "username123",
+    "net_score": 2
+  },
+  {
+    "id": 2,
+    "cim": "Another Joke",
+    "szoveg": "Another joke...",
+    "statusz": "accepted",
+    "letrehozas_datum": "2025-01-14 15:20:00",
+    "bekuldo_neve": "username123",
+    "net_score": 8
+  }
+]
+```
+
+#### Response (User Not Found)
+```json
+{
+  "error": "Felhasználó ID 999 nem található."
+}
+```
+**Status Code**: 404
 
 ### Get Single Joke
 
