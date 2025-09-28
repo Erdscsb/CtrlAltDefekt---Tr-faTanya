@@ -34,7 +34,7 @@ function App() {
           <Route path="/admin/adminjokesmanagement/:ids" element={<JokeView page="AdminJokesManagement"/>} />
           <Route path="/admin/adminjokesoverview" element={<AdminJokesOverview page="AdminJokesOverview"/>} />
           <Route path="/admin/adminjokesoverview/:ids" element={<JokeView page="AdminJokesOverview"/>} />
-          <Route path="/profile/:ids" element={<ProfilePage page="profile"/>} />
+          <Route path="/profile/" element={<ProfilePage page="profile"/>} />
           <Route path="/add-joke" element={<AddJoke page="addjoke"/>} />
         </Routes>
     </Router>
