@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { useState, useEffect } from "react";
+import { useState, useEffect, Fragment } from "react";
 import "./header.css";
 
 function AppHeader() {
@@ -24,7 +24,15 @@ function AppHeader() {
 
   return (
     <header className="App-header">
-      <img src="/logo.jpg" alt="logo" className="App-logo" />
+      <div className="header-left-section">
+        <Link to="/" className="home-btn">
+          Kezdőlap
+        </Link>
+        <Link to="/">
+          <img src="/logo.jpg" alt="logo" className="App-logo" />
+        </Link>
+      </div>
+
 
       <div className="header-auth-section">
         {/* Admin gomb csak admin usernek */}

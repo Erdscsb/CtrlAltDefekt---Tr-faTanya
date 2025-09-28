@@ -22,14 +22,20 @@
   height: 75px;
 }
 
+.header-left-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
 .header-auth-section {
   display: flex;
   align-items: center;
   gap: 15px; /* Space between buttons */
 }
 
-/* General button style for consistency with App.css */
-.login-btn, .logout-btn, .admin-header-btn {
+/* General button style for consistency with App.css */ 
+.login-btn, .logout-btn, .admin-header-btn, .home-btn {
   font-family: var(--betucsalad);
   font-weight: 600;
   font-size: 1rem;
@@ -42,12 +48,12 @@
   white-space: nowrap;
 }
 
-.login-btn, .admin-header-btn {
+.login-btn, .admin-header-btn, .home-btn {
   background-color: var(--szin-kozep-oliva);
   color: var(--szin-feher);
 }
 
-.login-btn:hover, .admin-header-btn:hover {
+.login-btn:hover, .admin-header-btn:hover, .home-btn:hover {
   background-color: var(--szin-sotet-oliva);
   transform: translateY(-2px);
 }
@@ -69,7 +75,7 @@
   .header-auth-section {
     gap: 8px;
   }
-  .login-btn, .logout-btn, .admin-header-btn {
+  .login-btn, .logout-btn, .admin-header-btn, .home-btn {
     padding: 8px 12px;
     font-size: 0.9rem;
   }
