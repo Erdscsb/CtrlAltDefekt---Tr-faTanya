@@ -9,6 +9,7 @@ import RegisterPage from './Components/register_component/register';
 import LoginPage from './Components/login_component/login';
 import ProfilePage from './Components/profile_component/ProfilePage';
 import JokeView from './Components/jokeview_component/JokeView';
+import AddJoke from './Components/addjoke_component/addjoke';
 
 function Placeholder({ page }) {
   return (
@@ -34,7 +35,7 @@ function App() {
           <Route path="/admin/adminjokesoverview" element={<AdminJokesOverview page="AdminJokesOverview"/>} />
           <Route path="/admin/adminjokesoverview/:ids" element={<JokeView page="AdminJokesOverview"/>} />
           <Route path="/profile/:ids" element={<ProfilePage page="profile"/>} />
-          <Route path="/add-joke" element={<Placeholder page="addjoke"/>} />
+          <Route path="/add-joke" element={<AddJoke page="addjoke"/>} />
         </Routes>
     </Router>
   );
