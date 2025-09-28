@@ -4,9 +4,5 @@ __pycache__/
 venv/
 .env
 
-# Flask
-instance/
-vicc_platform.db
-
 # Operating System
 .DS_Store
