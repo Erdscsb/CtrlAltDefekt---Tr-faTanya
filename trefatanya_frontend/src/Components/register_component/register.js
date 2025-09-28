@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom'; // Fontos: Linkeket React Routerrel kezelünk
+import { Link, useNavigate } from 'react-router-dom'; // useNavigate a sikeres regisztráció utáni átirányításhoz
 import './login.css'; // A feladat szerint a login.css-t használjuk, de jobb lenne egy register.css
 
 // Komponens definíciója
@@ -12,6 +12,7 @@ function RegisterComponent() {
         confirmPassword: ''
     });
     const [error, setError] = useState(''); // Hibaüzeneteknek
+    const navigate = useNavigate(); // Hook az átirányításhoz
 
     // Eseménykezelő, ami frissíti a state-et gépelés közben
     const handleChange = (e) => {
@@ -23,8 +24,8 @@ function RegisterComponent() {
     };
 
     // Eseménykezelő a form elküldéséhez
-    const handleSubmit = (e) => {
-        e.preventDefault(); // Megakadályozza az oldal újratöltődését
+    const handleSubmit = async (e) => { // Aszinkron függvény az API híváshoz
+        e.preventDefault();
 
         // Egyszerű validáció
         if (!formData.username || !formData.email || !formData.password || !formData.confirmPassword) {
@@ -45,9 +46,37 @@ function RegisterComponent() {
             return;
         }
 
-        // Ha minden rendben van, töröljük a hibaüzenetet és elküldjük az adatokat
         setError('');
-        console.log('Regisztrációs adatok:', formData);
+
+        try {
+            // Adatok előkészítése a backend számára a megfelelő kulcsokkal
+            const payload = {
+                felhasznalonev: formData.username,
+                email: formData.email,
+                jelszo: formData.password
+            };
+
+            const response = await fetch('http://localhost:5000/api/v1/auth/register', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(payload),
+            });
+
+            const responseData = await response.json();
+
+            if (!response.ok) {
+                // Ha a szerver hibát küld (pl. már létező felhasználónév), azt jelenítjük meg
+                throw new Error(responseData.message || 'A regisztráció sikertelen!');
+            }
+
+            // Sikeres regisztráció esetén átirányítás a login oldalra
+            navigate('/login');
+
+        } catch (err) {
+            setError(err.message);
+        }
     };
 
     return (
