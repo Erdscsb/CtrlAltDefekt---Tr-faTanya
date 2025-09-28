@@ -9,7 +9,7 @@ from functools import wraps
 
 # Create a Blueprint for our API routes
 api_bp = Blueprint('api', __name__)
-CORS(api_bp, origins="http://localhost:3000")
+CORS(api_bp, origins="http://localhost:3001")
 
 #====================================================================
 #   Hitelesítést Kezelő Dekorátorok
