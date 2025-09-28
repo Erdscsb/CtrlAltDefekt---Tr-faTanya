@@ -47,7 +47,16 @@ function AppHeader() {
             Bejelentkezés
           </Link>
         )}
-
+        {user && (
+          <Link to="/profile" className="login-btn">
+            Profil
+          </Link>
+        )}
+        {user && (
+          <Link to="/addjoke" className="login-btn">
+            Vicc beküldése
+          </Link>
+        )}
         {/* Kijelentkezés gomb csak akkor, ha user van */}
         {user && (
           <button className="logout-btn" onClick={handleLogout}>
