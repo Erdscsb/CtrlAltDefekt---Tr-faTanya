@@ -1,18 +1,18 @@
 /* Using variables from App.css for consistency */
 .App-header {
-  display: flex;
+  display:flex;
   justify-content: space-between;
   align-items: center;
   padding: 10px 20px;
   background-color: var(--szin-feher);
   border-bottom: 1px solid var(--szin-vilagos-oliva);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  position: sticky; /* Changed from fixed to sticky to be less disruptive */
+  position: fixed; /* Changed from fixed to sticky to be less disruptive */
   top: 0;
   left: 0;
   width: 100%;
   box-sizing: border-box;
-  z-index: 1000;
+  z-index: 1100; /* Increased z-index to ensure it's above the sidebar and overlay */
 }
 
 .App-logo {
@@ -20,22 +20,6 @@
   position: middle;
   width: 75px;  /* Reduced size to fit inside the header */
   height: 75px;
-}
-
-.menu-btn {
-  font-size: 30px;
-  cursor: pointer;
-  background: none;
-  border: none;
-  color: var(--szin-sotet-oliva);
-  padding: 5px 10px;
-  transition: color 0.3s ease, transform 0.2s ease;
-  flex-shrink: 0;
-}
-
-.menu-btn:hover {
-  color: var(--szin-kozep-oliva);
-  transform: scale(1.1);
 }
 
 .header-auth-section {
