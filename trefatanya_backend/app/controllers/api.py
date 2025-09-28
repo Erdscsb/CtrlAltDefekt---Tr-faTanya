@@ -1,4 +1,5 @@
 from flask import Blueprint, request, jsonify, g
+from flask_cors import CORS
 from sqlalchemy import func, case
 from app import db, bcrypt
 from app.models import Vicc, Felhasznalo, Ertekeles, SessionToken
@@ -8,6 +9,7 @@ from functools import wraps
 
 # Create a Blueprint for our API routes
 api_bp = Blueprint('api', __name__)
+CORS(api_bp, origins="http://localhost:3000")
 
 #====================================================================
 #   Hitelesítést Kezelő Dekorátorok
