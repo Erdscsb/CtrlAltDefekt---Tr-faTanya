@@ -6,25 +6,25 @@ import os
 import sys
 from datetime import datetime, timedelta
 
+# Initialize extensions globally
 db = SQLAlchemy()
 bcrypt = Bcrypt()
 
 # ====================================================================
-#   Új funkció az Admin felhasználó létrehozására
+#   Segédfunkció az Admin felhasználó létrehozására
 # ====================================================================
 
 def create_admin_user(app):
     """Létrehozza az alapértelmezett 'admin' felhasználót, ha még nem létezik."""
-    # Importálás az app_context-on belül, hogy elkerüljük a körkörös függőséget
+    # Import a Felhasznalo modellel a create_app-ból
     from .models import Felhasznalo
     
-    # Környezeti változókból vagy alapértelmezett értékekből vesszük a hitelesítő adatokat
     ADMIN_USERNAME = os.environ.get('ADMIN_USERNAME', 'admin')
     ADMIN_EMAIL = os.environ.get('ADMIN_EMAIL', 'admin@trefatanya.hu')
-    # Erős jelszó alapértelmezettként: CSAK FEJLESZTÉSI CÉLRA!
+    # Jelszó: admin
     ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD', 'admin')
     
-    # Ellenőrzés, hogy az admin létezik-e már
+    # Ellenőrzés: ha az admin már létezik email alapján, visszatérés
     if Felhasznalo.query.filter_by(email=ADMIN_EMAIL).first():
         print(f"INFO: Admin felhasználó ('{ADMIN_EMAIL}') már létezik. Kihagyva a létrehozást.")
         return
@@ -32,10 +32,9 @@ def create_admin_user(app):
     print(f"INFO: Alapértelmezett Admin felhasználó létrehozása: '{ADMIN_USERNAME}'")
     
     try:
-        # Jelszó hashelése
+        # Jelszó hashelése a GLOBÁLIS bcrypt példánnyal
         password_hash = bcrypt.generate_password_hash(ADMIN_PASSWORD).decode('utf-8')
         
-        # Admin felhasználó létrehozása 'admin' szerepkörrel
         admin_user = Felhasznalo(
             felhasznalonev=ADMIN_USERNAME,
             email=ADMIN_EMAIL,
@@ -53,7 +52,7 @@ def create_admin_user(app):
 
 
 # ====================================================================
-#   create_app funkció
+#   create_app funkció (FIXED STRUCTURE)
 # ====================================================================
 
 def create_app(config_class=Config):
@@ -64,7 +63,7 @@ def create_app(config_class=Config):
     db.init_app(app)
     bcrypt.init_app(app)
 
-    # 2. Register Blueprints
+    # 2. Register Blueprints (Import AFTER init_app, but BEFORE app_context is used)
     from app.controllers.api import api_bp
     app.register_blueprint(api_bp, url_prefix='/api/v1')
 
@@ -76,7 +75,7 @@ def create_app(config_class=Config):
 
     # 4. Create Tables and Admin User within the application context
     with app.app_context():
-        # Import models
+        # Import models inside the context (or before, but after db.init_app)
         from . import models
         
         # Létrehozzuk a táblákat
