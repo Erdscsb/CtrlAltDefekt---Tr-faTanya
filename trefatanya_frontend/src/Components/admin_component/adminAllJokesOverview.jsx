@@ -39,7 +39,7 @@ const AdminAllJokesOverview = () => {
       setError(null);
       try {
         const response = await api.get('/jokes/all');
-        setAllJokes(response.data.jokes || []);
+        setAllJokes(response.data || []);
       } catch (err) {
         setError('Hiba történt a viccek betöltése közben.');
         console.error('API hiba (GET):', err);
@@ -53,7 +53,7 @@ const AdminAllJokesOverview = () => {
   // 2. Kliens oldali szűrés és lapozás
   useEffect(() => {
     const filtered = allJokes.filter((joke) =>
-      joke.title.toLowerCase().includes(searchTerm.toLowerCase())
+      joke.cim.toLowerCase().includes(searchTerm.toLowerCase())
     );
 
     setTotalPages(Math.ceil(filtered.length / JOKES_PER_PAGE));
@@ -152,15 +152,13 @@ const AdminAllJokesOverview = () => {
               >
                 <CardContent sx={{ flexGrow: 1 }}>
                   <Typography variant="h6" component="div" gutterBottom>
-                    {joke.title}
+                    {joke.cim}
                   </Typography>
                   <Typography sx={{ mb: 1.5 }} color="text.secondary">
-                    {joke.user}
+                    {joke.bekuldo_neve}
                   </Typography>
                   <Typography variant="body2" color="text.secondary">
-                    {joke.text && joke.text.length > 150
-                      ? `${joke.text.substring(0, 150)}...`
-                      : joke.text}
+                    {joke.szoveg}
                   </Typography>
                 </CardContent>
                 <CardActions>
@@ -170,7 +168,7 @@ const AdminAllJokesOverview = () => {
                     </InputLabel>
                     <Select
                       labelId={`status-select-label-${joke.id}`}
-                      value={joke.status || 'PENDING'}
+                      value={joke.statusz || 'PENDING'}
                       label="Státusz"
                       onChange={(e) =>
                         handleStatusChange(joke.id, e.target.value)
@@ -178,6 +176,7 @@ const AdminAllJokesOverview = () => {
                     >
                       <MenuItem value={'accepted'}>Elfogadott</MenuItem>
                       <MenuItem value={'rejected'}>Elutasított</MenuItem>
+                      <MenuItem value={'pending'}>Ellenőrzésre vár</MenuItem>
                       <MenuItem value={'deleted'}>Törlés</MenuItem>
                     </Select>
                   </FormControl>

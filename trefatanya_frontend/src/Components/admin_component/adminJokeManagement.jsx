@@ -33,7 +33,7 @@ const AdminJokeManagement = () => {
       setError(null);
       try {
         const response = await api.get('/jokes/pending');
-        setAllJokes(response.data.jokes || []);
+        setAllJokes(response.data || []);
       } catch (err) {
         setError('Hiba történt a viccek betöltése közben.');
         console.error('API hiba (GET):', err);
@@ -60,7 +60,7 @@ const AdminJokeManagement = () => {
   const handleAction = async (jokeId, action) => {
     setAllJokes((prevJokes) => prevJokes.filter((joke) => joke.id !== jokeId));
     try {
-      await api.put(`/jokes/${jokeId}/${action}`);
+      await api.post(`/jokes/${jokeId}/${action}`);
     } catch (err) {
       setError(`A művelet sikertelen volt (ID: ${jokeId}).`);
       console.error('API hiba (POST):', err);
@@ -92,29 +92,27 @@ const AdminJokeManagement = () => {
               <Card key={joke.id} variant="outlined">
                 <CardContent>
                   <Typography variant="h5" component="div">
-                    {joke.title}
+                    {joke.cim}
                   </Typography>
                   <Typography sx={{ mb: 1.5 }} color="text.secondary">
-                    Beküldte: {joke.user}
+                    Beküldte: {joke.bekuldo_neve}
                   </Typography>
                   <Typography variant="body2">
-                    {joke.text && joke.text.length > 500
-                      ? `${joke.text.substring(0, 500)}...`
-                      : joke.text}
+                    {joke.szoveg}
                   </Typography>
                 </CardContent>
                 <CardActions disableSpacing>
                   <IconButton
                     color="success"
                     aria-label="elfogadás"
-                    onClick={() => handleAction(joke.id, 'accepted')}
+                    onClick={() => handleAction(joke.id, 'accept')}
                   >
                     <CheckIcon />
                   </IconButton>
                   <IconButton
                     color="error"
                     aria-label="elutasítás"
-                    onClick={() => handleAction(joke.id, 'rejected')}
+                    onClick={() => handleAction(joke.id, 'reject')}
                   >
                     <CloseIcon />
                   </IconButton>
