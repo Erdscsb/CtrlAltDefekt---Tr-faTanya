@@ -58,7 +58,7 @@ const ProfilePage = () => {
     try {
       // 2. LÉPÉS: API hívás a kinyert ID-val a viccek lekéréséhez
       const response = await api.get(`/users/${userId}/jokes`);
-      setAllJokes(response.data.jokes || []);
+      setAllJokes(response.data || []);
 
     } catch (err) {
       console.error('Hiba a viccek lekérése közben:', err);
@@ -75,7 +75,7 @@ const ProfilePage = () => {
   // Kliens oldali keresési logika (változatlan)
   useEffect(() => {
     const filtered = allJokes.filter((joke) =>
-      joke.title.toLowerCase().includes(searchTerm.toLowerCase())
+      joke.cim.toLowerCase().includes(searchTerm.toLowerCase())
     );
     setFilteredJokes(filtered);
   }, [allJokes, searchTerm]);
@@ -145,11 +145,9 @@ const ProfilePage = () => {
             <ListItem key={joke.id} disablePadding>
               <ListItemButton onClick={() => handleJokeClick(joke.id)}>
                 <ListItemText
-                  primary={joke.title}
+                  primary={joke.cim}
                   secondary={
-                    joke.text && joke.text.length > 100
-                      ? `${joke.text.substring(0, 100)}...`
-                      : joke.text
+                    joke.szoveg
                   }
                 />
               </ListItemButton>

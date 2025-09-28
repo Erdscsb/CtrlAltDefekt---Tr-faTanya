@@ -84,7 +84,7 @@ const AdminAllJokesOverview = () => {
       if (newStatus==='deleted') {
         await api.delete(`/jokes/${jokeId}`);
       }else
-        await api.get(`/jokes/${jokeId}/status/${newStatus}`);
+        await api.post(`/jokes/${jokeId}/${newStatus}`);
     } catch (err) {
       setError(`Státusz módosítása sikertelen (ID: ${jokeId}).`);
       console.error('API hiba (PATCH):', err);

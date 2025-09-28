@@ -105,14 +105,14 @@ const AdminJokeManagement = () => {
                   <IconButton
                     color="success"
                     aria-label="elfogadás"
-                    onClick={() => handleAction(joke.id, 'accept')}
+                    onClick={() => handleAction(joke.id, 'accepted')}
                   >
                     <CheckIcon />
                   </IconButton>
                   <IconButton
                     color="error"
                     aria-label="elutasítás"
-                    onClick={() => handleAction(joke.id, 'reject')}
+                    onClick={() => handleAction(joke.id, 'rejected')}
                   >
                     <CloseIcon />
                   </IconButton>

@@ -299,14 +299,14 @@ def soft_delete_joke(joke_id):
 #   Jóváhagyás/Elutasítás (Admin Végpontok)
 #====================================================================
 
-@api_bp.route('/jokes/<int:joke_id>/accept', methods=['POST'])
+@api_bp.route('/jokes/<int:joke_id>/accepted', methods=['POST'])
 @token_required
 @admin_required
 def accept_joke(joke_id):
     """Jóváhagyja (elfogadja) a viccet ('pending' -> 'accepted')."""
     return _update_joke_status(joke_id, 'accepted', 'Jóváhagyva')
 
-@api_bp.route('/jokes/<int:joke_id>/reject', methods=['POST'])
+@api_bp.route('/jokes/<int:joke_id>/rejected', methods=['POST'])
 @token_required
 @admin_required
 def reject_joke(joke_id):
