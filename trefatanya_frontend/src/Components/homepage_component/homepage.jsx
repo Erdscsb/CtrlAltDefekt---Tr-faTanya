@@ -1,9 +1,13 @@
 import { useEffect, useState } from "react";
-import "./homepage.css"; // <-- külön css import
+import "./homepage.css";
 
 function HomePage() {
   const [jokes, setJokes] = useState([]);
   const [visibleCount, setVisibleCount] = useState(5);
+  const [votes, setVotes] = useState(() => {
+    const saved = localStorage.getItem("votes");
+    return saved ? JSON.parse(saved) : {};
+  });
 
   useEffect(() => {
     fetch("http://localhost:5000/api/v1/jokes")
@@ -16,21 +20,104 @@ function HomePage() {
     setVisibleCount((prev) => prev + 5);
   };
 
+  const handleVote = async (id, type) => {
+    const currentVote = votes[id]; // lehet "upvote", "downvote" vagy undefined
+    let newType = type;
+
+    // Ha ugyanarra nyom újra → törlés
+    if (currentVote === type) {
+      newType = "clear";
+    }
+
+    try {
+      const res = await fetch(`http://localhost:5000/api/v1/jokes/${id}/vote`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${localStorage.getItem("token")}`,
+        },
+        body: JSON.stringify({ vote_type: newType }),
+      });
+
+      if (res.ok) {
+        // Score módosítása frontenden
+        setJokes((prev) =>
+          prev.map((joke) => {
+            if (joke.id !== id) return joke;
+
+            let newScore = joke.net_score;
+
+            if (newType === "upvote") {
+              if (currentVote === "downvote") {
+                newScore += 2; // down→up váltás
+              } else {
+                newScore += 1;
+              }
+            } else if (newType === "downvote") {
+              if (currentVote === "upvote") {
+                newScore -= 2; // up→down váltás
+              } else {
+                newScore -= 1;
+              }
+            } else if (newType === "clear") {
+              if (currentVote === "upvote") newScore -= 1;
+              if (currentVote === "downvote") newScore += 1;
+            }
+
+            return { ...joke, net_score: newScore };
+          })
+        );
+
+        // Szavazat elmentése state-be + localStorage-be
+        const updatedVotes = { ...votes };
+        if (newType === "clear") {
+          delete updatedVotes[id];
+        } else {
+          updatedVotes[id] = newType;
+        }
+
+        setVotes(updatedVotes);
+        localStorage.setItem("votes", JSON.stringify(updatedVotes));
+      }
+    } catch (err) {
+      console.error("Hiba szavazás közben:", err);
+    }
+  };
+
   return (
     <div className="homepage-container">
       <h1 className="homepage-title">Viccek</h1>
       <ul className="joke-list">
-        {jokes.slice(0, visibleCount).map((joke) => (
-          <li key={joke.id} className="joke-card">
-            <h2 className="joke-title">{joke.cim}</h2>
-            <p className="joke-text">{joke.szoveg}</p>
-            <div className="joke-footer">
-              <span className="joke-author">👤 {joke.bekuldo_neve}</span>
-              <span className="joke-date">📅 {joke.letrehozas_datum}</span>
-              <span className="joke-score">⭐ {joke.net_score}</span>
-            </div>
-          </li>
-        ))}
+        {jokes.slice(0, visibleCount).map((joke) => {
+          const userVote = votes[joke.id];
+
+          return (
+            <li key={joke.id} className="joke-card">
+              <h2 className="joke-title">{joke.cim}</h2>
+              <p className="joke-text">{joke.szoveg}</p>
+              <div className="joke-footer">
+                <span className="joke-author">👤 {joke.bekuldo_neve}</span>
+                <span className="joke-date">📅 {joke.letrehozas_datum}</span>
+                <span className="joke-score">⭐ {joke.net_score}</span>
+
+                <div className="vote-buttons">
+                  <button
+                    className={`vote-btn up ${userVote === "upvote" ? "active" : ""}`}
+                    onClick={() => handleVote(joke.id, "upvote")}
+                  >
+                    👍
+                  </button>
+                  <button
+                    className={`vote-btn down ${userVote === "downvote" ? "active" : ""}`}
+                    onClick={() => handleVote(joke.id, "downvote")}
+                  >
+                    👎
+                  </button>
+                </div>
+              </div>
+            </li>
+          );
+        })}
       </ul>
 
       {visibleCount < jokes.length && (
