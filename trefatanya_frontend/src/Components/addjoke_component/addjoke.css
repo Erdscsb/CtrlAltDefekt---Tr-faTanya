@@ -1,0 +1,50 @@
+
+.add-joke-container {
+    background-color: var(--szin-feher);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.add-joke-title {
+    color: var(--szin-sotet-oliva);
+    font-weight: 700 !important; /* Override MUI default */
+    margin-bottom: 1.5rem !important;
+}
+
+/*
+  MUI components can be targeted via their generated classes.
+  This is a common way to apply global overrides or component-specific styles.
+*/
+.add-joke-form .MuiOutlinedInput-root {
+    /* Style for the input fields (TextField, Select) */
+    font-family: var(--betucsalad);
+}
+
+.add-joke-form .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+    /* Border color on focus */
+    border-color: var(--szin-sotet-oliva);
+}
+
+.add-joke-form .MuiInputLabel-root.Mui-focused {
+    /* Label color on focus */
+    color: var(--szin-sotet-oliva);
+}
+
+.add-joke-submit-btn {
+    font-family: var(--betucsalad);
+    font-weight: 600;
+    font-size: 1rem !important;
+    padding: 12px 20px !important;
+    border-radius: 8px !important;
+    background-color: var(--szin-kozep-oliva) !important;
+    color: var(--szin-feher) !important;
+    transition: all 0.3s ease !important;
+    border: 2px solid transparent !important;
+}
+
+.add-joke-submit-btn:hover {
+    background-color: var(--szin-sotet-oliva) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
