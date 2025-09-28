@@ -26,3 +26,4 @@ Egy modern, közösségi viccportál React frontenddel, Flask REST API back-endd
   - [admin_and_profile_frontend_test_cases.md](./admin_and_profile_frontend_test_cases.md)
   - [admin_api_test_cases.md](./admin_api_test_cases.md)
   - [jokes_api_test_cases.md](./jokes_api_test_cases.md)
+  - [register_login_test_cases.md](register_login_test_cases.md)
