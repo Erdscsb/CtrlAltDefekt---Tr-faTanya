@@ -370,43 +370,37 @@ szabályokat figyelembe véve.
 
 ---
 
-## Táblák és kapcsolatok leírása
+# Táblák és kapcsolatok leírása
 
-### 1. Felhasznalo
-- Minden regisztrált felhasználót tárol.  
-- Fő mezők: felhasználónév, e-mail, jelszó (titkosítva), szerepkör (vendég, felhasználó, admin).  
-- Egy felhasználó több viccet tölthet fel, több értékelést és hozzászólást írhat.  
+## 1. Felhasznalo
+- A rendszer minden regisztrált felhasználóját tárolja.  
+- **Fő mezők:** felhasználónév, e-mail, jelszó (hash formátumban), szerepkör (pl. *user*, *admin*), regisztráció dátuma.  
+- **Kapcsolatok:**  
+  - Egy felhasználó több viccet beküldhet.  
+  - Több értékelést adhat le különböző viccekre.  
+  - Több session tokennel is rendelkezhet az aktív bejelentkezésekhez.  
 
-### 2. Vicc
+## 2. Vicc
 - A beküldött viccek adatait tartalmazza.  
-- Fő mezők: cím, szöveg, kategória, státusz (függő, jóváhagyott, elutasított).  
-- Kapcsolódik a beküldő felhasználóhoz.  
-- Egy vicchez több értékelés és hozzászólás kapcsolódhat.  
+- **Fő mezők:** cím, szöveg, státusz (függőben, jóváhagyva, elutasítva), létrehozás dátuma.  
+- **Kapcsolatok:**  
+  - Minden vicc egy adott felhasználóhoz (beküldőhöz) kapcsolódik.  
+  - Egy vicchez több értékelés tartozhat.  
 
-### 3. Ertekeles
-- A felhasználói értékeléseket (pl. like/dislike) tárolja.  
-- Minden értékelés kapcsolódik egy felhasználóhoz és egy vicchez.  
-- Egy felhasználó egy viccet csak egyszer értékelhet.  
+## 3. Ertekeles
+- A felhasználói értékeléseket tárolja (pl. like/dislike).  
+- **Fő mezők:** típus (pozitív/negatív), dátum.  
+- **Kapcsolatok:**  
+  - Egy értékelés mindig egy felhasználóhoz és egy vicchez kapcsolódik.  
+  - Egy felhasználó ugyanazt a viccet csak egyszer értékelheti (egyedi megszorítás).  
 
-### 4. Hozzaszolas
-- A viccekhez fűzött hozzászólásokat tartalmazza.  
-- Fő mezők: szöveg, dátum.  
-- Kapcsolódik a hozzászóló felhasználóhoz és a vicchez.  
+## 4. SessionToken
+- A bejelentkezett felhasználók munkameneteit kezeli.  
+- **Fő mezők:** token (egyedi azonosító), lejárati idő (`expires_at`).  
+- **Kapcsolatok:**  
+  - Egy session token mindig egy konkrét felhasználóhoz kapcsolódik.  
+  - Egy felhasználónak több aktív session tokenje is lehet (például különböző eszközökről való bejelentkezés esetén).  
 
-### 5. Jelentes
-- A közösségi moderáció része.  
-- Felhasználók jelenthetnek vicceket vagy hozzászólásokat.  
-- Tárolja, hogy ki jelentette, milyen céltábla (Vicc/Hozzaszolas), és mi volt az indok.
-
-### 6. HetVicc
-- Az adott hétre kiválasztott vicceket tartalmazza.  
-- Kapcsolódik egy vicchez és ahhoz az adminhoz, aki kijelölte.  
-- Fő mezők: hét száma, év, kiválasztás dátuma.  
-
-### 7. AktivitasLog
-- A rendszer aktivitásait és statisztikai eseményeket naplózza.  
-- Pl. bejelentkezés, viccfeltöltés, értékelés, jelentés.  
-- Használható kimutatásokhoz és audit célokra. 
 
 ![Adatbázis terv](./assets/adatbazis_terv.png)
 
