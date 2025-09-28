@@ -30,7 +30,7 @@ function AddJoke() {
         setErrorMessage('');
 
         // Basic validation
-        if (!formData.title || !formData.text || !formData.category) {
+        if (!formData.title || !formData.text) {
             setErrorMessage('Kérjük, tölts ki minden kötelező mezőt!');
             setLoading(false);
             return;
